@@ -267,7 +267,6 @@ export const ENEMY_NOTE = {
   Vampire:    "The first enemy that takes your movement away, and heals off you for doing it.",
   Nosferatu:  "More than twice a Vampire's health and faster. It roots for the same time, so the danger is purely how long it survives to keep doing it.",
   EvilWizard: "Casts from range and has no melee swing, but it is not safe to stand on — Backlash punishes anything inside 100px, including a player who walked into a cast.",
-  Archmage:   "The late-game priority target. Longer range, far more health, every cast another root somewhere on the map, and the hardest Backlash in the game.",
   Frog:       "The first enemy you beat by reading it rather than out-damaging it. Low health, so the lane is the whole threat — and the time it spends winded afterwards is the damage window the fight pays you back with.",
   Sporeling:  "Health that becomes two Goblins, which are faster than the thing that made them. Kill it with room around you, or inside an explosion big enough to catch what comes out.",
   Bulwark:    "The card check. An orb that only goes forwards bounces off it all day; anything that flanks, pierces, arcs or simply arrives fast walks through. Its health is a long time to spend doing the wrong thing.",

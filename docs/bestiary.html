@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bestiary · Ricochet Ritual</title>
-<meta name="description" content="All 23 enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.">
+<meta name="description" content="All 22 enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
@@ -47,7 +47,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   <main>
     <div class="page-head" id="top">
       <h1>Bestiary</h1>
-      <p>All 23 enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.</p>
+      <p>All 22 enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.</p>
     </div>
     <div class="toolbar">
       <input class="filter" id="page-filter" type="search" placeholder="Filter enemies…" autocomplete="off" aria-label="Filter this page">
@@ -162,7 +162,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
           </div>
           <p>Casts from range and has no melee swing, but it is not safe to stand on — Backlash punishes anything inside 100px, including a player who walked into a cast.</p>
           <div class="statline"><span class="stat">HP <b>120</b></span><span class="stat">essence <b>2–4</b></span><span class="stat">speed <b>38</b></span><span class="stat">damage <b>9</b></span><span class="stat">range <b>320</b></span><span class="stat">from wave <b>5</b></span><span class="stat">weight <b>2</b></span><span class="stat">hitbox <b>38×34</b></span></div>
-          <p class="tot">The original art. <a href="#archmage">Archmage</a>, <a href="#bonecaller">Bonecaller</a>, <a href="#dreadsovereign">DreadSovereign</a>, <a href="#witchdoctor">Witchdoctor</a> are recolours of it.</p>
+          <p class="tot">The original art. <a href="#bonecaller">Bonecaller</a>, <a href="#dreadsovereign">DreadSovereign</a>, <a href="#witchdoctor">Witchdoctor</a> are recolours of it.</p>
         </div>
       </div>
       <div class="beast" id="frog" style="--stripe:var(--warn)"
@@ -318,23 +318,6 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
           <p class="tot">A recolour of <a href="#evilwizard">EvilWizard</a>'s art, told apart by a hue rotation.</p>
         </div>
       </div>
-      <div class="beast" id="archmage" style="--stripe:var(--legendary)"
-        data-hay="archmage caster the late-game priority target. longer range, far more health, every cast another root somewhere on the map, and the hardest backlash in the game. wave 11"
-        data-boss="0" data-ranged="1"
-        data-variant="1">
-        <div class="portrait"><img src="assets/img/Archmage.png" alt="Archmage" loading="lazy" width="82"></div>
-        <div class="beast-body">
-          <div class="beast-head" data-anchor>
-            <h3>Archmage</h3>
-            <span class="badge">Caster</span>
-            
-            
-          </div>
-          <p>The late-game priority target. Longer range, far more health, every cast another root somewhere on the map, and the hardest Backlash in the game.</p>
-          <div class="statline"><span class="stat">HP <b>240</b></span><span class="stat">essence <b>3–6</b></span><span class="stat">speed <b>34</b></span><span class="stat">damage <b>13</b></span><span class="stat">range <b>400</b></span><span class="stat">from wave <b>11</b></span><span class="stat">weight <b>1</b></span><span class="stat">hitbox <b>42×38</b></span></div>
-          <p class="tot">A recolour of <a href="#evilwizard">EvilWizard</a>'s art, told apart by a hue rotation.</p>
-        </div>
-      </div>
       <div class="beast" id="bonecaller" style="--stripe:var(--uncommon)"
         data-hay="bonecaller support calls fresh bodies out of the ground on a timer, and what it calls outlives it — so killing it late buys you nothing. violet and badged so it is not mistaken for the healer at range. wave 11"
         data-boss="0" data-ranged="1"
@@ -468,21 +451,6 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       roster. The rest have their own code.
     </p>
     <div class="rows">
-      <div class="row" id="ai-evilwizardenemy" style="--stripe:var(--legendary)" data-hay="evilwizardenemy caster stands still and drips a chain of grasping hands along the line to where you were when
-        the cast began. a hand that closes roots you for 1s and deals the caster's damage. taking a hit
-        cancels the cast. come within 100px and it discharges at its own feet instead —
-        &lt;b&gt;backlash&lt;/b&gt;, a 0.4s telegraphed blast and a hard shove. between casts it holds a band
-        inside its own range, giving ground if you press it and circling if you do not, so it
-        never walks itself into backlash range: you have to go in after it.">
-        <div class="r-name" data-anchor><span>Caster</span><span class="r-key">EvilWizardEnemy</span></div>
-        <div class="r-desc">Stands still and drips a chain of grasping hands along the line to where you were when
-        the cast began. A hand that closes roots you for 1s and deals the caster's damage. Taking a hit
-        cancels the cast. Come within 100px and it discharges at its own feet instead —
-        <b>Backlash</b>, a 0.4s telegraphed blast and a hard shove. Between casts it holds a band
-        inside its own range, giving ground if you press it and circling if you do not, so it
-        never walks itself into Backlash range: you have to go in after it.</div>
-        <div class="r-meta"><div class="per"><a href="#archmage">Archmage</a>, <a href="#evilwizard">EvilWizard</a></div></div>
-      </div>
       <div class="row" id="ai-bomberenemy" style="--stripe:var(--warn)" data-hay="bomberenemy bomber no attack at all: it sprints at you and detonates on contact, after a 0.45s flashing
         warning. its health is deliberately low enough that a base-damage orb one-shots it, so
         popping it early is always a clean single hit. frozen or stunned, even a lit fuse stops.">
@@ -550,6 +518,21 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         From range it cycles five bullet patterns in a fixed order per phase, each asking a
         different movement of you.</div>
         <div class="r-meta"><div class="per"><a href="#dreadsovereign">DreadSovereign</a></div></div>
+      </div>
+      <div class="row" id="ai-evilwizardenemy" style="--stripe:var(--legendary)" data-hay="evilwizardenemy caster stands still and drips a chain of grasping hands along the line to where you were when
+        the cast began. a hand that closes roots you for 1s and deals the caster's damage. taking a hit
+        cancels the cast. come within 100px and it discharges at its own feet instead —
+        &lt;b&gt;backlash&lt;/b&gt;, a 0.4s telegraphed blast and a hard shove. between casts it holds a band
+        inside its own range, giving ground if you press it and circling if you do not, so it
+        never walks itself into backlash range: you have to go in after it.">
+        <div class="r-name" data-anchor><span>Caster</span><span class="r-key">EvilWizardEnemy</span></div>
+        <div class="r-desc">Stands still and drips a chain of grasping hands along the line to where you were when
+        the cast began. A hand that closes roots you for 1s and deals the caster's damage. Taking a hit
+        cancels the cast. Come within 100px and it discharges at its own feet instead —
+        <b>Backlash</b>, a 0.4s telegraphed blast and a hard shove. Between casts it holds a band
+        inside its own range, giving ground if you press it and circling if you do not, so it
+        never walks itself into Backlash range: you have to go in after it.</div>
+        <div class="r-meta"><div class="per"><a href="#evilwizard">EvilWizard</a></div></div>
       </div>
       <div class="row" id="ai-rangedenemy" style="--stripe:var(--rare)" data-hay="rangedenemy ranged closes to its attack range, stops, and throws fireballs at 450px/s that hit for its own
         damage stat — so they scale with the wave — and expire after four seconds. a shooter
