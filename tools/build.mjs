@@ -1419,7 +1419,9 @@ function wavesPage() {
     <p>
       Enemies spawn over time rather than all at once, against a cap on how many can be alive
       together. Both the count and the cap ramp with the wave number and are scaled by the
-      difficulty. Clearing the field ends the wave and opens the upgrade screen.
+      difficulty, but the cap never goes above 150, however late the wave or big the party:
+      past it a wave gets longer rather than denser. Clearing the field ends the wave and
+      opens the upgrade screen.
     </p>
     <p>
       They arrive from just outside the camera's view — the real view, which stops at the map's
