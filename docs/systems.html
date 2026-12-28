@@ -182,11 +182,13 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   your weapon connecting is always audible. Every effect is made mono when it loads so this
   applies to all of them.
   <br><br>
-  Nearly every sound in the game is <b>synthesised by a Lua script in the repo</b> rather than
-  licensed, which is why they sit together tonally — including a voice of its own for every card
-  that fires an effect: Void Pulse, Crescendo, Death Nova, Thunderclap, Volatile Core, Rupture,
-  Aegis's parry, the Owl's strike and Slingshot's arming click. One bought sound was kept: the orb
-  recall.</div>
+  Nearly every sound effect is <b>mixed from real recordings</b> by a Lua script in the repo: foley,
+  playing cards, a harp, bells, timpani and strings, all public domain, tuned to the key and the
+  tempo of the main song.
+  <br><br>
+  <b>Two places have a song of their own</b>, the Frozen Graveyard and the Dungeon; the others play the
+  main one. While you pick cards the music sounds as if it came through a wall, and further off still
+  while the cards are flashing through their rarities.</div>
 
     <h2 id="tooling">How this wiki is built</h2>
     <p>
@@ -203,7 +205,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       been derived and was typed instead, it is a bug waiting to drift.
     </p>
     <p>
-      Enemy portraits are not copied out of the sprite folder. 11
+      Enemy portraits are not copied out of the sprite folder. 10
       of the 22 types borrow another one's art, so <code>tools/portraits_main.lua</code> renders each frame through
       the same recolour shader the game uses at draw time — a hue rotation in YIQ, or a multiply
       tint for the sprites with no chroma to rotate. Copying the PNGs would produce a bestiary in

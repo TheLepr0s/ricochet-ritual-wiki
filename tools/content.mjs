@@ -108,7 +108,7 @@ export const LOOP = [
     h: "Your first run",
     p: `A new player's first run opens with a short lesson: walking, pushing the orb, pulling it back,
         hitting a dummy on the way out and on the way home, blinking, a small fight and a first card,
-        and then wave one. Hold Enter to skip it. TUTORIAL on the main menu plays it again.`,
+        and then wave one. Hold Enter to skip it. TUTORIAL, under PLAY on the main menu, plays it again.`,
   },
   {
     h: "Why you died",
@@ -198,7 +198,9 @@ export const AI = {
         The direction and the length lock when the wind-up starts, so the telegraph is the entire
         fight: step out of the lane and it charges anyway, then stands winded and takes damage
         like anything else. The lane is exact: it is the area the leap's damage sweeps, a hit is
-        your hitbox touching the green, and the leap lands where the lane ends.`,
+        your hitbox touching the green, and the leap lands where the lane ends. It cannot jump over
+        anything solid: the lane stops at the first wall, tree or rock, and so does the frog. With
+        less than half a leap of open ground in front of it, it hops closer instead.`,
   },
   SplitterEnemy: {
     label: "Splitter", tone: "uncommon",
@@ -218,9 +220,10 @@ export const AI = {
     label: "Support", tone: "uncommon",
     p: `Never closes. It kites to a mid-range band, strafing at reduced speed, and spends a short
         cast pose on the thing it is actually for: mending the most wounded allies in range, or
-        calling fresh bodies out of the ground. The Plague Priest has no cast at all: its ring is
+        calling fresh bodies out of the ground. The Plague Priest's ring is
         a standing aura that halves your healing while you are inside it, and it keeps close
-        enough to hold you there. Each wears a role badge above the health bar, because at range
+        enough to hold you there. Every few seconds it also swings its censer and lobs a cloud of
+        plague at the spot you are standing on, marked on the ground all the way. Each wears a role badge above the health bar, because at range
         the silhouette is identical.`,
   },
   SlugEnemy: {
@@ -270,7 +273,7 @@ export const ENEMY_NOTE = {
   Wisp:       "A spiteful flame under an iron lantern cap. It keeps up with you and outranges the Fire Spirit. Watch its mouth: it rears back and drinks in light before it spits a wailing head at you.",
   Hivemind:   "A bat that fires three bolts in a narrow fan. Individually weak, but it punishes the straight-line retreat that answers every other ranged enemy.",
   Bomber:     "The clock in a wave. It forces you to deal with it now rather than later, which is the only thing on the field that does.",
-  Vampire:    "The first enemy that takes your movement away, and heals off you for doing it.",
+  Vampire:    "The first enemy that takes your movement away, and heals off you for doing it. He throws his cape open a fifth of a second before the bite: that is the moment to be elsewhere.",
   Nosferatu:  "More than twice a Vampire's health and faster. It roots for the same time, so the danger is purely how long it survives to keep doing it.",
   EvilWizard: "Casts from range and has no melee swing, but it is not safe to stand on — Backlash punishes anything inside 100px, including a player who walked into a cast.",
   Frog:       "The first enemy you beat by reading it rather than out-damaging it. Low health, so the lane is the whole threat — and the time it spends winded afterwards is the damage window the fight pays you back with.",
@@ -281,7 +284,7 @@ export const ENEMY_NOTE = {
   Slug:"Barely fights, but everything it does POISONS you: its bite, the ball it lobs from range (it lands where you stood and leaves a pool), and the small pool of rot it leaves every 35px it walks. Poison is a tick a second for three seconds, 3 damage each at every wave (armour does not reduce it, a shield soaks it), and a new dose refreshes it rather than stacking; your health bar turns green and a POISONED plate counts it down. Each pool lasts 4.5s and stays after it dies — kite in a tight circle around one and you can wall off your own escape route. The first enemy that makes WHERE the fight happens matter.",
   Siphon:     "Hangs at range and drains you through a beam, healing off what it takes. The beam needs line of sight, so a tree is a real answer to it.",
   Broodmother:"The Bonecaller inverted. She calls faster, and every Goblin she makes is tethered to her: kill the mother and the whole swarm drops at once. The swarm is a decoy, and walking past it is the correct play.",
-  PlaguePriest: "Halves your healing while you stand in its ring, and keeps close enough to hold you in it — walking away does not work for long, so the answer is to kill it. Frozen or stunned, the aura switches off. The HUD says HEALING HALVED beside your health bar while it does.",
+  PlaguePriest: "Halves your healing while you stand in its ring, and keeps close enough to hold you in it — walking away does not work for long, so the answer is to kill it. Its censer throws a cloud where you stand: it hurts as it lands and again while you are in it, poisons you, and keeps your healing halved for three seconds after it last touched you. Frozen or stunned, the aura switches off. The HUD says HEALING HALVED beside your health bar while it does.",
   DreadSovereign: "A siege engine. It walks, and the fight is read from a distance.",
   PaleRevenant:   "The opposite fight: it runs, and you have to be moving already.",
   Collector:      "The third fight, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives.",
@@ -292,12 +295,12 @@ export const ENEMY_NOTE = {
 export const ENEMY_EXTRA = {
   Frog:         "Its row's <code>attackRange</code> is unused — FrogEnemy replaces the melee update entirely and uses its own trigger range.",
   PaleRevenant: "No projectile at all — even the Phantom Cross is aimed at your feet, not fired. It goes straight through trees and rocks, so scenery is no cover from it. Its speed is capped below the wizard's own, on purpose, even at phase three.",
-  Bomber:       "Shares the skeleton sheet with the Revenant, which is why they read as bone rather than flesh.",
+  Bomber:       "Carries its bomb over its head. The bomb swells and glows for the whole 0.45s before it goes off.",
   Siphon:       "Its row carries <code>damage = 0</code> and <code>attackRange = 0</code>: it has no attack at all. Everything it does is the beam, and the beam is refused the moment the grid says it cannot see you — frozen or stunned, it drops as well.",
   Slug:         "Drops are keyed to DISTANCE WALKED, not to a timer — a 40px pool every 35px — so one parked against a wall does not stack pools on one spot: it draws a line you have to route around. The pool a THROWN ball leaves is the big one, 90px.",
   Broodmother:  "Shares SupportEnemy with the Witchdoctor and the Bonecaller; <code>summon_bound</code> in her row is the single flag that makes her brood die with her. Her summons are killed rather than deleted, so each one still scores, drops loot and triggers every on-kill upgrade you own.",
-  PlaguePriest: "The fourth SupportEnemy, told apart by <code>plague_range</code> in its row, and it carries <code>keep_min</code>/<code>keep_max</code> of its own so it stands inside its ring rather than at a healer's distance. It never attacks. It wears its own plague doctor sheets, and its health bar is lifted clear of the hat.",
-  Collector:    "On the vampire sheet, TINTED gold: the cloak is too dark for a hue rotation to reach gold (a rotation keeps luminance), while a multiply turns the face and hands gold and leaves the cloak a royal purple.",
+  PlaguePriest: "The fourth SupportEnemy, told apart by <code>plague_range</code> in its row, and it carries <code>keep_min</code>/<code>keep_max</code> of its own so it stands inside its ring rather than at a healer's distance. Its cloud is the Slug's ball with a cloud for a pool. It wears its own plague doctor sheets, and its health bar is lifted clear of the hat.",
+  Collector:    "On the vampire sheet, TINTED gold: the cloak is too dark for a hue rotation to reach gold (a rotation keeps luminance), while a multiply turns the hands and fangs gold and warms the cape to a dark brown.",
 };
 
 /* ── Cards: facts that live in code rather than on the card ────────────────
@@ -697,11 +700,13 @@ export const AUDIO_NOTE = `<b>What a kill sounds like.</b> Every orb kill fires 
   your weapon connecting is always audible. Every effect is made mono when it loads so this
   applies to all of them.
   <br><br>
-  Nearly every sound in the game is <b>synthesised by a Lua script in the repo</b> rather than
-  licensed, which is why they sit together tonally — including a voice of its own for every card
-  that fires an effect: Void Pulse, Crescendo, Death Nova, Thunderclap, Volatile Core, Rupture,
-  Aegis's parry, the Owl's strike and Slingshot's arming click. One bought sound was kept: the orb
-  recall.`;
+  Nearly every sound effect is <b>mixed from real recordings</b> by a Lua script in the repo: foley,
+  playing cards, a harp, bells, timpani and strings, all public domain, tuned to the key and the
+  tempo of the main song.
+  <br><br>
+  <b>Two places have a song of their own</b>, the Frozen Graveyard and the Dungeon; the others play the
+  main one. While you pick cards the music sounds as if it came through a wall, and further off still
+  while the cards are flashing through their rarities.`;
 
 // The combo ladder: tier, the combo it starts at, and its banner.
 export const KILL_TIERS = [
@@ -814,7 +819,7 @@ export const TRANSMUTE_NOTE = `<b>Transmute</b> sacrifices <b>random</b> cards y
    Read off Utilities/net (Seats, Net, Invite), Objects/Shrine.lua and the
    lobby. The numbers come from data.json's `coop`. */
 export const COOP = {
-  party: `From the main menu, <b>Multiplayer → Host party</b> opens a lobby with four seats and
+  party: `From the main menu, <b>Play → Play together → Host party</b> opens a lobby with four seats and
     <b>Copy invite link</b>. Paste the link to your friends: clicking it opens the game and
     drops them into your lobby, or they can copy it and press <b>Join from link</b> on the same
     screen, which reads it off the clipboard. Each player picks their own colour from the

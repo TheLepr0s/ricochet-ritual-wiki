@@ -360,7 +360,7 @@ function guidePage() {
     <h2 id="runes">Runes and the Ritual Circle</h2>
     <p>
       Every finished run pays Runes: ${D.runes.base} for playing, ${D.runes.wave} for each wave cleared, ${D.runes.boss} for each boss and
-      ${D.runes.best} for a new best. The Ritual Circle on the main menu spends them on more <b>choices</b>, never on a stronger
+      ${D.runes.best} for a new best. The Ritual Circle, under PLAY on the main menu, spends them on more <b>choices</b>, never on a stronger
       wizard: packs of cards that join the pool, an ability to start with (${D.runes.ability}), robe colours (${D.runes.color}) and
       curses (${D.runes.curse}) that make runs harder for more Runes. It also holds the <b>daily ritual</b>: the same place, family,
       map and cards for everyone that day, and only your first try is scored.
