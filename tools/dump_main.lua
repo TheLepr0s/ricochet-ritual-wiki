@@ -208,7 +208,7 @@ local function build()
     local Families       = require("Utilities/systems/Families")
     local Curses         = require("Utilities/systems/Curses")
     local Shop           = require("Utilities/systems/Shop")
-    require("Objects/Entities/Enemies/EnemyTypes")
+    local EnemyTypes     = require("Objects/Entities/Enemies/EnemyTypes")
 
     local TPNAME = {}
     for k, v in pairs(UPGRADETP) do TPNAME[v] = k end

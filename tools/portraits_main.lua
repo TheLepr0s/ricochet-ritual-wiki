@@ -142,7 +142,7 @@ local function tightBounds(data)
 end
 
 local function build()
-    require("Objects/Entities/Enemies/EnemyTypes")
+    local EnemyTypes = require("Objects/Entities/Enemies/EnemyTypes")
     love.filesystem.createDirectory("img")
 
     local keys = {}
