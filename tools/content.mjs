@@ -42,7 +42,7 @@ export const CONTROLS = [
   { key: "W A S D",   act: "Move",
     note: "Diagonals are normalised, so cutting a corner is not faster than running straight." },
   { key: "Mouse",     act: "Aim",
-    note: "The wizard faces the cursor whichever way it is walking." },
+    note: "The wizard faces the cursor whichever way it is walking. A controller works too: the left stick or the D-pad walks, and every other button is listed, and can be changed, in the settings." },
   { key: "Left click", act: "Throw / swing",
     note: "With the orb in hand, throws it. With the orb out, swings at whatever is next to you. Holding it does nothing unless you have taken Charged Shot, which moves the throw to the release and winds it up while held." },
   { key: "Right click (hold)", act: "Recall",
@@ -54,7 +54,7 @@ export const CONTROLS = [
   { key: "U",         act: "My Upgrades",
     note: "Lists every card you hold, coloured by rarity. Escape (or U again) closes it." },
   { key: "Escape",    act: "Pause",
-    note: "Opens settings without leaving the run. Everything freezes and goes silent: sound effects are held and the music stops. The music also stops whenever the game window is in the background, and comes back when you return — unless the game is still paused." },
+    note: "Opens settings without leaving the run: sound, picture, every key and button, and comfort options such as less shake, softer flashes, larger text and rarity marks for colourblind players. Everything freezes and goes silent: sound effects are held and the music stops. The music also stops whenever the game window is in the background, and comes back when you return — unless the game is still paused." },
   { key: "F11",       act: "Fullscreen" },
   { key: "F3",        act: "Developer overlay",
     note: "Spawns anything, grants any card or ability, forces a wave modifier or special wave." },
@@ -103,6 +103,12 @@ export const LOOP = [
         a boost and a card pack for each of your two biggest families, a reroll, and <b>Transmute</b>, which sacrifices random cards you own for a choice
         of one a rarity higher. Unspent essence carries over, and your total sits in the top-right
         corner beside a purple orb.`,
+  },
+  {
+    h: "Your first run",
+    p: `A new player's first run opens with a short lesson: walking, pushing the orb, pulling it back,
+        hitting a dummy on the way out and on the way home, blinking, a small fight and a first card,
+        and then wave one. Hold Enter to skip it. TUTORIAL on the main menu plays it again.`,
   },
   {
     h: "Why you died",
@@ -261,7 +267,7 @@ export const ENEMY_NOTE = {
   Goblin:     "A small goblin with a dagger: half a Mushroom's health at nearly double the speed. The enemy that punishes standing still. It crouches and its blade glints just before the stab, and the stab only reaches as far as the dagger does.",
   Brute:      "The opposite trade: slow enough to kite forever, and the first enemy an un-upgraded orb genuinely cannot one-shot.",
   FireSpirit: "Ranged, but no faster than a Mushroom — you can simply walk away from it, which is the point of a first ranged enemy. A fourth rock gathers beside it before the throw, so you can see each one coming.",
-  Wisp:       "A bat that keeps up with you, and outranges the Fire Spirit. It glows because the bat sprite is near-black and a hue rotation preserves luma, so a recolour alone would be invisible on it.",
+  Wisp:       "A spiteful flame under an iron lantern cap. It keeps up with you and outranges the Fire Spirit. Watch its mouth: it rears back and drinks in light before it spits a wailing head at you.",
   Hivemind:   "A bat that fires three bolts in a narrow fan. Individually weak, but it punishes the straight-line retreat that answers every other ranged enemy.",
   Bomber:     "The clock in a wave. It forces you to deal with it now rather than later, which is the only thing on the field that does.",
   Vampire:    "The first enemy that takes your movement away, and heals off you for doing it.",

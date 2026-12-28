@@ -436,7 +436,7 @@ local function build()
         for _, fk in ipairs({ "healthMult", "damageMult", "speedMult", "rampMult",
                               "spawnIntervalMult", "maxAliveMult",
                               "healFrac", "healFlat", "rerolls", "banishes",
-                              "dropMult", "bossEvery" }) do
+                              "dropMult", "bossEvery", "bossHealthMult" }) do
             put(row, fk, p[fk])
         end
         if type(p.rarityMult) == "table" then put(row, "rarityMult", scalarMap(p.rarityMult)) end
@@ -616,12 +616,34 @@ local function build()
                      "reviveHealth", T.reviveHealth, "reviveGuard", T.reviveGuard, "vigilDrain", T.vigilDrain,
                      "tasks", arr(tasks), "colors", arr(colors))
 
+    -- ── Places and Runes ─────────────────────────────────────────────────────
+    local PlacesMod, places = require("Utilities/systems/Places"), arr({})
+    for _, p in ipairs(PlacesMod.DEFS) do
+        local favor = {}
+        for k in pairs(p.favor or {}) do favor[#favor + 1] = k end
+        table.sort(favor)
+        places[#places + 1] = obj("id", p.id, "n", p.name, "d", p.blurb, "opens", p.opensText, "favor", arr(favor))
+    end
+    put(consts, "ground", obj("lavaHurt", need(PlacesMod, "LAVA_HURT", "Places"), "lavaEvery", need(PlacesMod, "LAVA_EVERY", "Places"),
+                              "spikeHurt", need(PlacesMod, "SPIKE_HURT", "Places"), "bounce", need(PlacesMod, "BOUNCE", "Places"),
+                              "spikeBeat", PlacesMod.SPIKE_DOWN + PlacesMod.SPIKE_WARN + PlacesMod.SPIKE_UP, "spikeWarn", PlacesMod.SPIKE_WARN))
+    local RunesMod, packs, rcurses = require("Utilities/systems/Runes"), arr({}), arr({})
+    for _, p in ipairs(RunesMod.PACKS) do
+        local cards = arr({})
+        for _, c in ipairs(p.cards) do cards[#cards + 1] = UpgradeList[c].name end
+        packs[#packs + 1] = obj("n", p.name, "fam", p.family, "cost", p.cost, "cards", cards)
+    end
+    for _, c in ipairs(RunesMod.CURSES) do rcurses[#rcurses + 1] = obj("n", c.name, "d", c.text, "bonus", c.bonus) end
+    local runes = obj("base", RunesMod.BASE, "wave", RunesMod.PER_WAVE, "boss", RunesMod.PER_BOSS, "best", RunesMod.NEW_BEST,
+                      "ability", RunesMod.ABILITY_COST, "color", RunesMod.COLOR_COST, "curse", RunesMod.CURSE_COST,
+                      "packs", packs, "curses", rcurses)
+
     -- ── Out ──────────────────────────────────────────────────────────────────
     local root = obj("upgrades", ups, "achievements", achs,
                      "abilities", abis, "modifiers", mods, "enemies", ens,
                      "compositions", comps,
                      "difficulties", diffs, "families", fams, "curses", curses,
-                     "consts", consts, "pets", pets, "coop", coop)
+                     "consts", consts, "pets", pets, "coop", coop, "places", places, "runes", runes)
 
     local fh = assert(io.open(OUT, "wb"))
     fh:write(enc(root))

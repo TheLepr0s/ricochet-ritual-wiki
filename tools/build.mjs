@@ -247,6 +247,7 @@ function guidePage() {
         ["enemy health", pct(d.healthMult)],
         ["enemy damage", pct(d.damageMult)],
         ["enemy speed", pct(d.speedMult)],
+        ["boss health, on top", d.bossHealthMult != null ? pct(d.bossHealthMult) : null],
         ["scaling rate", pct(d.rampMult)],
         ["spawn interval", pct(d.spawnIntervalMult)],
         ["concurrent cap", pct(d.maxAliveMult)],
@@ -275,6 +276,8 @@ function guidePage() {
     })
     .join("\n      ");
 
+  for (const q of D.places) idx(q.n, "Place", "guide.html", `place-${slug(q.id)}`, q.id, q.d);
+  idx("Runes and the Ritual Circle", "System", "guide.html", "runes", "runes", "What a finished run pays, and what it buys.");
   for (const d of D.difficulties) idx(d.n, "Difficulty", "guide.html", `diff-${slug(d.id)}`, d.id, d.d);
 
   const body = `    <h2 id="controls">Controls</h2>
@@ -335,9 +338,49 @@ function guidePage() {
     </p>
     <div class="note">${C.DROP_NOTE}</div>
 
+    <h2 id="places">Places</h2>
+    <p>
+      A run happens in one of <b>${D.places.length}</b> places, picked after the difficulty. Beating a boss for the
+      first time opens a new one, and each keeps its own best wave and score.
+    </p>
+    <table>
+      <thead><tr><th>Place</th><th>What is different</th><th>Opens</th><th>Comes more often</th></tr></thead>
+      <tbody>
+        ${D.places.map((q) => `<tr id="place-${slug(q.id)}"><td>${esc(q.n)}</td><td>${esc(q.d)}</td><td>${esc(q.opens || "From the start.")}</td><td>${esc((q.favor || []).map((k) => k.replace(/([a-z])([A-Z])/g, "$1 $2")).join(", ") || "Everything alike")}</td></tr>`).join("\n        ")}
+      </tbody>
+    </table>
+    <p class="tot">
+      Lava takes ${D.consts.ground.lavaHurt} health every ${D.consts.ground.lavaEvery}s you stand in it, and drags at the orb while it
+      rolls. The Dungeon's spikes come up through every grate at once, every ${+D.consts.ground.spikeBeat.toFixed(1)}s, for
+      ${D.consts.ground.spikeHurt}; their tips show ${D.consts.ground.spikeWarn}s before. Both hurt walking enemies too, but not bosses or
+      anything that floats. On ice, the faster you walk the further you slide. A ruin pillar with a glowing band throws
+      the orb back ${Math.round((D.consts.ground.bounce - 1) * 100)}% faster than it hit.
+    </p>
+
+    <h2 id="runes">Runes and the Ritual Circle</h2>
+    <p>
+      Every finished run pays Runes: ${D.runes.base} for playing, ${D.runes.wave} for each wave cleared, ${D.runes.boss} for each boss and
+      ${D.runes.best} for a new best. The Ritual Circle on the main menu spends them on more <b>choices</b>, never on a stronger
+      wizard: packs of cards that join the pool, an ability to start with (${D.runes.ability}), robe colours (${D.runes.color}) and
+      curses (${D.runes.curse}) that make runs harder for more Runes. It also holds the <b>daily ritual</b>: the same place, family,
+      map and cards for everyone that day, and only your first try is scored.
+    </p>
+    <table>
+      <thead><tr><th>Card pack</th><th>Cards</th><th>Runes</th></tr></thead>
+      <tbody>
+        ${D.runes.packs.map((q) => `<tr><td>${esc(q.n)}</td><td>${q.cards.map(esc).join(", ")}</td><td>${q.cost}</td></tr>`).join("\n        ")}
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Curse</th><th>What it does</th><th>Runes</th></tr></thead>
+      <tbody>
+        ${D.runes.curses.map((q) => `<tr><td>${esc(q.n)}</td><td>${esc(q.d)}</td><td>+${Math.round(q.bonus * 100)}%</td></tr>`).join("\n        ")}
+      </tbody>
+    </table>
+
     <h2 id="difficulty">Difficulty</h2>
     <p>
-      Picked before the starting family, at the start of a run, and locked for its duration — changing the
+      Picked first at the start of a run, before the place and the starting family, and locked for its duration — changing the
       menu mid-run cannot rewrite what you are playing. Records store the difficulty alongside the
       score, because a HARD score and an EASY score are not the same number.
     </p>
@@ -354,6 +397,8 @@ function guidePage() {
       { id: "loop", label: "The run" },
       { id: "upgrades", label: "The upgrade screen" },
       { id: "drops", label: "Staying alive" },
+      { id: "places", label: "Places" },
+      { id: "runes", label: "Runes" },
       { id: "difficulty", label: "Difficulty" },
     ],
     body,
