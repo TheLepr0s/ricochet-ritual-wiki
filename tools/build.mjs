@@ -26,6 +26,8 @@ const esc = (s) =>
 
 // An id that is stable across rebuilds and safe in a URL fragment, so a link
 // someone shared six months ago still lands on the same row.
+// "DreadSovereign" as "Dread Sovereign".
+const spaced = (k) => k.replace(/([a-z])([A-Z])/g, "$1 $2");
 const slug = (s) =>
   String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -176,7 +178,7 @@ function homePage() {
         "guide.html": "Controls, the run loop, and what the orb actually does.",
         "coop.html": `Up to ${D.coop.max} wizards: party links, how a party scales the waves, and the revive shrines.`,
         "bestiary.html": "Every enemy, what drives it, and when it starts appearing.",
-        "bosses.html": "The three boss fights, attack by attack.",
+        "bosses.html": "Every place's boss, attack by attack.",
         "families.html": "The twelve families: the one you start with, their traits, and every card in each.",
         "builds.html": "Build names, curses, and the Essence Shop.",
         "cards.html": `All ${D.upgrades.length} upgrade cards, with stack caps, prerequisites and exclusions.`,
@@ -266,7 +268,7 @@ function guidePage() {
       } of max health between waves</div>
           <div class="dep">${d.rerolls} rerolls · ${d.banishes} banishes</div>${
         d.dropMult != null ? `\n          <div class="dep">hearts ×${d.dropMult}</div>` : ""
-      }${d.bossEvery ? `\n          <div class="dep">a boss every ${d.bossEvery}th wave</div>` : ""}${
+      }${d.priceMult ? `\n          <div class="dep">shop prices ×${d.priceMult}</div>` : ""}${d.bossEvery ? `\n          <div class="dep">a boss every ${d.bossEvery}th wave</div>` : ""}${
         d.rarityMult
           ? `\n          <div class="dep">odds: ${RARITY_ORDER.map((r) => `${r} ×${d.rarityMult[r]}`).join(", ")}</div>`
           : ""
@@ -277,6 +279,8 @@ function guidePage() {
     .join("\n      ");
 
   for (const q of D.places) idx(q.n, "Place", "guide.html", `place-${slug(q.id)}`, q.id, q.d);
+  for (const v of D.events) idx(v.n, "Place event", "guide.html", `event-${slug(v.id)}`, v.id, v.d);
+  idx("Skins", "System", "guide.html", "skins", "skins shop wizard orb looks", "Every wizard and orb skin and what it costs.");
   idx("Runes and the Ritual Circle", "System", "guide.html", "runes", "runes", "What a finished run pays, and what it buys.");
   for (const d of D.difficulties) idx(d.n, "Difficulty", "guide.html", `diff-${slug(d.id)}`, d.id, d.d);
 
@@ -294,10 +298,10 @@ function guidePage() {
     <h2 id="upgrades">The upgrade screen</h2>
     <p>
       Clearing a wave opens it. You are dealt three cards and take <b>one</b>.
-      <a href="abilities.html">Utility abilities</a> are never in it: they are sold only in the
-      Essence Shop. After every
-      <b>${D.consts.shop.every}th</b> wave the free card is replaced by the
-      <a href="builds.html#shop">Essence Shop</a> instead. Which cards you are dealt leans toward the
+      <a href="abilities.html">Utility abilities</a> are never in it: you pick one in the
+      <a href="#runes">Ritual Circle</a> before the run. After every
+      <b>${D.consts.shop.every}th</b> wave the
+      <a href="builds.html#shop">Essence Shop</a> opens once you have chosen. Which cards you are dealt leans toward the
       <a href="families.html">families</a> you already own, and a legendary bought in the shop carries a curse.
     </p>
     <p>
@@ -340,13 +344,13 @@ function guidePage() {
 
     <h2 id="places">Places</h2>
     <p>
-      A run happens in one of <b>${D.places.length}</b> places, picked after the difficulty. Beating a boss for the
-      first time opens a new one, and each keeps its own best wave and score.
+      A run happens in one of <b>${D.places.length}</b> places, picked after the difficulty. Each has its own boss, and
+      beating it for the first time opens the next place. Each keeps its own best wave and score.
     </p>
     <table>
-      <thead><tr><th>Place</th><th>What is different</th><th>Opens</th><th>Comes more often</th></tr></thead>
+      <thead><tr><th>Place</th><th>What is different</th><th>Boss</th><th>Opens</th><th>Comes more often</th></tr></thead>
       <tbody>
-        ${D.places.map((q) => `<tr id="place-${slug(q.id)}"><td>${esc(q.n)}</td><td>${esc(q.d)}</td><td>${esc(q.opens || "From the start.")}</td><td>${esc((q.favor || []).map((k) => k.replace(/([a-z])([A-Z])/g, "$1 $2")).join(", ") || "Everything alike")}</td></tr>`).join("\n        ")}
+        ${D.places.map((q) => `<tr id="place-${slug(q.id)}"><td>${esc(q.n)}</td><td>${esc(q.d)}${Object.entries(q.swap || {}).map(([a, b]) => ` ${esc(spaced(b))}s come instead of ${esc(spaced(a))}s.`).join("")}</td><td><a href="bosses.html#${slug(q.boss)}">${esc(spaced(q.boss))}</a></td><td>${esc(q.opens || "From the start.")}</td><td>${esc((q.favor || []).map((k) => spaced((q.swap || {})[k] || k)).join(", ") || "Everything alike")}</td></tr>`).join("\n        ")}
       </tbody>
     </table>
     <p class="tot">
@@ -354,15 +358,29 @@ function guidePage() {
       rolls. The Dungeon's spikes come up through every grate at once, every ${+D.consts.ground.spikeBeat.toFixed(1)}s, for
       ${D.consts.ground.spikeHurt}; their tips show ${D.consts.ground.spikeWarn}s before. Both hurt walking enemies too, but not bosses or
       anything that floats. On ice, the faster you walk the further you slide. A ruin pillar with a glowing band throws
-      the orb back ${Math.round((D.consts.ground.bounce - 1) * 100)}% faster than it hit.
+      the orb back ${Math.round((D.consts.ground.bounce - 1) * 100)}% faster than it hit. The Dungeon has chests about: an
+      orb that hits one breaks it open for essence, at least ${D.consts.chest.least}, and more as the waves go on.
     </p>
+
+    <h2 id="events">Place events</h2>
+    <p>
+      The forest leaves you alone. Every other place has one event of its own, for a whole wave: the first on wave
+      <b>${D.consts.eventEvery}</b>, then every ${D.consts.eventEvery}th wave that is not a boss's. Nothing else twists that wave,
+      and it is worth ×${D.events[0].score} score.
+    </p>
+    <table>
+      <thead><tr><th>Event</th><th>Where</th><th>What happens</th></tr></thead>
+      <tbody>
+        ${D.events.map((v) => `<tr id="event-${slug(v.id)}"><td><b>${esc(v.n)}</b></td><td>${esc(D.places.find((q) => q.id === v.place).n)}</td><td>${C.PLACE_EVENT[v.id](v)}</td></tr>`).join("\n        ")}
+      </tbody>
+    </table>
 
     <h2 id="runes">Runes and the Ritual Circle</h2>
     <p>
       Every finished run pays Runes: ${D.runes.base} for playing, ${D.runes.wave} for each wave cleared, ${D.runes.boss} for each boss and
-      ${D.runes.best} for a new best. The Ritual Circle, under PLAY on the main menu, spends them on more <b>choices</b>, never on a stronger
-      wizard: packs of cards that join the pool, an ability to start with (${D.runes.ability}), robe colours (${D.runes.color}) and
-      curses (${D.runes.curse}) that make runs harder for more Runes. It also holds the <b>daily ritual</b>: the same place, family,
+      ${D.runes.best} for a new best. The Ritual Circle opens between picking the place and picking the family, and spends them on more <b>choices</b>,
+      never on a stronger wizard: packs of cards that join the pool, an ability to bring with you (${D.runes.ability}) and
+      curses (${D.runes.curse}) that make runs harder for more Runes. <b>Today's run</b>, under PLAY, is the same place, family,
       map and cards for everyone that day, and only your first try is scored.
     </p>
     <table>
@@ -377,6 +395,21 @@ function guidePage() {
         ${D.runes.curses.map((q) => `<tr><td>${esc(q.n)}</td><td>${esc(q.d)}</td><td>+${Math.round(q.bonus * 100)}%</td></tr>`).join("\n        ")}
       </tbody>
     </table>
+
+    <h2 id="skins">The shop: skins</h2>
+    <p>
+      The SHOP sign on the main menu sells looks for Runes, cheapest first: skins for the wizard and skins for the orb. They change how
+      you look, never how strong you are. A plain robe colour is ${D.skins.robe} Runes and a plain orb colour ${D.skins.dye}. The two at the
+      bottom are not for sale: a boss gives them the first time you beat it. Skins are for runs you play alone; in a party
+      everyone picks a colour in the lobby.
+    </p>
+    ${["wizard", "orb"].map((w) => `<h3>${w === "wizard" ? "Wizard skins" : "Orb skins"}</h3>
+    <table>
+      <thead><tr><th>Skin</th><th></th><th>Runes</th></tr></thead>
+      <tbody>
+        ${D.skins[w].map((s) => `<tr><td>${esc(s.n)}</td><td>${esc(s.d)}</td><td>${s.beat ? `Beat the ${esc(spaced(s.beat))}` : s.cost}</td></tr>`).join("\n        ")}
+      </tbody>
+    </table>`).join("\n    ")}
 
     <h2 id="difficulty">Difficulty</h2>
     <p>
@@ -398,7 +431,9 @@ function guidePage() {
       { id: "upgrades", label: "The upgrade screen" },
       { id: "drops", label: "Staying alive" },
       { id: "places", label: "Places" },
+      { id: "events", label: "Place events" },
       { id: "runes", label: "Runes" },
+      { id: "skins", label: "The shop: skins" },
       { id: "difficulty", label: "Difficulty" },
     ],
     body,
@@ -548,8 +583,10 @@ function bestiaryPage() {
    ═══════════════════════════════════════════════════════════════════ */
 function bossesPage() {
   const rot = D.consts.bossRotation;
+  // Then the bosses no place has.
+  const all = rot.concat(Object.keys(C.BOSSES).filter((k) => !rot.includes(k)));
 
-  const sections = rot
+  const sections = all
     .map((key, i) => {
       const e = ENEMY_BY_KEY[key];
       const b = C.BOSSES[key];
@@ -587,18 +624,17 @@ function bossesPage() {
 
   const body = `    <div class="note">${C.BOSS_SHARED}</div>
 
-    <h2 id="rotation">The rotation</h2>
+    <h2 id="rotation">Who comes where</h2>
     <p>
-      A boss arrives every tenth wave and the order is fixed, cycling through
-      ${rot.length} of them:
+      A boss arrives every tenth wave, and which one depends on the place:
     </p>
     <table>
-      <thead><tr><th>Wave</th><th>Boss</th><th></th></tr></thead>
+      <thead><tr><th>Place</th><th>Boss</th><th></th></tr></thead>
       <tbody>
         ${rot
           .map((k, i) => {
             const e = ENEMY_BY_KEY[k];
-            return `<tr><td>${(i + 1) * 10}, ${(i + 1) * 10 + rot.length * 10}, …</td><td><a href="#${slug(
+            return `<tr><td>${esc(D.places[i].n)}</td><td><a href="#${slug(
               k
             )}">${esc(e?.x.boss_name || k)}</a></td><td>${esc(C.ENEMY_NOTE[k] || "")}</td></tr>`;
           })
@@ -611,9 +647,9 @@ ${sections}`;
   return page({
     file: "bosses.html",
     title: "Bosses",
-    lead: "Three fights, each asking something different. The first asks you to read it, the second to already be moving, and the third takes your best cards away for the length of the fight.",
-    toc: [{ id: "rotation", label: "The rotation" }].concat(
-      rot.map((k) => ({ id: slug(k), label: ENEMY_BY_KEY[k]?.x.boss_name || k }))
+    lead: "One boss for each place, equally strong, and each asking something different of you.",
+    toc: [{ id: "rotation", label: "Who comes where" }].concat(
+      all.map((k) => ({ id: slug(k), label: ENEMY_BY_KEY[k]?.x.boss_name || k }))
     ),
     body,
   });
@@ -651,7 +687,7 @@ function scalingPara() {
       A boss wave sends only ${Math.round(s.BOSS_WAVE_COUNT * 100)}% of its normal count as an
       escort, and no more than ${s.BOSS_WAVE_ALIVE} enemies are alive at once, the boss included.
       No boss summons help.
-      Bosses keep a gentler speed ramp (${p(s.BOSS_SPEED_SCALE)} a wave) so the Revenant can
+      Bosses keep a gentler speed ramp (${p(s.BOSS_SPEED_SCALE)} a wave) so they can
       always be outrun.
     </p>`;
 }
@@ -858,6 +894,8 @@ function familiesPage() {
       Every card belongs to exactly one family. Each card you own in a family multiplies the draw
       weight of that family's other cards by <b>+${Math.round((fc.PULL || 0) * 100)}%</b>, up to
       <b>${fc.CAP}</b> cards' worth (×${(1 + (fc.PULL || 0) * (fc.CAP || 0)).toFixed(1)} at most).
+      The family you started the run with is pulled up another +${Math.round(fc.HOME * 100)}%, and so is any family you
+      own <b>${fc.SET}</b> cards of, by +${Math.round(fc.SET_PULL * 100)}%.
       Rarity, the difficulty's odds and family all multiply together, so a family you lean into
       still keeps its legendaries rare. Your two leading families also
       <a href="builds.html#names">name the build</a>.
@@ -1199,7 +1237,7 @@ function buildsPage() {
   const priceRows = (shop.waves || [])
     .map(
       (w) =>
-        `<tr><td>after wave <b>${w.wave}</b></td><td>${Math.max(1, Math.floor(shop.utilityUnits * w.unit + 0.5))}</td><td>${Math.max(1, Math.floor(shop.restockUnits * w.unit + 0.5))}</td></tr>`
+        `<tr><td>after wave <b>${w.wave}</b></td><td>${Math.max(1, Math.floor(shop.restockUnits * w.unit + 0.5))}</td></tr>`
     )
     .join("\n        ");
   const transRows = (shop.transmute || [])
@@ -1240,19 +1278,18 @@ function buildsPage() {
       <a href="bestiary.html">bestiary</a>) — an elite rolls its range <b>${ess.eliteRolls}</b> times,
       and a boss pays <b>${(ess.boss || []).join("–")}</b>. Small purple motes fly from the body to the
       counter in the top-right as it is paid (the same counter stays lit over the shop). The Taxed
-      curse pays 70% of it, and nine <a href="#essence-cards">cards</a> deal in it. The shop is an
-      <a href="abilities.html">ability</a> down the left (the only place one is sold), a
-      <a href="#family-items">row for each of your two biggest families</a> beside it — a boost and a
-      pack — then Transmute, then Reroll and Leave. Packs are its only cards, and it is mouse
-      only, like the card screen.
-      A price is a number of <b>units</b> — an ability <code>${shop.utilityUnits}</code> — times the
+      curse pays 70% of it, and nine <a href="#essence-cards">cards</a> deal in it. The shop is a
+      <a href="#family-items">row for each of your two biggest families</a> — a boost and a
+      pack — then Transmute, then Reroll and Leave. Packs are its only cards, and they turn over like
+      a wave's hand does.
+      A price is a number of <b>units</b> — a pack <code>${shop.packUnits}</code> — times the
       size of the wave you just cleared: income is kills and the kill count grows with the wave, so
       one curve keeps a visit worth about the same at wave 5 and at wave 40. A reroll costs
       <code>${shop.restockUnits}</code> units, and <code>${shop.restockStep}</code> more each time in
-      the same visit.
+      the same visit.${D.difficulties.filter((d) => d.priceMult).map((d) => ` On <b>${esc(d.n)}</b> every price is ×${d.priceMult}.`).join("")}
     </p>
     <table>
-      <thead><tr><th>Visit</th><th>Ability</th><th>Reroll</th></tr></thead>
+      <thead><tr><th>Visit</th><th>Reroll</th></tr></thead>
       <tbody>
         ${priceRows}
       </tbody>
@@ -1476,7 +1513,8 @@ function wavesPage() {
       screen edge point to them.
     </p>
     <p>
-      A wave can also carry <b>one</b> event: a modifier, or a designed roster. Never both — two
+      A wave can also carry <b>one</b> event: a modifier, a designed roster, or the
+      <a href="guide.html#events">place's own</a>. Never more than one — two
       banners at once is two things to read and no time to read either.
     </p>
     ${scalingPara()}
@@ -1514,9 +1552,9 @@ function wavesPage() {
 
     <h2 id="bossrot">Boss waves</h2>
     <p>
-      Every tenth wave, in a fixed order: ${rot
-        .map((k, i) => `<b>wave ${(i + 1) * 10}</b> is <a href="bosses.html#${slug(k)}">${esc(ENEMY_BY_KEY[k]?.x.boss_name || k)}</a>`)
-        .join(", ")}, then it cycles.
+      Every tenth wave, and always the place's own: ${rot
+        .map((k, i) => `<b>${esc(D.places[i].n)}</b> has the <a href="bosses.html#${slug(k)}">${esc(spaced(k))}</a>`)
+        .join(", ")}.
     </p>
     ${EMPTY}`;
 

@@ -303,7 +303,6 @@ local function build()
     local SPAWN_WEIGHTS = need(wmLocals, "SPAWN_WEIGHTS",  "WaveManager") or {}
     local CONC_CAP      = need(wmLocals, "CONCURRENT_CAP", "WaveManager") or {}
     local ENEMY_CLASS   = need(wmLocals, "ENEMY_CLASS",    "WaveManager") or {}
-    local BOSS_ROTATION = need(wmLocals, "BOSS_ROTATION",  "WaveManager") or {}
 
     -- ENEMY_CLASS maps a type to a CONSTRUCTOR CLOSURE, not to the AI module --
     -- `function(x, y) return MeleeEnemy.new(x, y, "Mushroom") end`. The module
@@ -320,7 +319,7 @@ local function build()
         "MeleeEnemy", "RangedEnemy", "BomberEnemy", "VampireEnemy", "CasterEnemy",
         "FrogEnemy", "SplitterEnemy", "ShieldEnemy", "SupportEnemy",
         "EvilWizardEnemy", "BossEnemy", "RevenantBoss", "SlugEnemy",
-        "SiphonEnemy", "CollectorBoss", "BaseEnemy",
+        "SiphonEnemy", "CollectorBoss", "ElderOakBoss", "SnowBeastBoss", "CandleEnemy", "BaseEnemy",
     }
     local aiName = {}
     for _, f in ipairs(AI_FILES) do
@@ -362,7 +361,8 @@ local function build()
     for _, k in ipairs(sortedKeys(EnemyTypes)) do
         local e = EnemyTypes[k]
         local hb = e.hitbox or {}
-        local ai = aiOf(ENEMY_CLASS[k])
+        -- The candle's constructor requires its module when called, so it holds no upvalue.
+        local ai = aiOf(ENEMY_CLASS[k]) or (k == "LivingCandle" and "CandleEnemy" or nil)
         if ENEMY_CLASS[k] and not ai then
             REQUIRED_MISSING[#REQUIRED_MISSING + 1] = "AI module for " .. k .. " (add it to AI_FILES)"
             say("!! unresolved AI module for " .. k)
@@ -436,7 +436,7 @@ local function build()
         for _, fk in ipairs({ "healthMult", "damageMult", "speedMult", "rampMult",
                               "spawnIntervalMult", "maxAliveMult",
                               "healFrac", "healFlat", "rerolls", "banishes",
-                              "dropMult", "bossEvery", "bossHealthMult" }) do
+                              "dropMult", "bossEvery", "bossHealthMult", "priceMult" }) do
             put(row, fk, p[fk])
         end
         if type(p.rarityMult) == "table" then put(row, "rarityMult", scalarMap(p.rarityMult)) end
@@ -447,7 +447,7 @@ local function build()
     local consts = obj()
     put(consts, "bossRotation", (function()
         local a = arr({})
-        for _, b in ipairs(BOSS_ROTATION) do a[#a + 1] = b end
+        for _, p in ipairs(require("Utilities/systems/Places").DEFS) do a[#a + 1] = p.boss end
         return a
     end)())
     put(consts, "upgrade", scalarMap({
@@ -520,7 +520,9 @@ local function build()
                               -- The opening card picked with the family on the menu: one of these.
                               "start", arr(UpgradeManager.starterPool and UpgradeManager.starterPool(d.id) or {}))
     end
-    put(consts, "family", scalarMap({ PULL = Families.PULL, CAP = Families.CAP }))
+    put(consts, "family", scalarMap({ PULL = need(Families, "PULL", "Families"), CAP = need(Families, "CAP", "Families"),
+                                       HOME = need(Families, "HOME", "Families"), SET = need(Families, "SET", "Families"),
+                                       SET_PULL = need(Families, "SET_PULL", "Families") }))
 
     local curses = arr({})
     for _, c in ipairs(Curses.DEFS or {}) do
@@ -545,7 +547,6 @@ local function build()
                     "cards", scalarMap(UpgradeManager.ESSENCE_CARDS or {}))
     put(consts, "shop", obj(
         "every", Shop.EVERY,
-        "utilityUnits", need(shLocals, "UTILITY_UNITS", "Shop"),
         "restockUnits", need(shLocals, "RESTOCK_UNITS", "Shop"),
         "restockStep", need(shLocals, "RESTOCK_STEP", "Shop"),
         "boostUnits", arr({ unpack(Shop.BOOST_UNITS or {}) }),
@@ -622,11 +623,23 @@ local function build()
         local favor = {}
         for k in pairs(p.favor or {}) do favor[#favor + 1] = k end
         table.sort(favor)
-        places[#places + 1] = obj("id", p.id, "n", p.name, "d", p.blurb, "opens", p.opensText, "favor", arr(favor))
+        places[#places + 1] = obj("id", p.id, "n", p.name, "d", p.blurb, "opens", p.opensText, "favor", arr(favor),
+                                    "boss", p.boss, "swap", scalarMap(p.swap or {}))
     end
     put(consts, "ground", obj("lavaHurt", need(PlacesMod, "LAVA_HURT", "Places"), "lavaEvery", need(PlacesMod, "LAVA_EVERY", "Places"),
                               "spikeHurt", need(PlacesMod, "SPIKE_HURT", "Places"), "bounce", need(PlacesMod, "BOUNCE", "Places"),
                               "spikeBeat", PlacesMod.SPIKE_DOWN + PlacesMod.SPIKE_WARN + PlacesMod.SPIKE_UP, "spikeWarn", PlacesMod.SPIKE_WARN))
+    -- Each place's own event: its tuning is the capitals on its row.
+    local PE, events = require("Utilities/systems/PlaceEvents"), arr({})
+    for _, d in ipairs(PE.DEFS) do
+        local t = {}
+        for k, v in pairs(d) do if type(k) == "string" and k:match("^[A-Z_]+$") and type(v) == "number" then t[k] = v end end
+        events[#events + 1] = obj("id", d.id, "place", d.place, "n", d.name, "d", d.desc, "score", d.scoreMult, "t", scalarMap(t),
+                                  "burn", d.BURN and arr({ d.BURN[1], d.BURN[2] }) or nil)
+    end
+    put(consts, "eventEvery", need(PE, "EVERY", "PlaceEvents"))
+    local Obst = require("Objects/Obstacles/Obstacle")
+    put(consts, "chest", obj("units", need(Obst, "CHEST_UNITS", "Obstacle"), "least", need(Obst, "CHEST_LEAST", "Obstacle")))
     local RunesMod, packs, rcurses = require("Utilities/systems/Runes"), arr({}), arr({})
     for _, p in ipairs(RunesMod.PACKS) do
         local cards = arr({})
@@ -638,12 +651,34 @@ local function build()
                       "ability", RunesMod.ABILITY_COST, "color", RunesMod.COLOR_COST, "curse", RunesMod.CURSE_COST,
                       "packs", packs, "curses", rcurses)
 
+    -- ── The shop's looks, cheapest first, a boss's gift last ─────────────────
+    local function looks(list)
+        for i, l in ipairs(list) do l.i = i end
+        table.sort(list, function(a, b)
+            local ca, cb = a.beat and math.huge or a.cost, b.beat and math.huge or b.cost
+            if ca ~= cb then return ca < cb end
+            return a.i < b.i
+        end)
+        local out = arr({})
+        for _, l in ipairs(list) do out[#out + 1] = obj("n", l.n, "d", l.d, "cost", l.cost, "beat", l.beat) end
+        return out
+    end
+    local wiz, orbs = {}, {}
+    for _, s in ipairs(Seats.SKINS) do
+        wiz[#wiz + 1] = { n = s.name, d = s.text, beat = s.beat, cost = s.sheets and need(RunesMod, "COSTUME_COST", "Runes") or need(RunesMod, "SKIN_COST", "Runes") }
+    end
+    for _, b in ipairs(Seats.BALLS) do
+        orbs[#orbs + 1] = { n = b.name, d = b.text, beat = b.beat, cost = b.cost or need(RunesMod, "BALL_COST", "Runes") }
+    end
+    local skins = obj("robe", need(RunesMod, "COLOR_COST", "Runes"), "dye", need(RunesMod, "ORB_COST", "Runes"),
+                      "wizard", looks(wiz), "orb", looks(orbs))
+
     -- ── Out ──────────────────────────────────────────────────────────────────
     local root = obj("upgrades", ups, "achievements", achs,
                      "abilities", abis, "modifiers", mods, "enemies", ens,
                      "compositions", comps,
                      "difficulties", diffs, "families", fams, "curses", curses,
-                     "consts", consts, "pets", pets, "coop", coop, "places", places, "runes", runes)
+                     "consts", consts, "pets", pets, "coop", coop, "places", places, "runes", runes, "events", events, "skins", skins)
 
     local fh = assert(io.open(OUT, "wb"))
     fh:write(enc(root))

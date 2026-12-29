@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bestiary · Ricochet Ritual</title>
-<meta name="description" content="All 22 enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.">
+<meta name="description" content="All 26 enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
@@ -47,7 +47,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   <main>
     <div class="page-head" id="top">
       <h1>Bestiary</h1>
-      <p>All 22 enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.</p>
+      <p>All 26 enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.</p>
     </div>
     <div class="toolbar">
       <input class="filter" id="page-filter" type="search" placeholder="Filter enemies…" autocomplete="off" aria-label="Filter this page">
@@ -145,7 +145,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
           </div>
           <p>The first enemy that takes your movement away, and heals off you for doing it. He throws his cape open a fifth of a second before the bite: that is the moment to be elsewhere.</p>
           <div class="statline"><span class="stat">HP <b>85</b></span><span class="stat">essence <b>1–3</b></span><span class="stat">speed <b>55</b></span><span class="stat">damage <b>10</b></span><span class="stat">range <b>80</b></span><span class="stat">from wave <b>4</b></span><span class="stat">weight <b>3</b></span><span class="stat">hitbox <b>38×34</b></span></div>
-          <p class="tot">The original art. <a href="#bulwark">Bulwark</a>, <a href="#collector">Collector</a>, <a href="#nosferatu">Nosferatu</a>, <a href="#siphon">Siphon</a> are recolours of it.</p>
+          <p class="tot">The original art. <a href="#bulwark">Bulwark</a>, <a href="#nosferatu">Nosferatu</a>, <a href="#siphon">Siphon</a> are recolours of it.</p>
         </div>
       </div>
       <div class="beast" id="evilwizard" style="--stripe:var(--legendary)"
@@ -386,15 +386,49 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
           <p class="tot">The fourth SupportEnemy, told apart by <code>plague_range</code> in its row, and it carries <code>keep_min</code>/<code>keep_max</code> of its own so it stands inside its ring rather than at a healer's distance. Its cloud is the Slug's ball with a cloud for a pool. It wears its own plague doctor sheets, and its health bar is lifted clear of the hat.</p>
         </div>
       </div>
+      <div class="beast" id="icespirit" style="--stripe:var(--rare)"
+        data-hay="icespirit ranged what the fire spirit is in the frozen graveyard: the same pace and the same reach, with blocks of ice circling it that it throws one at a time. iceblock wave null"
+        data-boss="0" data-ranged="1"
+        data-variant="0">
+        <div class="portrait"><img src="assets/img/IceSpirit.png" alt="IceSpirit" loading="lazy" width="82"></div>
+        <div class="beast-body">
+          <div class="beast-head" data-anchor>
+            <h3>IceSpirit</h3>
+            <span class="badge">Ranged</span>
+            
+            
+          </div>
+          <p>What the Fire Spirit is in the Frozen Graveyard: the same pace and the same reach, with blocks of ice circling it that it throws one at a time.</p>
+          <div class="statline"><span class="stat">HP <b>40</b></span><span class="stat">essence <b>0–2</b></span><span class="stat">speed <b>40</b></span><span class="stat">damage <b>8</b></span><span class="stat">range <b>300</b></span><span class="stat">fires <b>IceBlock</b></span><span class="stat">hitbox <b>28×38</b></span></div>
+          
+        </div>
+      </div>
+      <div class="beast" id="livingcandle" style="--stripe:var(--uncommon)"
+        data-hay="livingcandle hopper what the fire spirit is in the dungeon: a candle on a dish that hops after you and throws the flame off its own wick. it has to be on the ground to shoot. when the torches go out, its flame still lights the floor round it. candlefire wave null"
+        data-boss="0" data-ranged="1"
+        data-variant="0">
+        <div class="portrait"><img src="assets/img/LivingCandle.png" alt="LivingCandle" loading="lazy" width="82"></div>
+        <div class="beast-body">
+          <div class="beast-head" data-anchor>
+            <h3>LivingCandle</h3>
+            <span class="badge">Hopper</span>
+            
+            
+          </div>
+          <p>What the Fire Spirit is in the Dungeon: a candle on a dish that hops after you and throws the flame off its own wick. It has to be on the ground to shoot. When the torches go out, its flame still lights the floor round it.</p>
+          <div class="statline"><span class="stat">HP <b>40</b></span><span class="stat">essence <b>0–2</b></span><span class="stat">speed <b>40</b></span><span class="stat">damage <b>8</b></span><span class="stat">range <b>300</b></span><span class="stat">fires <b>CandleFire</b></span><span class="stat">hitbox <b>24×38</b></span></div>
+          
+        </div>
+      </div>
     </div>
 
     <h2 id="bosses">Bosses</h2>
     <p>Exempt from wave modifiers' health multipliers, and never elite. <a href="bosses.html">The fights in full →</a></p>
     <div class="rows">
       <div class="beast" id="collector" style="--stripe:var(--legendary)"
-        data-hay="collector boss the third fight, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives. wave null"
+        data-hay="collector boss the dungeon's boss, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives. wave null"
         data-boss="1" data-ranged="1"
-        data-variant="1">
+        data-variant="0">
         <div class="portrait"><img src="assets/img/Collector.png" alt="Collector" loading="lazy" width="82"></div>
         <div class="beast-body">
           <div class="beast-head" data-anchor>
@@ -403,13 +437,13 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
             <span class="badge plain">Collector</span>
              <a href="bosses.html#collector" class="tot">full fight →</a>
           </div>
-          <p>The third fight, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives.</p>
+          <p>The Dungeon's boss, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives.</p>
           <div class="statline"><span class="stat">HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>70</b></span><span class="stat">damage <b>20</b></span><span class="stat">range <b>430</b></span><span class="stat">hitbox <b>70×66</b></span></div>
-          <p class="tot">A recolour of <a href="#vampire">Vampire</a>'s art, told apart by a colour tint.</p><p class="tot">On the vampire sheet, TINTED gold: the cloak is too dark for a hue rotation to reach gold (a rotation keeps luminance), while a multiply turns the hands and fangs gold and warms the cape to a dark brown.</p>
+          
         </div>
       </div>
       <div class="beast" id="dreadsovereign" style="--stripe:var(--legendary)"
-        data-hay="dreadsovereign boss a siege engine. it walks, and the fight is read from a distance. fireball wave null"
+        data-hay="dreadsovereign boss the ember ruins' boss, a siege engine. it walks, and the fight is read from a distance. fireball wave null"
         data-boss="1" data-ranged="1"
         data-variant="1">
         <div class="portrait"><img src="assets/img/DreadSovereign.png" alt="DreadSovereign" loading="lazy" width="82"></div>
@@ -420,13 +454,30 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
             <span class="badge plain">DreadSovereign</span>
              <a href="bosses.html#dreadsovereign" class="tot">full fight →</a>
           </div>
-          <p>A siege engine. It walks, and the fight is read from a distance.</p>
-          <div class="statline"><span class="stat">HP <b>2200</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>42</b></span><span class="stat">damage <b>22</b></span><span class="stat">range <b>460</b></span><span class="stat">fires <b>Fireball</b></span><span class="stat">hitbox <b>74×66</b></span></div>
+          <p>The Ember Ruins' boss, a siege engine. It walks, and the fight is read from a distance.</p>
+          <div class="statline"><span class="stat">HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>42</b></span><span class="stat">damage <b>20</b></span><span class="stat">range <b>460</b></span><span class="stat">fires <b>Fireball</b></span><span class="stat">hitbox <b>74×66</b></span></div>
           <p class="tot">A recolour of <a href="#evilwizard">EvilWizard</a>'s art, told apart by a hue rotation.</p>
         </div>
       </div>
+      <div class="beast" id="elderoak" style="--stripe:var(--legendary)"
+        data-hay="elderoak boss the mossy forest's boss. slow, and everything it does is told well ahead, but the ground itself fights for it. wave null"
+        data-boss="1" data-ranged="0"
+        data-variant="0">
+        <div class="portrait"><img src="assets/img/ElderOak.png" alt="ElderOak" loading="lazy" width="82"></div>
+        <div class="beast-body">
+          <div class="beast-head" data-anchor>
+            <h3>ELDER OAK</h3>
+            <span class="badge">Boss</span>
+            <span class="badge plain">ElderOak</span>
+             <a href="bosses.html#elderoak" class="tot">full fight →</a>
+          </div>
+          <p>The Mossy Forest's boss. Slow, and everything it does is told well ahead, but the ground itself fights for it.</p>
+          <div class="statline"><span class="stat">HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>58</b></span><span class="stat">damage <b>20</b></span><span class="stat">hitbox <b>62×70</b></span></div>
+          
+        </div>
+      </div>
       <div class="beast" id="palerevenant" style="--stripe:var(--legendary)"
-        data-hay="palerevenant boss the opposite fight: it runs, and you have to be moving already. wave null"
+        data-hay="palerevenant boss no place's boss: it only comes from the f3 developer menu. it runs, and you have to be moving already. wave null"
         data-boss="1" data-ranged="0"
         data-variant="1">
         <div class="portrait"><img src="assets/img/PaleRevenant.png" alt="PaleRevenant" loading="lazy" width="82"></div>
@@ -437,9 +488,26 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
             <span class="badge plain">PaleRevenant</span>
              <a href="bosses.html#palerevenant" class="tot">full fight →</a>
           </div>
-          <p>The opposite fight: it runs, and you have to be moving already.</p>
-          <div class="statline"><span class="stat">HP <b>1720</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>120</b></span><span class="stat">damage <b>19</b></span><span class="stat">hitbox <b>58×58</b></span></div>
+          <p>No place's boss: it only comes from the F3 developer menu. It runs, and you have to be moving already.</p>
+          <div class="statline"><span class="stat">HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>120</b></span><span class="stat">damage <b>20</b></span><span class="stat">hitbox <b>58×58</b></span></div>
           <p class="tot">No projectile at all — even the Phantom Cross is aimed at your feet, not fired. It goes straight through trees and rocks, so scenery is no cover from it. Its speed is capped below the wizard's own, on purpose, even at phase three.</p>
+        </div>
+      </div>
+      <div class="beast" id="snowbeast" style="--stripe:var(--legendary)"
+        data-hay="snowbeast boss the frozen graveyard's boss. every attack is shown first, and each asks you to leave a different shape. wave null"
+        data-boss="1" data-ranged="0"
+        data-variant="0">
+        <div class="portrait"><img src="assets/img/SnowBeast.png" alt="SnowBeast" loading="lazy" width="82"></div>
+        <div class="beast-body">
+          <div class="beast-head" data-anchor>
+            <h3>SNOW BEAST</h3>
+            <span class="badge">Boss</span>
+            <span class="badge plain">SnowBeast</span>
+             <a href="bosses.html#snowbeast" class="tot">full fight →</a>
+          </div>
+          <p>The Frozen Graveyard's boss. Every attack is shown first, and each asks you to leave a different shape.</p>
+          <div class="statline"><span class="stat">HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>74</b></span><span class="stat">damage <b>20</b></span><span class="stat">hitbox <b>66×68</b></span></div>
+          
         </div>
       </div>
     </div>
@@ -502,12 +570,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-meta"><div class="per"><a href="#bulwark">Bulwark</a></div></div>
       </div>
       <div class="row" id="ai-collectorboss" style="--stripe:var(--legendary)" data-hay="collectorboss boss the thief. it takes your three best cards when it arrives and keeps its distance for the
-        whole fight — coin fans that trees stop, a grab lane that yanks you in, chests that burst
-        around you, a blink away. killing it gives every card back.">
+        whole fight — coin fans that cover stops, a grab lane that yanks you in, chests and money bags
+        that burst around you, a blink away. killing it gives every card back.">
         <div class="r-name" data-anchor><span>Boss</span><span class="r-key">CollectorBoss</span></div>
         <div class="r-desc">The thief. It takes your three best cards when it arrives and keeps its distance for the
-        whole fight — coin fans that trees stop, a grab lane that yanks you in, chests that burst
-        around you, a blink away. Killing it gives every card back.</div>
+        whole fight — coin fans that cover stops, a grab lane that yanks you in, chests and money bags
+        that burst around you, a blink away. Killing it gives every card back.</div>
         <div class="r-meta"><div class="per"><a href="#collector">Collector</a></div></div>
       </div>
       <div class="row" id="ai-bossenemy" style="--stripe:var(--legendary)" data-hay="bossenemy boss three phases with an enrage flash at each threshold, a screen-wide health bar, and
@@ -520,6 +588,13 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         From range it cycles five bullet patterns in a fixed order per phase, each asking a
         different movement of you.</div>
         <div class="r-meta"><div class="per"><a href="#dreadsovereign">DreadSovereign</a></div></div>
+      </div>
+      <div class="row" id="ai-elderoakboss" style="--stripe:var(--legendary)" data-hay="elderoakboss boss the slow one, with the ground on its side: roots under your feet, arms of leaves, a closing
+        ring of thorns, and a long arm for anyone who stands too close.">
+        <div class="r-name" data-anchor><span>Boss</span><span class="r-key">ElderOakBoss</span></div>
+        <div class="r-desc">The slow one, with the ground on its side: roots under your feet, arms of leaves, a closing
+        ring of thorns, and a long arm for anyone who stands too close.</div>
+        <div class="r-meta"><div class="per"><a href="#elderoak">ElderOak</a></div></div>
       </div>
       <div class="row" id="ai-evilwizardenemy" style="--stripe:var(--legendary)" data-hay="evilwizardenemy caster stands still and drips a chain of grasping hands along the line to where you were when
         the cast began. a hand that closes roots you for 1s and deals the caster's damage. taking a hit
@@ -553,7 +628,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         Blind, it circles you at range looking for one, then closes in round whatever is in the
         way. So the answer is to close, to leave, or to put a tree between you — never to trade
         in the open.</div>
-        <div class="r-meta"><div class="per"><a href="#firespirit">FireSpirit</a>, <a href="#hivemind">Hivemind</a>, <a href="#wisp">Wisp</a></div></div>
+        <div class="r-meta"><div class="per"><a href="#firespirit">FireSpirit</a>, <a href="#hivemind">Hivemind</a>, <a href="#icespirit">IceSpirit</a>, <a href="#wisp">Wisp</a></div></div>
       </div>
       <div class="row" id="ai-frogenemy" style="--stripe:var(--warn)" data-hay="frogenemy leaper chase → windup → dash → recover. it closes in small hops (moving only while airborne),
         crouches at range, flashes a green ground lane, then leaps.
@@ -573,6 +648,15 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         anything solid: the lane stops at the first wall, tree or rock, and so does the frog. With
         less than half a leap of open ground in front of it, it hops closer instead.</div>
         <div class="r-meta"><div class="per"><a href="#frog">Frog</a></div></div>
+      </div>
+      <div class="row" id="ai-candleenemy" style="--stripe:var(--uncommon)" data-hay="candleenemy hopper a ranged enemy that gets about in jumps, like the frog: it sits, gathers itself, leaps and
+        lands, and all of its travel is in the air. it only shoots with its dish on the floor, so the
+        landing is when to watch it.">
+        <div class="r-name" data-anchor><span>Hopper</span><span class="r-key">CandleEnemy</span></div>
+        <div class="r-desc">A ranged enemy that gets about in jumps, like the Frog: it sits, gathers itself, leaps and
+        lands, and all of its travel is in the air. It only shoots with its dish on the floor, so the
+        landing is when to watch it.</div>
+        <div class="r-meta"><div class="per"><a href="#livingcandle">LivingCandle</a></div></div>
       </div>
       <div class="row" id="ai-vampireenemy" style="--stripe:var(--epic)" data-hay="vampireenemy vampire bites for contact damage, heals itself, and &lt;b&gt;roots you&lt;/b&gt; for 0.6s while it drinks.
         killing it mid-bite frees you immediately, which makes it the one enemy where burst
@@ -621,6 +705,13 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         an ordinary hit, so every defensive card applies to it. The pools outlast the thing that
         made them, so killing it stops the line from growing and does nothing about the line.</div>
         <div class="r-meta"><div class="per"><a href="#slug">Slug</a></div></div>
+      </div>
+      <div class="row" id="ai-snowbeastboss" style="--stripe:var(--legendary)" data-hay="snowbeastboss boss everything he does lands somewhere you were shown first: lobbed snowballs, lanes of ice
+        that stay standing, a leap, and a cone of freezing breath that follows you.">
+        <div class="r-name" data-anchor><span>Boss</span><span class="r-key">SnowBeastBoss</span></div>
+        <div class="r-desc">Everything he does lands somewhere you were shown first: lobbed snowballs, lanes of ice
+        that stay standing, a leap, and a cone of freezing breath that follows you.</div>
+        <div class="r-meta"><div class="per"><a href="#snowbeast">SnowBeast</a></div></div>
       </div>
       <div class="row" id="ai-splitterenemy" style="--stripe:var(--uncommon)" data-hay="splitterenemy splitter an ordinary melee enemy until it dies. death spawns two children — of the type named in
         its own row — each at a fraction of the parent's max health, with a moment of

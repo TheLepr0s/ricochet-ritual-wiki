@@ -50,26 +50,26 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <p>A wave-survival game about one orb, thrown and recalled. You get one orb. Everything else is a consequence of that.</p>
     </div>
     <div class="counts">
-      <div class="count"><b>22</b><span>enemies</span></div>
+      <div class="count"><b>26</b><span>enemies</span></div>
       <div class="count"><b>186</b><span>cards</span></div>
       <div class="count"><b>12</b><span>abilities</span></div>
       <div class="count"><b>8</b><span>modifiers</span></div>
       <div class="count"><b>6</b><span>special waves</span></div>
-      <div class="count"><b>136</b><span>achievements</span></div>
-      <div class="count"><b>3</b><span>bosses</span></div>
+      <div class="count"><b>137</b><span>achievements</span></div>
+      <div class="count"><b>4</b><span>bosses</span></div>
     </div>
 
     <div class="tiles">
       <a class="tile" href="guide.html"><b>▶ How to play</b><span>Controls, the run loop, and what the orb actually does.</span></a>
       <a class="tile" href="coop.html"><b>⚇ Co-op</b><span>Up to 4 wizards: party links, how a party scales the waves, and the revive shrines.</span></a>
       <a class="tile" href="bestiary.html"><b>☠ Bestiary</b><span>Every enemy, what drives it, and when it starts appearing.</span></a>
-      <a class="tile" href="bosses.html"><b>♛ Bosses</b><span>The three boss fights, attack by attack.</span></a>
+      <a class="tile" href="bosses.html"><b>♛ Bosses</b><span>Every place's boss, attack by attack.</span></a>
       <a class="tile" href="cards.html"><b>🂠 Upgrade cards</b><span>All 186 upgrade cards, with stack caps, prerequisites and exclusions.</span></a>
       <a class="tile" href="families.html"><b>❂ Families</b><span>The twelve families: the one you start with, their traits, and every card in each.</span></a>
       <a class="tile" href="builds.html"><b>✧ Builds &amp; shop</b><span>Build names, curses, and the Essence Shop.</span></a>
       <a class="tile" href="abilities.html"><b>✦ Abilities</b><span>The twelve F-key abilities, and how they measured against each other.</span></a>
       <a class="tile" href="waves.html"><b>≋ Waves</b><span>Difficulty, modifiers, special waves, elites and the boss rotation.</span></a>
-      <a class="tile" href="achievements.html"><b>★ Achievements</b><span>All 136, including the hidden ones.</span></a>
+      <a class="tile" href="achievements.html"><b>★ Achievements</b><span>All 137, including the hidden ones.</span></a>
       <a class="tile" href="systems.html"><b>⚙ Systems</b><span>Damage, drops, score and sound — how the machinery fits together.</span></a>
     </div>
 
@@ -87,12 +87,14 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         catches it — you do not have to wait for it to come to rest.</p>
     <h3>A wave, then one card</h3>
     <p>Clear the field and the upgrade screen deals three cards, and you take <b>one</b>.
-        Utility abilities are not dealt here: they are sold only in the Essence Shop. Rerolls
+        Utility abilities are not dealt here: they are picked in the Ritual Circle before the run. The
+        next wave, and whatever it brings, only begins once you have chosen. Rerolls
         and banishes accumulate on a timer rather than being spent currency, so a bad screen
         late in a run is a smaller disaster than a bad screen early.</p>
     <h3>A build, not a pile</h3>
     <p>Every card belongs to one of twelve <a href="families.html">families</a>, and every card you
-        own in a family makes that family's other cards likelier to turn up — so an early lean
+        own in a family makes that family's other cards likelier to turn up, the family you started
+        with likelier still, and any family you hold three cards of again — so an early lean
         compounds into an identity. Hold <b>3, 5 and 7</b> different cards of one family and its three
         <a href="families.html#traits">traits</a> switch on, tracked in a column on the right of the
         screen; a card that would complete one says so above it. A run starts with one card from
@@ -101,9 +103,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         with your build's name — the leading family's adjective and the runner-up's noun, a
         <i>Frost Juggernaut</i> — and each build name keeps its own records.</p>
     <h3>Every fifth wave, the Essence Shop</h3>
-    <p>Kills earn essence — one each, five for an elite, twenty-five for a boss — and after every
-        fifth wave the free card is replaced by a <a href="builds.html#shop">shop</a>: an ability,
-        a boost and a card pack for each of your two biggest families, a reroll, and <b>Transmute</b>, which sacrifices random cards you own for a choice
+    <p>Kills earn essence — the stronger the enemy, the more — and after every
+        fifth wave, once you have taken your free card, a <a href="builds.html#shop">shop</a> opens: a boost and a card pack for each of your two biggest families, a reroll, and <b>Transmute</b>, which sacrifices random cards you own for a choice
         of one a rarity higher. Unspent essence carries over, and your total sits in the top-right
         corner beside a purple orb.</p>
     <h3>Your first run</h3>
@@ -121,8 +122,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         toward the recap.</p>
     <h3>It gets specific, not just bigger</h3>
     <p>Waves ramp, but the interesting pressure comes from named events: a modifier that
-        changes the rules of one wave, a designed wave built from one kind of enemy, and a
-        fixed boss every tenth. None of them are simply "the same wave with more health".</p>
+        changes the rules of one wave, a designed wave built from one kind of enemy, the
+        <a href="guide.html#events">place's own event</a>, and the <a href="bosses.html">place's boss</a> every tenth. None of them are simply "the same wave with more health".</p>
     <h3>The field is part of the fight</h3>
     <p>Trees are cover, not just obstacles. A ranged enemy only fires with a clear line to
         you and its shots die on the first tree they cross (they fly over rocks and stumps), and
@@ -157,14 +158,14 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <tr><td>Modifier</td><td>A named rule change applied to a single wave, announced by a banner.</td></tr>
         <tr><td>Special wave</td><td>A wave built from a hand-picked roster instead of the usual weighted table.</td></tr>
         <tr><td>Starting family</td><td>Picked on the circle before a run. The run starts with one of that family's weakest cards.</td></tr>
-        <tr><td>Utility</td><td>The F-key ability. Sold only in the Essence Shop, one a visit; you hold one at a time.</td></tr>
+        <tr><td>Utility</td><td>The F-key ability. Unlocked with Runes and picked in the Ritual Circle before a run; you bring one at a time.</td></tr>
         <tr><td>Stack cap</td><td>How many times a repeatable card can be taken. At the cap it stops being offered.</td></tr>
         <tr><td>Banish</td><td>Removing a card from the pool for the rest of the run, rather than rerolling the screen.</td></tr>
         <tr><td>Cover</td><td>A tree between you and a ranged enemy. Its shots die on the first tree they cross (rocks and stumps they fly over), and it will not fire without a clear line.</td></tr>
         <tr><td>Family</td><td>One of twelve groups every card belongs to. Owning a family's cards makes its other cards likelier, and your two leading families name the build.</td></tr>
         <tr><td>Trait</td><td>A family's tiers, I, II and III, switched on by owning 3, 5 and 7 different cards of it (2, 4 and 6 for Kinetic; 3, 4 and 7 for Frost and Void). Never bought or picked; a card given up takes its tier with it. Shown in a column on the right of the screen.</td></tr>
         <tr><td>Curse</td><td>The downside a legendary bought in the Essence Shop comes with, printed on the card. It lasts the rest of the run.</td></tr>
-        <tr><td>Essence</td><td>The Essence Shop's currency, shown top-right with a purple orb: one a kill, five an elite, twenty-five a boss. Carried over between shops.</td></tr>
+        <tr><td>Essence</td><td>The Essence Shop's currency, shown top-right with a purple orb: every kill pays by how strong the enemy was, and the Dungeon's chests hold some. Carried over between shops.</td></tr>
         <tr><td>Transmute</td><td>Sacrificing random cards you own of one rarity, in the Essence Shop, for a choice of one card a rarity higher.</td></tr>
       </tbody>
     </table>

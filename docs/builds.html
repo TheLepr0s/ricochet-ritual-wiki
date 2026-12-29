@@ -104,40 +104,39 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </table>
 
     <h2 id="shop">The Essence Shop</h2>
-    <p>After every fifth wave the free card is replaced by the <b>Essence
-  Shop</b>. Essence comes from every death, whoever or whatever landed it: pets, burns and a
+    <p>After every fifth wave, once you have taken your free card, the <b>Essence
+  Shop</b> opens. Essence comes from every death, whoever or whatever landed it: pets, burns and a
   bomber's own blast all pay, and how much depends on how strong the enemy was. Unspent essence
-  carries over, so saving through one shop for a legendary at the next is a real plan. Extra
-  cards the wave owes you — Tithe, a boss kill's bonus — are still dealt as ordinary hands once
-  you leave.</p>
+  carries over, so saving through one shop for a legendary at the next is a real plan. Any
+  cards the wave owes you — Tithe, a boss kill's bonus — are dealt before it opens. In the Dungeon,
+  chests hold essence too: an orb breaks them open.</p>
     <p>
       Essence: a kill pays by how strong the enemy was — a range rolled on each kill, from
       <b>0–2</b> for a Mushroom to <b>3–6</b> for a Brute (every enemy's is in the
       <a href="bestiary.html">bestiary</a>) — an elite rolls its range <b>3</b> times,
       and a boss pays <b>30–45</b>. Small purple motes fly from the body to the
       counter in the top-right as it is paid (the same counter stays lit over the shop). The Taxed
-      curse pays 70% of it, and nine <a href="#essence-cards">cards</a> deal in it. The shop is an
-      <a href="abilities.html">ability</a> down the left (the only place one is sold), a
-      <a href="#family-items">row for each of your two biggest families</a> beside it — a boost and a
-      pack — then Transmute, then Reroll and Leave. Packs are its only cards, and it is mouse
-      only, like the card screen.
-      A price is a number of <b>units</b> — an ability <code>2.6</code> — times the
+      curse pays 70% of it, and nine <a href="#essence-cards">cards</a> deal in it. The shop is a
+      <a href="#family-items">row for each of your two biggest families</a> — a boost and a
+      pack — then Transmute, then Reroll and Leave. Packs are its only cards, and they turn over like
+      a wave's hand does.
+      A price is a number of <b>units</b> — a pack <code>2</code> — times the
       size of the wave you just cleared: income is kills and the kill count grows with the wave, so
       one curve keeps a visit worth about the same at wave 5 and at wave 40. A reroll costs
-      <code>0.6</code> units, and <code>0.3</code> more each time in
-      the same visit.
+      <code>0.35</code> units, and <code>0.2</code> more each time in
+      the same visit. On <b>EASY</b> every price is ×0.65.
     </p>
     <table>
-      <thead><tr><th>Visit</th><th>Ability</th><th>Reroll</th></tr></thead>
+      <thead><tr><th>Visit</th><th>Reroll</th></tr></thead>
       <tbody>
-        <tr><td>after wave <b>5</b></td><td>68</td><td>16</td></tr>
-        <tr><td>after wave <b>10</b></td><td>343</td><td>79</td></tr>
-        <tr><td>after wave <b>15</b></td><td>811</td><td>187</td></tr>
-        <tr><td>after wave <b>20</b></td><td>1451</td><td>335</td></tr>
-        <tr><td>after wave <b>25</b></td><td>2176</td><td>502</td></tr>
-        <tr><td>after wave <b>30</b></td><td>3006</td><td>694</td></tr>
-        <tr><td>after wave <b>35</b></td><td>3962</td><td>914</td></tr>
-        <tr><td>after wave <b>40</b></td><td>5060</td><td>1168</td></tr>
+        <tr><td>after wave <b>5</b></td><td>9</td></tr>
+        <tr><td>after wave <b>10</b></td><td>46</td></tr>
+        <tr><td>after wave <b>15</b></td><td>109</td></tr>
+        <tr><td>after wave <b>20</b></td><td>195</td></tr>
+        <tr><td>after wave <b>25</b></td><td>293</td></tr>
+        <tr><td>after wave <b>30</b></td><td>405</td></tr>
+        <tr><td>after wave <b>35</b></td><td>533</td></tr>
+        <tr><td>after wave <b>40</b></td><td>681</td></tr>
       </tbody>
     </table>
 
@@ -145,8 +144,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p><a href="cards.html#bloodmoney" style="color:var(--rare)">Blood Money</a> — Paid in red. Kills drop double essence while you are below half health.<br><a href="cards.html#bountyhunter" style="color:var(--uncommon)">Bounty Hunter</a> — Wanted, alive or dead. Elites drop twice as much essence, and bosses drop 50% more.<br><a href="cards.html#deeppockets" style="color:var(--common)">Deep Pockets</a> — Room for more. Kills drop 20% more essence per stack.<br><a href="cards.html#dragonshoard" style="color:var(--legendary)">Dragon's Hoard</a> — Sleep on it. The more essence you hold, the harder you hit -- up to +40% damage. Weighed against shop prices, so late-game riches count no more than early savings.<br><a href="cards.html#essencenova" style="color:var(--epic)">Essence Nova</a> — Brimming over. Every 12 kills' worth of essence you collect bursts out of you, hitting everything nearby for 45 damage. Grows with the waves.<br><a href="cards.html#interest" style="color:var(--rare)">Interest</a> — Savings grow. Every shop you open pays 15% interest on the essence you walked in with.<br><a href="cards.html#jackpot" style="color:var(--uncommon)">Jackpot</a> — Lucky strike. One kill in twenty pays its essence six times over.<br><a href="cards.html#spendthrift" style="color:var(--epic)">Spendthrift</a> — Money well spent. Everything you buy in the shop makes you stronger for the rest of the run: +2% damage a purchase, up to +24%.<br><a href="cards.html#tipjar" style="color:var(--uncommon)">Tip Jar</a> — The crowd pays up. Every combo tier you reach pays 2 essence for each tier you are on.</p>
     <p>Above rare, essence becomes power, and none of these cards
   counts raw essence — a late run holds thousands, and anything paid per essence would run away with
-  it. <b>Dragon's Hoard</b> weighs what you hold against shop prices, in <b>price units</b> (an
-  ability costs 2.6 of them): +40% × (1 − e<sup>−units/4</sup>),
+  it. <b>Dragon's Hoard</b> weighs what you hold against shop prices, in <b>price units</b> (a
+  pack costs 2 of them): +40% × (1 − e<sup>−units/4</sup>),
   so holding four units is +25% and forty is the full +40%, at wave 5 or
   wave 50 alike. <b>Spendthrift</b> is the opposite build — +2% a
   purchase, up to +24% — and the two cannot be held together.
@@ -156,7 +155,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   either damage card.</p>
 
     <h3 id="family-items">Family items</h3>
-    <p>Beside the ability, the shop shows a row for each of your <b>two
+    <p>The shop shows a row for each of your <b>two
   most prominent families</b> — the two you own the most cards in (a fresh run with fewer than two
   is shown a random one). Each panel is sold under its family's icon, the same icon every card of
   that family carries in its header, and holds two things: a boost (or, now and then, the
@@ -164,11 +163,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <ul>
       <li><b>One boost</b> — one of the family's own three (listed on each
         <a href="families.html#families">family's page</a>), drawn at random from those you do not own yet; a reroll draws again.
-        Each is bought once. They cost <code>2.2 / 3.2 / 4.4</code> units by
+        Each is bought once. They cost <code>1.2 / 1.7 / 2.3</code> units by
         their place, I to III.</li>
       <li><b>A pack</b> — three cards of that family you can still take, and you keep <b>one</b>
         (a legendary among them comes cursed). One a visit per family; a reroll puts it back.
-        <code>4</code> units.</li>
+        <code>2</code> units.</li>
       <li><b>The Recombobulator</b>, on 10% of visits (and
         of rerolls), standing in place of <b>one</b> panel's boost — every card you own in one family is given up, one copy at a time, and
   replaced by a random card of the <b>same rarity</b> from one other random family (the nearest
@@ -176,19 +175,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   the new one, first to first, second to second. A card nothing can take back — Twin Orbs, a Contract, or one something else depends
   on — stays. A legendary swapped in comes without a new curse: the one the old legendary brought
   stays with you. What it gave is shown before you go back to the shelf.
-        <code>2</code> units.</li>
+        <code>1</code> units.</li>
     </ul>
     <table>
       <thead><tr><th>Visit</th><th>Boost I</th><th>Boost II</th><th>Boost III</th><th>Pack</th><th>Recombobulator</th></tr></thead>
       <tbody>
-        <tr><td>after wave <b>5</b></td><td>57</td><td>83</td><td>114</td><td>104</td><td>52</td></tr>
-        <tr><td>after wave <b>10</b></td><td>290</td><td>422</td><td>581</td><td>528</td><td>264</td></tr>
-        <tr><td>after wave <b>15</b></td><td>686</td><td>998</td><td>1373</td><td>1248</td><td>624</td></tr>
-        <tr><td>after wave <b>20</b></td><td>1228</td><td>1786</td><td>2455</td><td>2232</td><td>1116</td></tr>
-        <tr><td>after wave <b>25</b></td><td>1841</td><td>2678</td><td>3683</td><td>3348</td><td>1674</td></tr>
-        <tr><td>after wave <b>30</b></td><td>2543</td><td>3699</td><td>5086</td><td>4624</td><td>2312</td></tr>
-        <tr><td>after wave <b>35</b></td><td>3353</td><td>4877</td><td>6706</td><td>6096</td><td>3048</td></tr>
-        <tr><td>after wave <b>40</b></td><td>4281</td><td>6227</td><td>8562</td><td>7784</td><td>3892</td></tr>
+        <tr><td>after wave <b>5</b></td><td>31</td><td>44</td><td>60</td><td>52</td><td>26</td></tr>
+        <tr><td>after wave <b>10</b></td><td>158</td><td>224</td><td>304</td><td>264</td><td>132</td></tr>
+        <tr><td>after wave <b>15</b></td><td>374</td><td>530</td><td>718</td><td>624</td><td>312</td></tr>
+        <tr><td>after wave <b>20</b></td><td>670</td><td>949</td><td>1283</td><td>1116</td><td>558</td></tr>
+        <tr><td>after wave <b>25</b></td><td>1004</td><td>1423</td><td>1925</td><td>1674</td><td>837</td></tr>
+        <tr><td>after wave <b>30</b></td><td>1387</td><td>1965</td><td>2659</td><td>2312</td><td>1156</td></tr>
+        <tr><td>after wave <b>35</b></td><td>1829</td><td>2591</td><td>3505</td><td>3048</td><td>1524</td></tr>
+        <tr><td>after wave <b>40</b></td><td>2335</td><td>3308</td><td>4476</td><td>3892</td><td>1946</td></tr>
       </tbody>
     </table>
 

@@ -50,7 +50,7 @@ export const CONTROLS = [
   { key: "Space",     act: "Blink",
     note: "Instant, passes through walls and enemies, and cannot land you inside geometry." },
   { key: "F",         act: "Utility ability",
-    note: "Only bound once you have bought one — abilities are sold only in the Essence Shop, one on every visit." },
+    note: "Only bound if you brought one: abilities are unlocked with Runes and picked in the Ritual Circle, before the run." },
   { key: "U",         act: "My Upgrades",
     note: "Lists every card you hold, coloured by rarity. Escape (or U again) closes it." },
   { key: "Escape",    act: "Pause",
@@ -80,14 +80,16 @@ export const LOOP = [
   {
     h: "A wave, then one card",
     p: `Clear the field and the upgrade screen deals three cards, and you take <b>one</b>.
-        Utility abilities are not dealt here: they are sold only in the Essence Shop. Rerolls
+        Utility abilities are not dealt here: they are picked in the Ritual Circle before the run. The
+        next wave, and whatever it brings, only begins once you have chosen. Rerolls
         and banishes accumulate on a timer rather than being spent currency, so a bad screen
         late in a run is a smaller disaster than a bad screen early.`,
   },
   {
     h: "A build, not a pile",
     p: `Every card belongs to one of twelve <a href="families.html">families</a>, and every card you
-        own in a family makes that family's other cards likelier to turn up — so an early lean
+        own in a family makes that family's other cards likelier to turn up, the family you started
+        with likelier still, and any family you hold three cards of again — so an early lean
         compounds into an identity. Hold <b>3, 5 and 7</b> different cards of one family and its three
         <a href="families.html#traits">traits</a> switch on, tracked in a column on the right of the
         screen; a card that would complete one says so above it. A run starts with one card from
@@ -98,9 +100,8 @@ export const LOOP = [
   },
   {
     h: "Every fifth wave, the Essence Shop",
-    p: `Kills earn essence — one each, five for an elite, twenty-five for a boss — and after every
-        fifth wave the free card is replaced by a <a href="builds.html#shop">shop</a>: an ability,
-        a boost and a card pack for each of your two biggest families, a reroll, and <b>Transmute</b>, which sacrifices random cards you own for a choice
+    p: `Kills earn essence — the stronger the enemy, the more — and after every
+        fifth wave, once you have taken your free card, a <a href="builds.html#shop">shop</a> opens: a boost and a card pack for each of your two biggest families, a reroll, and <b>Transmute</b>, which sacrifices random cards you own for a choice
         of one a rarity higher. Unspent essence carries over, and your total sits in the top-right
         corner beside a purple orb.`,
   },
@@ -124,8 +125,8 @@ export const LOOP = [
   {
     h: "It gets specific, not just bigger",
     p: `Waves ramp, but the interesting pressure comes from named events: a modifier that
-        changes the rules of one wave, a designed wave built from one kind of enemy, and a
-        fixed boss every tenth. None of them are simply "the same wave with more health".`,
+        changes the rules of one wave, a designed wave built from one kind of enemy, the
+        <a href="guide.html#events">place's own event</a>, and the <a href="bosses.html">place's boss</a> every tenth. None of them are simply "the same wave with more health".`,
   },
   {
     h: "The field is part of the fight",
@@ -243,6 +244,22 @@ export const AI = {
         what it takes. The beam holds only while it can see you: put a tree or a rock between you
         and it snaps, and it has to wind up again.`,
   },
+  CandleEnemy: {
+    label: "Hopper", tone: "uncommon",
+    p: `A ranged enemy that gets about in jumps, like the Frog: it sits, gathers itself, leaps and
+        lands, and all of its travel is in the air. It only shoots with its dish on the floor, so the
+        landing is when to watch it.`,
+  },
+  ElderOakBoss: {
+    label: "Boss", tone: "legendary",
+    p: `The slow one, with the ground on its side: roots under your feet, arms of leaves, a closing
+        ring of thorns, and a long arm for anyone who stands too close.`,
+  },
+  SnowBeastBoss: {
+    label: "Boss", tone: "legendary",
+    p: `Everything he does lands somewhere you were shown first: lobbed snowballs, lanes of ice
+        that stay standing, a leap, and a cone of freezing breath that follows you.`,
+  },
   BossEnemy: {
     label: "Boss", tone: "legendary",
     p: `Three phases with an enrage flash at each threshold, a screen-wide health bar, and
@@ -259,8 +276,8 @@ export const AI = {
   CollectorBoss: {
     label: "Boss", tone: "legendary",
     p: `The thief. It takes your three best cards when it arrives and keeps its distance for the
-        whole fight — coin fans that trees stop, a grab lane that yanks you in, chests that burst
-        around you, a blink away. Killing it gives every card back.`,
+        whole fight — coin fans that cover stops, a grab lane that yanks you in, chests and money bags
+        that burst around you, a blink away. Killing it gives every card back.`,
   },
 };
 
@@ -270,6 +287,8 @@ export const ENEMY_NOTE = {
   Goblin:     "A small goblin with a dagger: half a Mushroom's health at nearly double the speed. The enemy that punishes standing still. It crouches and its blade glints just before the stab, and the stab only reaches as far as the dagger does.",
   Brute:      "The opposite trade: slow enough to kite forever, and the first enemy an un-upgraded orb genuinely cannot one-shot.",
   FireSpirit: "Ranged, but no faster than a Mushroom — you can simply walk away from it, which is the point of a first ranged enemy. A fourth rock gathers beside it before the throw, so you can see each one coming.",
+  IceSpirit:  "What the Fire Spirit is in the Frozen Graveyard: the same pace and the same reach, with blocks of ice circling it that it throws one at a time.",
+  LivingCandle: "What the Fire Spirit is in the Dungeon: a candle on a dish that hops after you and throws the flame off its own wick. It has to be on the ground to shoot. When the torches go out, its flame still lights the floor round it.",
   Wisp:       "A spiteful flame under an iron lantern cap. It keeps up with you and outranges the Fire Spirit. Watch its mouth: it rears back and drinks in light before it spits a wailing head at you.",
   Hivemind:   "A bat that fires three bolts in a narrow fan. Individually weak, but it punishes the straight-line retreat that answers every other ranged enemy.",
   Bomber:     "The clock in a wave. It forces you to deal with it now rather than later, which is the only thing on the field that does.",
@@ -285,9 +304,11 @@ export const ENEMY_NOTE = {
   Siphon:     "Hangs at range and drains you through a beam, healing off what it takes. The beam needs line of sight, so a tree is a real answer to it.",
   Broodmother:"The Bonecaller inverted. She calls faster, and every Goblin she makes is tethered to her: kill the mother and the whole swarm drops at once. The swarm is a decoy, and walking past it is the correct play.",
   PlaguePriest: "Halves your healing while you stand in its ring, and keeps close enough to hold you in it — walking away does not work for long, so the answer is to kill it. Its censer throws a cloud where you stand: it hurts as it lands and again while you are in it, poisons you, and keeps your healing halved for three seconds after it last touched you. Frozen or stunned, the aura switches off. The HUD says HEALING HALVED beside your health bar while it does.",
-  DreadSovereign: "A siege engine. It walks, and the fight is read from a distance.",
-  PaleRevenant:   "The opposite fight: it runs, and you have to be moving already.",
-  Collector:      "The third fight, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives.",
+  ElderOak:       "The Mossy Forest's boss. Slow, and everything it does is told well ahead, but the ground itself fights for it.",
+  SnowBeast:      "The Frozen Graveyard's boss. Every attack is shown first, and each asks you to leave a different shape.",
+  DreadSovereign: "The Ember Ruins' boss, a siege engine. It walks, and the fight is read from a distance.",
+  PaleRevenant:   "No place's boss: it only comes from the F3 developer menu. It runs, and you have to be moving already.",
+  Collector:      "The Dungeon's boss, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives.",
 };
 
 /* Facts about a type that live in its AI file rather than its data row, and so
@@ -300,7 +321,6 @@ export const ENEMY_EXTRA = {
   Slug:         "Drops are keyed to DISTANCE WALKED, not to a timer — a 40px pool every 35px — so one parked against a wall does not stack pools on one spot: it draws a line you have to route around. The pool a THROWN ball leaves is the big one, 90px.",
   Broodmother:  "Shares SupportEnemy with the Witchdoctor and the Bonecaller; <code>summon_bound</code> in her row is the single flag that makes her brood die with her. Her summons are killed rather than deleted, so each one still scores, drops loot and triggers every on-kill upgrade you own.",
   PlaguePriest: "The fourth SupportEnemy, told apart by <code>plague_range</code> in its row, and it carries <code>keep_min</code>/<code>keep_max</code> of its own so it stands inside its ring rather than at a healer's distance. Its cloud is the Slug's ball with a cloud for a pool. It wears its own plague doctor sheets, and its health bar is lifted clear of the hat.",
-  Collector:    "On the vampire sheet, TINTED gold: the cloak is too dark for a hue rotation to reach gold (a rotation keeps luminance), while a multiply turns the hands and fangs gold and warms the cape to a dark brown.",
 };
 
 /* ── Cards: facts that live in code rather than on the card ────────────────
@@ -362,10 +382,63 @@ export const CARD_NOTE = {
   StaticField:   "6 a pulse is a wave-1 figure that grows with the waves.",
 };
 
+/* ── Place events ──────────────────────────────────────────────────────────
+   Keyed by event id; `v.t` is the event's own tuning, from PlaceEvents.lua. */
+const m = (px) => +(px / 50).toFixed(1);
+export const PLACE_EVENT = {
+  magma: ({ t }) => `The mountain throws a handful of rocks every ${t.EVERY}s, ${t.COUNT} at first and more in later
+    waves. Red marks show where they will land ${t.FALL}s ahead. One does ${t.HURT} to you, or
+    ${Math.round(t.ENEMY * 100)}% of its health to an enemy, and leaves a pool that burns for ${t.POOL}s.`,
+  cold: ({ t, burn }) => `You freeze away from the campfires: slower and slower, up to ${Math.round(t.SLOW * 100)}%, and after
+    ${t.FREEZE}s frozen through, which costs ${t.BITE} health every ${t.BITE_EVERY}s. ${t.FIRES} fires burn at once, each warms
+    ${m(t.RANGE)} m round it, and each burns down after ${burn[0]} to ${burn[1]}s and is lit again somewhere else. Arrows point to them,
+    and one that is about to go out counts down its last ${t.WARN}s.`,
+  dark: ({ t }) => `Every torch and candle goes out, comes back for a moment, and goes out again: dark for
+    ${Math.round(t.SHARE * 100)}% of every ${t.CYCLE}s. In the dark you see ${m(t.SEE)} m round you, and a little round
+    your orb and every Living Candle.`,
+};
+
 /* ── Bosses ─────────────────────────────────────────────────────────────── */
 export const BOSSES = {
+  ElderOak: {
+    sub: "The Mossy Forest's boss",
+    lead: `A tree that has had enough, and the first boss most players meet. It is slow and everything
+           it does is told well ahead, but the ground is on its side.`,
+    moves: [
+      { n: "Roots", d: `Both fists into the earth, and roots come up under your feet one after another —
+                        5, 7, then 10 of them as phases fall — each where you stood a moment before.
+                        Keep walking. Caught by one, you are held for about half a second. A root
+                        stands there a while after it comes up.` },
+      { n: "Leaves", d: `It shakes its crown and leaves wind out from it in three, four, then five
+                         arms. Go round with them.` },
+      { n: "Thorns", d: `A ring of brambles closes round you with one way out, marked a second ahead.
+                         Take it, or stay in for the four or five seconds it stands and dodge what
+                         comes next in there.` },
+      { n: "Sweep", d: `Stand too close and a long arm comes right across the front of it, and throws
+                        you back.` },
+    ],
+    close: `Beating it for the first time opens the Frozen Graveyard.`,
+  },
+  SnowBeast: {
+    sub: "The Frozen Graveyard's boss",
+    lead: `Everything he does lands somewhere you were shown first, and each attack asks you to leave
+           a different shape.`,
+    moves: [
+      { n: "Snowballs", d: `Three, four, then six lobbed at marked circles, one of them always on you.
+                            From phase two they break into shards where they land.` },
+      { n: "Spikes", d: `Both fists into the ground, and ice runs out along marked lanes: one, three,
+                         then five of them. The spikes stand for about two seconds and hurt whoever
+                         touches them until they are gone.` },
+      { n: "Leap", d: `Up, and down on the circle he picked. Three in a row in phase three.` },
+      { n: "Roar", d: `Phase two onwards. A cone of freezing breath that turns after you while he walks
+                       slowly behind it. Stay in it for two thirds of a second and you freeze solid for
+                       a moment.` },
+    ],
+    close: `Beating him for the first time opens the Ember Ruins, and gives you the <b>Yeti</b> skin and
+            the <b>Snowbeast</b> orb, which are not for sale.`,
+  },
   DreadSovereign: {
-    sub: "Wave 10, and every 30th after",
+    sub: "The Ember Ruins' boss",
     lead: `A siege engine. It moves at a walking pace and the whole fight is read from a
            distance — every attack announces itself long before it lands, and every one of them
            is survivable by moving.`,
@@ -394,15 +467,16 @@ export const BOSSES = {
                          way out, not up close.` },
     ],
     close: `The telegraph lengths are the design. At nearly a second of wind-up, the Sovereign is
-            asking you to read it. Compare the Revenant, which asks you to already be moving.
+            asking you to read it.
             The ranged patterns come in a <b>fixed order per phase</b> — ring, wall, volley,
             alternating rings in phase one — so the fight can be learned, and each new phase
             starts its rotation from the top. Everything shares one cooldown, and a pattern's own
-            length is added to it, so it never does two things at once.`,
+            length is added to it, so it never does two things at once. Beating it for the first time
+            opens the Dungeon.`,
   },
   PaleRevenant: {
-    sub: "Wave 20, and every 30th after",
-    lead: `The opposite fight, and the reason there are two. Nearly three times the Sovereign's
+    sub: "No place's boss",
+    lead: `Only the F3 developer menu brings this one. The opposite of the Sovereign: nearly three times the Sovereign's
            speed, not one projectile, and every move a commitment you beat by moving rather than
            by standing somewhere clever.`,
     moves: [
@@ -437,7 +511,7 @@ export const BOSSES = {
             question about whether blink is up.`,
   },
   Collector: {
-    sub: "Wave 30, and every 30th after",
+    sub: "The Dungeon's boss",
     lead: `The one that tests your build rather than your footwork. It arrives and <b>takes your
            three best cards</b> — highest rarity first, then whichever has done the most damage
            this run — and holds them, circling its head and named under its health bar, until it
@@ -456,32 +530,34 @@ export const BOSSES = {
                             <em>held by the Collector</em>, until it dies.` },
       { n: "Coin fan", d: `Aimed fans of gold coins — 5, 7 then 9 wide, two or three rounds, each
                            round shifted half a gap. Unlike the Sovereign's patterns these die on
-                           trees: cover is a real answer here.` },
+                           whatever they hit: cover is a real answer here.` },
       { n: "Snatch", d: `A grab lane locked on you, drawn for 0.7s. Still inside it when it closes
                          and you are hit and yanked across the floor to its feet. Measured from the
                          same point and at the same width the lane is drawn.` },
-      { n: "Vault", d: `Three, four then five chests dropped around you — one always on you —
-                        each bursting in a drawn circle after about a second.` },
+      { n: "Vault", d: `Three, four then five chests thrown at marked spots around you, one always on
+                        you. They break open where they land and the coins fly out.` },
+      { n: "Bags", d: `Money bags lobbed at you, smaller and quicker than the chests, that burst the
+                       same way.` },
+      { n: "Spill", d: `Phase two onwards. It empties a purse at you: a stream of coins that sweeps from
+                        side to side. Walk with it.` },
       { n: "Hoard", d: `If you are within 200px when its next attack comes up, a ring of coins
                         outward instead. It does not want you near.` },
       { n: "Blink", d: `It steps away to somewhere at range and clear of scenery, and the next
                         attack follows quickly. It also blinks out if it is stuck against
                         something.` },
     ],
-    close: `It keeps its distance and strafes, like a merchant behind a counter: the Sovereign
-            walks at you and the Revenant runs at you, so the third one makes you do the chasing.
-            A gold-faced noble in a royal purple cloak, so it cannot be mistaken for either.`,
+    close: `It keeps its distance and strafes, like a merchant behind a counter: the other bosses
+            come to you, so this one makes you do the chasing.`,
   },
 };
 
-export const BOSS_SHARED = `Which boss arrives is <b>fixed rather than rolled</b>, so a boss wave is
-  something you can know in advance, and the first three bosses anyone meets are one of each. All
-  three pay the same on death: a large flat heal on the spot, plus one extra card banked for the
+export const BOSS_SHARED = `<b>Every place has its own boss</b>, and it comes on every boss wave there. All
+  four have the same health and damage, so what sets them apart is how they fight. They pay the
+  same on death too: a large flat heal on the spot, plus one extra card banked for the
   next time the upgrade screen opens — banked rather than granted, because that screen is not
   showing mid-wave. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
   <br><br>
-  <b>All three shrug off most knockback</b> — 85% for the Sovereign and the Collector, 88% for the
-  Revenant — applied where every push in the game goes through. A boss is also never pulled back
+  <b>Bosses shrug off most knockback</b>, applied where every push in the game goes through. A boss is also never pulled back
   toward you as a straggler, and no boss counts toward Full Bestiary — they have achievements of
   their own.
   <br><br>
@@ -492,7 +568,7 @@ export const BOSS_SHARED = `Which boss arrives is <b>fixed rather than rolled</b
   and the Nth boss of a run also gets ×1.75<sup>N</sup> health and ×1.15<sup>N</sup> damage on
   top of the ordinary wave ramp — see
   <a href="waves.html#shape">how enemies scale</a>. Their speed stays on a gentler ramp than
-  everything else, so the Revenant can always be outrun.`;
+  everything else, so they can always be outrun.`;
 
 /* ── Abilities ──────────────────────────────────────────────────────────── */
 export const ABI_MEASURED = {
@@ -664,7 +740,7 @@ export const COMBAT = [
     p: `Bigger hits climb a colour ladder: white under 20, yellow 20+, orange 50+, red 100+,
         magenta 200+, purple 350+, cyan 500+, blue 700+, gold 1,000+, white-hot with a red glow from
         1,500, and cycling through the rainbow from 2,000. Each step is also drawn a little larger.
-        Crits add a "!". Burn ticks, heals and damage you take keep their own fixed colours.` },
+        Crits add a "!" and a star beside the number. Burn ticks, heals and damage you take keep their own fixed colours.` },
 ];
 
 /* ── Score ──────────────────────────────────────────────────────────────── */
@@ -774,14 +850,14 @@ export const START_NOTE = `The last step before a run is a circle of the twelve 
   among the cards a fresh run can be dealt, so nothing that needs another card, a companion or an
   ability first. Where several share that rarity, one of them is picked at random.`;
 
-export const SHOP_NOTE = `After every fifth wave the free card is replaced by the <b>Essence
-  Shop</b>. Essence comes from every death, whoever or whatever landed it: pets, burns and a
+export const SHOP_NOTE = `After every fifth wave, once you have taken your free card, the <b>Essence
+  Shop</b> opens. Essence comes from every death, whoever or whatever landed it: pets, burns and a
   bomber's own blast all pay, and how much depends on how strong the enemy was. Unspent essence
-  carries over, so saving through one shop for a legendary at the next is a real plan. Extra
-  cards the wave owes you — Tithe, a boss kill's bonus — are still dealt as ordinary hands once
-  you leave.`;
+  carries over, so saving through one shop for a legendary at the next is a real plan. Any
+  cards the wave owes you — Tithe, a boss kill's bonus — are dealt before it opens. In the Dungeon,
+  chests hold essence too: an orb breaks them open.`;
 
-export const FAMILY_SHOP_NOTE = `Beside the ability, the shop shows a row for each of your <b>two
+export const FAMILY_SHOP_NOTE = `The shop shows a row for each of your <b>two
   most prominent families</b> — the two you own the most cards in (a fresh run with fewer than two
   is shown a random one). Each panel is sold under its family's icon, the same icon every card of
   that family carries in its header, and holds two things: a boost (or, now and then, the
@@ -790,8 +866,8 @@ export const FAMILY_SHOP_NOTE = `Beside the ability, the shop shows a row for ea
 // The epic and legendary essence cards: what the damage ones are measured in.
 export const ESSENCE_POWER_NOTE = (c) => `Above rare, essence becomes power, and none of these cards
   counts raw essence — a late run holds thousands, and anything paid per essence would run away with
-  it. <b>Dragon's Hoard</b> weighs what you hold against shop prices, in <b>price units</b> (an
-  ability costs 2.6 of them): +${Math.round((c.HOARD_MAX || 0) * 100)}% × (1 − e<sup>−units/${c.HOARD_K}</sup>),
+  it. <b>Dragon's Hoard</b> weighs what you hold against shop prices, in <b>price units</b> (a
+  pack costs 2 of them): +${Math.round((c.HOARD_MAX || 0) * 100)}% × (1 − e<sup>−units/${c.HOARD_K}</sup>),
   so holding four units is +25% and forty is the full +${Math.round((c.HOARD_MAX || 0) * 100)}%, at wave 5 or
   wave 50 alike. <b>Spendthrift</b> is the opposite build — +${Math.round((c.SPEND_PER || 0) * 100)}% a
   purchase, up to +${Math.round((c.SPEND_CAP || 0) * 100)}% — and the two cannot be held together.
@@ -902,13 +978,13 @@ export const GLOSSARY = [
   { t: "Modifier", d: "A named rule change applied to a single wave, announced by a banner." },
   { t: "Special wave", d: "A wave built from a hand-picked roster instead of the usual weighted table." },
   { t: "Starting family", d: "Picked on the circle before a run. The run starts with one of that family's weakest cards." },
-  { t: "Utility", d: "The F-key ability. Sold only in the Essence Shop, one a visit; you hold one at a time." },
+  { t: "Utility", d: "The F-key ability. Unlocked with Runes and picked in the Ritual Circle before a run; you bring one at a time." },
   { t: "Stack cap", d: "How many times a repeatable card can be taken. At the cap it stops being offered." },
   { t: "Banish", d: "Removing a card from the pool for the rest of the run, rather than rerolling the screen." },
   { t: "Cover", d: "A tree between you and a ranged enemy. Its shots die on the first tree they cross (rocks and stumps they fly over), and it will not fire without a clear line." },
   { t: "Family", d: "One of twelve groups every card belongs to. Owning a family's cards makes its other cards likelier, and your two leading families name the build." },
   { t: "Trait", d: "A family's tiers, I, II and III, switched on by owning 3, 5 and 7 different cards of it (2, 4 and 6 for Kinetic; 3, 4 and 7 for Frost and Void). Never bought or picked; a card given up takes its tier with it. Shown in a column on the right of the screen." },
   { t: "Curse", d: "The downside a legendary bought in the Essence Shop comes with, printed on the card. It lasts the rest of the run." },
-  { t: "Essence", d: "The Essence Shop's currency, shown top-right with a purple orb: one a kill, five an elite, twenty-five a boss. Carried over between shops." },
+  { t: "Essence", d: "The Essence Shop's currency, shown top-right with a purple orb: every kill pays by how strong the enemy was, and the Dungeon's chests hold some. Carried over between shops." },
   { t: "Transmute", d: "Sacrificing random cards you own of one rarity, in the Essence Shop, for a choice of one card a rarity higher." },
 ];

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achievements · Ricochet Ritual</title>
-<meta name="description" content="All 136, hidden ones included, with the counter behind each.">
+<meta name="description" content="All 137, hidden ones included, with the counter behind each.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
@@ -46,12 +46,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   <main>
     <div class="page-head" id="top">
       <h1>Achievements</h1>
-      <p>All 136, hidden ones included, with the counter behind each.</p>
+      <p>All 137, hidden ones included, with the counter behind each.</p>
     </div>
     <div class="counts">
-      <div class="count"><b>136</b><span>total</span></div>
+      <div class="count"><b>137</b><span>total</span></div>
       <div class="count"><b>38</b><span>single run</span></div>
-      <div class="count"><b>98</b><span>lifetime</span></div>
+      <div class="count"><b>99</b><span>lifetime</span></div>
       <div class="count"><b>4</b><span>HARD only</span></div>
       <div class="count"><b>31</b><span>hidden</span></div>
     </div>
@@ -70,7 +70,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       Every one is backed by a counter with a stable id, so progress survives a rename and nothing
       is ever revoked once earned — a reconcile pass grants retroactively but never takes back.
       <br><br>
-      <b>Full Bestiary</b> counts 19 lines: one for every ordinary
+      <b>Full Bestiary</b> counts 21 lines: one for every ordinary
       enemy type, the Witchdoctor and the Bonecaller separately, and neither boss — they have
       achievements of their own.
     </div>
@@ -427,10 +427,10 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-meta"><div class="tot">lifetime</div><div class="dep">hidden until earned</div><div class="tot"><code>cheated</code></div></div>
       </div>
       <div class="row" id="ach-utility-first" style="--stripe:var(--uncommon)"
-        data-hay="ach_utility_first hands on take your first utility ability. utilitytaken"
+        data-hay="ach_utility_first hands on unlock your first ability. utilitytaken"
         data-hidden="0" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>Hands On</span><span class="r-key">ACH_UTILITY_FIRST</span></div>
-        <div class="r-desc">Take your first utility ability.</div>
+        <div class="r-desc">Unlock your first ability.</div>
         <div class="r-meta"><div class="tot">lifetime</div><div class="tot"><code>utilitytaken</code></div></div>
       </div>
       <div class="row" id="ach-utility-100" style="--stripe:var(--uncommon)"
@@ -441,10 +441,10 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-meta"><div class="per">target <b>100</b></div><div class="tot">lifetime</div><div class="tot"><code>utilityused</code></div></div>
       </div>
       <div class="row" id="ach-indecisive" style="--stripe:var(--epic)"
-        data-hay="ach_indecisive commitment issues swap your utility ability 10 times. utilityswaps"
+        data-hay="ach_indecisive commitment issues change which ability you bring 10 times. utilityswaps"
         data-hidden="1" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>Commitment Issues</span><span class="r-key">ACH_INDECISIVE</span></div>
-        <div class="r-desc">Swap your utility ability 10 times.</div>
+        <div class="r-desc">Change which ability you bring 10 times.</div>
         <div class="r-meta"><div class="per">target <b>10</b></div><div class="tot">lifetime</div><div class="dep">hidden until earned</div><div class="tot"><code>utilityswaps</code></div></div>
       </div>
       <div class="row" id="ach-weedkiller" style="--stripe:var(--uncommon)"
@@ -480,7 +480,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         data-hidden="0" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>Full Bestiary</span><span class="r-key">ACH_BESTIARY</span></div>
         <div class="r-desc">Kill at least one of every enemy type, bosses aside.</div>
-        <div class="r-meta"><div class="per">target <b>19</b></div><div class="tot">lifetime</div><div class="tot"><code>bestiary</code></div></div>
+        <div class="r-meta"><div class="per">target <b>21</b></div><div class="tot">lifetime</div><div class="tot"><code>bestiary</code></div></div>
       </div>
       <div class="row" id="ach-seeker-chain" style="--stripe:var(--rare)"
         data-hay="ach_seeker_chain chain reaction redirect a single throw through 5 enemies. seekchain"
@@ -818,12 +818,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-desc">Kill a boss on HARD.</div>
         <div class="r-meta"><div class="tot">lifetime</div><div class="dep flag"><b>HARD only</b></div><div class="tot"><code>bosses</code></div></div>
       </div>
-      <div class="row" id="ach-boss-revenant" style="--stripe:var(--uncommon)"
-        data-hay="ach_boss_revenant outpaced kill your first pale revenant. kills_revenant"
+      <div class="row" id="ach-boss-oak" style="--stripe:var(--uncommon)"
+        data-hay="ach_boss_oak timber kill your first elder oak. kills_oak"
         data-hidden="0" data-run="0" data-hard="0">
-        <div class="r-name" data-anchor><span>Outpaced</span><span class="r-key">ACH_BOSS_REVENANT</span></div>
-        <div class="r-desc">Kill your first Pale Revenant.</div>
-        <div class="r-meta"><div class="tot">lifetime</div><div class="tot"><code>kills_revenant</code></div></div>
+        <div class="r-name" data-anchor><span>Timber</span><span class="r-key">ACH_BOSS_OAK</span></div>
+        <div class="r-desc">Kill your first Elder Oak.</div>
+        <div class="r-meta"><div class="tot">lifetime</div><div class="tot"><code>kills_oak</code></div></div>
+      </div>
+      <div class="row" id="ach-boss-snowbeast" style="--stripe:var(--uncommon)"
+        data-hay="ach_boss_snowbeast cold shoulder kill your first snow beast. kills_snowbeast"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Cold Shoulder</span><span class="r-key">ACH_BOSS_SNOWBEAST</span></div>
+        <div class="r-desc">Kill your first Snow Beast.</div>
+        <div class="r-meta"><div class="tot">lifetime</div><div class="tot"><code>kills_snowbeast</code></div></div>
       </div>
       <div class="row" id="ach-boss-collector" style="--stripe:var(--uncommon)"
         data-hay="ach_boss_collector repossession kill the collector and take your cards back. kills_collector"
@@ -833,10 +840,10 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-meta"><div class="tot">lifetime</div><div class="tot"><code>kills_collector</code></div></div>
       </div>
       <div class="row" id="ach-boss-both" style="--stripe:var(--rare)"
-        data-hay="ach_boss_both both crowns kill two different bosses in a single run. bossbrace"
+        data-hay="ach_boss_both both crowns kill two bosses in a single run. bossbrace"
         data-hidden="0" data-run="1" data-hard="0">
         <div class="r-name" data-anchor><span>Both Crowns</span><span class="r-key">ACH_BOSS_BOTH</span></div>
-        <div class="r-desc">Kill two different bosses in a single run.</div>
+        <div class="r-desc">Kill two bosses in a single run.</div>
         <div class="r-meta"><div class="per">target <b>2</b></div><div class="tot">single run</div><div class="tot"><code>bossbrace</code></div></div>
       </div>
       <div class="row" id="ach-comp-first" style="--stripe:var(--uncommon)"
