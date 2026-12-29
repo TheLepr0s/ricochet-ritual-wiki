@@ -57,17 +57,17 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       See <a href="families.html#start">choosing a family</a>.
     </p>
     <div class="rows">
-      <div class="row" id="start-goatcompanion" style="--stripe:var(--rare)" data-hay="goat companion goatcompanion a mountain goat guards you. it charges anything that comes near you and rams it -- and everything beside it -- flying away. grows with the waves. rare">
-        <div class="r-name" data-anchor><a href="cards.html#goatcompanion" style="color:var(--rare)">Goat Companion</a><span class="r-key">GoatCompanion</span></div>
-        <div class="r-desc">A mountain goat guards you. It charges anything that comes near you and rams it -- and everything beside it -- flying away. Grows with the waves.</div>
-        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
+      <div class="row" id="start-pupcompanion" style="--stripe:var(--uncommon)" data-hay="wolf pup pupcompanion a wolf pup trots along with you. it runs at enemies and bites them, slowing them for 3 seconds. grows with the waves. uncommon">
+        <div class="r-name" data-anchor><a href="cards.html#pupcompanion" style="color:var(--uncommon)">Wolf Pup</a><span class="r-key">PupCompanion</span></div>
+        <div class="r-desc">A wolf pup trots along with you. It runs at enemies and bites them, slowing them for 3 seconds. Grows with the waves.</div>
+        <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
     </div>
 
     <h2 id="traits">Traits</h2>
     <p>Hold 3, 5 and 7 different Beast cards for its three tiers. See <a href="families.html#traits">how traits work</a>.</p>
     <div class="traits">
-      <article class="trait" id="trait-beast" style="--fam:rgb(153,230,115)" data-hay="beast beast eager companions move 15% faster. pack tactics companions go for whatever your orb hit last. apex pack every companion gains a power. owl: its bolts hit everything within 1.5 m, and every 4th stuns. demon: an enemy dying within 4s of its claws bursts into flame. angel: heals you 1 hp every 3s. goat: stampede, 30% faster and harder rams that shove further and carry on in a cone behind the target.">
+      <article class="trait" id="trait-beast" style="--fam:rgb(153,230,115)" data-hay="beast beast eager companions move 15% faster. pack tactics companions go for whatever your orb hit last. apex pack every companion gains a power. owl: screams every 10s. wolf pup: bites twice as often. demon: an enemy dying within 4s of its claws bursts into flame. angel: heals you 1 hp every 3s. goat: stampede, 30% faster and harder rams that shove further and carry on in a cone behind the target.">
         <header class="trait-head">
           <a class="emblem" href="family-beast.html"><img class="fam-ic big" src="assets/img/family/beast.png" alt=""></a>
           <h3><a href="family-beast.html">Beast</a></h3>
@@ -89,7 +89,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
             <span class="hex" title="7 Beast cards">7</span>
             <div class="tier-body">
               <div class="tier-name"><span class="cap-tag">Capstone</span><b>Apex Pack</b></div>
-              <div class="tier-desc">Every companion gains a power. Owl: its bolts hit everything within 1.5 m, and every 4th stuns. Demon: an enemy dying within 4s of its claws bursts into flame. Angel: heals you 1 HP every 3s. Goat: Stampede, 30% faster and harder rams that shove further and carry on in a cone behind the target.</div>
+              <div class="tier-desc">Every companion gains a power. Owl: screams every 10s. Wolf Pup: bites twice as often. Demon: an enemy dying within 4s of its claws bursts into flame. Angel: heals you 1 HP every 3s. Goat: Stampede, 30% faster and harder rams that shove further and carry on in a cone behind the target.</div>
             </div>
           </li></ol>
       </article>
@@ -107,7 +107,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </table>
 
     <h2 id="cards">Cards</h2>
-    <p>All 17 Beast cards, rarest last. Each one you own makes the others likelier to be dealt.</p>
+    <p>All 19 Beast cards, rarest last. Each one you own makes the others likelier to be dealt.</p>
     <div class="toolbar">
       <input class="filter" id="page-filter" type="search" placeholder="Filter Beast cards…" autocomplete="off" aria-label="Filter this page">
       <div id="page-chips"></div>
@@ -124,49 +124,59 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-desc">Sic 'em. Recalling sends every companion at the orb's last target at once. Once every 8s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
+      <div class="row" id="pupcompanion" style="--stripe:var(--uncommon)" data-hay="wolf pup pupcompanion a wolf pup trots along with you. it runs at enemies and bites them, slowing them for 3 seconds. grows with the waves. uncommon">
+        <div class="r-name" data-anchor><a href="cards.html#pupcompanion" style="color:var(--uncommon)">Wolf Pup</a><span class="r-key">PupCompanion</span></div>
+        <div class="r-desc">A wolf pup trots along with you. It runs at enemies and bites them, slowing them for 3 seconds. Grows with the waves.</div>
+        <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
+      </div>
       <div class="row" id="demondamage" style="--stripe:var(--rare)" data-hay="demon claws demondamage serrated demonic claws. demon hit damage +8. rare">
         <div class="r-name" data-anchor><a href="cards.html#demondamage" style="color:var(--rare)">Demon Claws</a><span class="r-key">DemonDamage</span></div>
         <div class="r-desc">Serrated demonic claws. Demon hit damage +8.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 5)</div><div class="dep">needs <a href="cards.html#demoncompanion" style="color:var(--legendary)">Demon Companion</a></div></div>
+      </div>
+      <div class="row" id="owlrange" style="--stripe:var(--rare)" data-hay="far cry owlrange it carries. the owl's scream reaches 1.6 m further. rare">
+        <div class="r-name" data-anchor><a href="cards.html#owlrange" style="color:var(--rare)">Far Cry</a><span class="r-key">OwlRange</span></div>
+        <div class="r-desc">It carries. The owl's scream reaches 1.6 m further.</div>
+        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 4)</div><div class="dep">needs <a href="cards.html#owlcompanion" style="color:var(--epic)">Owl Companion</a></div></div>
       </div>
       <div class="row" id="goatcompanion" style="--stripe:var(--rare)" data-hay="goat companion goatcompanion a mountain goat guards you. it charges anything that comes near you and rams it -- and everything beside it -- flying away. grows with the waves. rare">
         <div class="r-name" data-anchor><a href="cards.html#goatcompanion" style="color:var(--rare)">Goat Companion</a><span class="r-key">GoatCompanion</span></div>
         <div class="r-desc">A mountain goat guards you. It charges anything that comes near you and rams it -- and everything beside it -- flying away. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
-      <div class="row" id="angeljudgement" style="--stripe:var(--rare)" data-hay="lasting judgement angeljudgement the verdict holds. judgement lasts 1.5s longer. rare">
+      <div class="row" id="angeljudgement" style="--stripe:var(--rare)" data-hay="lasting judgement angeljudgement the verdict holds. halos last 3s longer, and their beams come 0.7s sooner. rare">
         <div class="r-name" data-anchor><a href="cards.html#angeljudgement" style="color:var(--rare)">Lasting Judgement</a><span class="r-key">AngelJudgement</span></div>
-        <div class="r-desc">The verdict holds. Judgement lasts 1.5s longer.</div>
+        <div class="r-desc">The verdict holds. Halos last 3s longer, and their beams come 0.7s sooner.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 4)</div><div class="dep">needs <a href="cards.html#angelcompanion" style="color:var(--legendary)">Angel Companion</a></div></div>
-      </div>
-      <div class="row" id="owldamage" style="--stripe:var(--rare)" data-hay="owl talons owldamage razor-sharp claws. owl attack damage +9, and it strikes 20% more often. rare">
-        <div class="r-name" data-anchor><a href="cards.html#owldamage" style="color:var(--rare)">Owl Talons</a><span class="r-key">OwlDamage</span></div>
-        <div class="r-desc">Razor-sharp claws. Owl attack damage +9, and it strikes 20% more often.</div>
-        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 4)</div><div class="dep">needs <a href="cards.html#owlcompanion" style="color:var(--epic)">Owl Companion</a></div></div>
-      </div>
-      <div class="row" id="owlthunder" style="--stripe:var(--rare)" data-hay="owl thunder owlthunder forked lightning. each owl bolt leaps on through two more enemies within 4.4 m, each taking 60% of the strike. rare">
-        <div class="r-name" data-anchor><a href="cards.html#owlthunder" style="color:var(--rare)">Owl Thunder</a><span class="r-key">OwlThunder</span></div>
-        <div class="r-desc">Forked lightning. Each owl bolt leaps on through two more enemies within 4.4 m, each taking 60% of the strike.</div>
-        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="dep">needs <a href="cards.html#owlcompanion" style="color:var(--epic)">Owl Companion</a></div></div>
-      </div>
-      <div class="row" id="owlrange" style="--stripe:var(--rare)" data-hay="owl vision owlrange keen eyes. owl detects and attacks from 2.2 m further away. rare">
-        <div class="r-name" data-anchor><a href="cards.html#owlrange" style="color:var(--rare)">Owl Vision</a><span class="r-key">OwlRange</span></div>
-        <div class="r-desc">Keen eyes. Owl detects and attacks from 2.2 m further away.</div>
-        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 4)</div><div class="dep">needs <a href="cards.html#owlcompanion" style="color:var(--epic)">Owl Companion</a></div></div>
       </div>
       <div class="row" id="packleader" style="--stripe:var(--rare)" data-hay="pack leader packleader alpha. every companion deals 20% more damage for each companion you have. rare">
         <div class="r-name" data-anchor><a href="cards.html#packleader" style="color:var(--rare)">Pack Leader</a><span class="r-key">PackLeader</span></div>
         <div class="r-desc">Alpha. Every companion deals 20% more damage for each companion you have.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
+      <div class="row" id="owlstun" style="--stripe:var(--rare)" data-hay="piercing scream owlstun it hurts to hear. the owl's scream stuns for 0.5s longer. rare">
+        <div class="r-name" data-anchor><a href="cards.html#owlstun" style="color:var(--rare)">Piercing Scream</a><span class="r-key">OwlStun</span></div>
+        <div class="r-desc">It hurts to hear. The owl's scream stuns for 0.5s longer.</div>
+        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 3)</div><div class="dep">needs <a href="cards.html#owlcompanion" style="color:var(--epic)">Owl Companion</a></div></div>
+      </div>
       <div class="row" id="goatdamage" style="--stripe:var(--rare)" data-hay="sharpened horns goatdamage filed to a point. goat ram damage +7, and it rams 20% more often. rare">
         <div class="r-name" data-anchor><a href="cards.html#goatdamage" style="color:var(--rare)">Sharpened Horns</a><span class="r-key">GoatDamage</span></div>
         <div class="r-desc">Filed to a point. Goat ram damage +7, and it rams 20% more often.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 4)</div><div class="dep">needs <a href="cards.html#goatcompanion" style="color:var(--rare)">Goat Companion</a></div></div>
       </div>
-      <div class="row" id="angeldamage" style="--stripe:var(--epic)" data-hay="angel's wrath angeldamage brighter light. angel lance damage +6, and its smite hits +6 harder and reaches 0.2 m further. epic">
+      <div class="row" id="angelspeed" style="--stripe:var(--rare)" data-hay="swift wings angelspeed no time to lose. the angel hands out halos 30% faster. rare">
+        <div class="r-name" data-anchor><a href="cards.html#angelspeed" style="color:var(--rare)">Swift Wings</a><span class="r-key">AngelSpeed</span></div>
+        <div class="r-desc">No time to lose. The angel hands out halos 30% faster.</div>
+        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 3)</div><div class="dep">needs <a href="cards.html#angelcompanion" style="color:var(--legendary)">Angel Companion</a></div></div>
+      </div>
+      <div class="row" id="owlspeed" style="--stripe:var(--rare)" data-hay="tailwind owlspeed wind at your back. the owl makes you another 6% faster. rare">
+        <div class="r-name" data-anchor><a href="cards.html#owlspeed" style="color:var(--rare)">Tailwind</a><span class="r-key">OwlSpeed</span></div>
+        <div class="r-desc">Wind at your back. The owl makes you another 6% faster.</div>
+        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 3)</div><div class="dep">needs <a href="cards.html#owlcompanion" style="color:var(--epic)">Owl Companion</a></div></div>
+      </div>
+      <div class="row" id="angeldamage" style="--stripe:var(--epic)" data-hay="angel's wrath angeldamage brighter light. the beams of light deal 7 more damage. epic">
         <div class="r-name" data-anchor><a href="cards.html#angeldamage" style="color:var(--epic)">Angel's Wrath</a><span class="r-key">AngelDamage</span></div>
-        <div class="r-desc">Brighter light. Angel lance damage +6, and its smite hits +6 harder and reaches 0.2 m further.</div>
+        <div class="r-desc">Brighter light. The beams of light deal 7 more damage.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="tot">stacks (up to 4)</div><div class="dep">needs <a href="cards.html#angelcompanion" style="color:var(--legendary)">Angel Companion</a></div></div>
       </div>
       <div class="row" id="goatdaze" style="--stripe:var(--epic)" data-hay="concussion goatdaze seeing stars. the goat's rams daze everything they hit for 0.5s (+0.5s a stack), and a dazed enemy takes 15% more damage. epic">
@@ -179,9 +189,9 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-desc">Amplified hex. Cursed enemies take 15% more damage from all sources, and curses last 1s longer.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="tot">stacks (up to 4)</div><div class="dep">needs <a href="cards.html#demoncompanion" style="color:var(--legendary)">Demon Companion</a></div></div>
       </div>
-      <div class="row" id="owlcompanion" style="--stripe:var(--epic)" data-hay="owl companion owlcompanion a storm familiar joins you. calls down lightning every 1.3 seconds. grows with the waves. epic">
+      <div class="row" id="owlcompanion" style="--stripe:var(--epic)" data-hay="owl companion owlcompanion a watchful owl joins you. you walk 12% faster, and every 15 seconds it screams, stunning everything within 6.4 m for 1 second. epic">
         <div class="r-name" data-anchor><a href="cards.html#owlcompanion" style="color:var(--epic)">Owl Companion</a><span class="r-key">OwlCompanion</span></div>
-        <div class="r-desc">A storm familiar joins you. Calls down lightning every 1.3 seconds. Grows with the waves.</div>
+        <div class="r-desc">A watchful owl joins you. You walk 12% faster, and every 15 seconds it screams, stunning everything within 6.4 m for 1 second.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="raisedead" style="--stripe:var(--epic)" data-hay="raise dead raisedead they serve you now. 4% of the enemies you kill rise as allies and fight for you for 8 seconds. epic">
@@ -189,9 +199,9 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-desc">They serve you now. 4% of the enemies you kill rise as allies and fight for you for 8 seconds.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
-      <div class="row" id="angelcompanion" style="--stripe:var(--legendary)" data-hay="angel companion angelcompanion a guardian angel joins you. its light lances pierce every enemy in a line and judge them: they hit you 12% softer, and when one dies, a pillar of light smites everything around it. grows with the waves. legendary">
+      <div class="row" id="angelcompanion" style="--stripe:var(--legendary)" data-hay="angel companion angelcompanion a guardian angel joins you. it darts from enemy to enemy handing out halos. whoever wears one hits you 12% softer and is struck by a beam of light at once, then every 5 seconds. grows with the waves. legendary">
         <div class="r-name" data-anchor><a href="cards.html#angelcompanion" style="color:var(--legendary)">Angel Companion</a><span class="r-key">AngelCompanion</span></div>
-        <div class="r-desc">A guardian angel joins you. Its light lances pierce every enemy in a line and judge them: they hit you 12% softer, and when one dies, a pillar of light smites everything around it. Grows with the waves.</div>
+        <div class="r-desc">A guardian angel joins you. It darts from enemy to enemy handing out halos. Whoever wears one hits you 12% softer and is struck by a beam of light at once, then every 5 seconds. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div></div>
       </div>
       <div class="row" id="demoncompanion" style="--stripe:var(--legendary)" data-hay="demon companion demoncompanion a cursed imp binds to you. its claws rip through whole groups and mark them to take 50% more damage from everything. grows with the waves. legendary">

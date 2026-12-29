@@ -47,11 +47,13 @@ const metres = (px) => String(Math.round((px / 50) * 10) / 10);
 const share = (f) => `${Math.round(f * 100)}%`;
 const PET_LINE = {
   OwlCompanion: (s, c) =>
-    `${s.damage} damage a bolt at wave 1, one every ${s.cooldown}s at up to ${metres(s.attack_range)} m. With Owl Thunder each bolt leaps on through up to ${c.CHAIN_JUMPS} more enemies within ${metres(c.CHAIN_RANGE)} m, each taking ${share(c.CHAIN_MULT)} of it.`,
+    `You walk ${share(s.speed)} faster while it is with you. Every ${s.cooldown}s it screams once something is near, and everything within ${metres(s.range)} m of you is stunned for ${s.stun}s, a boss for ${c.BOSS_STUN}s. It deals no damage.`,
   DemonCompanion: (s, c) =>
     `${s.damage} claw damage at wave 1 every ${s.attack_cooldown}s, on enemies within ${metres(c.CHASE_RANGE)} m of you; every swipe rakes everything within ${metres(c.CLEAVE_RADIUS)} m of its target for ${share(c.CLEAVE_MULT)} and curses it: ×${s.curse_mult} damage taken for ${s.curse_duration}s.`,
   AngelCompanion: (s, c) =>
-    `A lance of ${s.damage} at wave 1 every ${s.attack_cooldown}s at enemies within ${metres(c.RANGE)} m, running ${metres(c.LANCE_LEN)} m; judgement lasts ${s.judge_duration}s and a judged enemy hits you ${share(1 - s.humble)} softer; a smite deals ${s.smite_damage} at wave 1 to everything within ${metres(s.smite_radius)} m.`,
+    `A halo every ${s.cooldown}s or so, on enemies within ${metres(c.RANGE)} m of you, worn for ${s.halo_duration}s. Each calls down a beam of ${s.damage} at wave 1 as it goes on and again every ${s.beat}s, and a haloed enemy hits you ${share(1 - s.humble)} softer.`,
+  PupCompanion: (s, c) =>
+    `A bite of ${s.damage} at wave 1 every ${s.cooldown}s, on enemies within ${metres(c.CHASE)} m of you. A bitten enemy keeps ${share(s.slow_mult)} of its speed for ${s.slow}s, a boss ${share(c.BOSS_SLOW)}. It runs at ${share(c.SPEED)} of your own speed.`,
   GoatCompanion: (s, c) =>
     `A ram of ${s.damage} at wave 1 every ${s.cooldown}s on whatever comes within ${metres(c.GUARD)} m of you; everything within ${metres(c.SPLASH)} m of the target takes ${share(c.SPLASH_MULT)}. It charges at ${metres(c.DASH_SPEED)} m/s, trots at ${metres(c.TROT_SPEED)} m/s, and between rams ambles at ${metres(c.WANDER_SPEED)} m/s, ${metres(c.WANDER_MIN)}–${metres(c.WANDER_MAX)} m from you.`,
 };
@@ -59,7 +61,7 @@ function petLine(k) {
   const p = (D.pets || {})[k];
   const f = PET_LINE[k];
   if (!p || !f) return "";
-  return `<div class="tot" data-pet="${esc(k)}"><b>Now:</b> ${esc(f(p.stats, p.consts))} Damage grows with the waves.</div>`;
+  return `<div class="tot" data-pet="${esc(k)}"><b>Now:</b> ${esc(f(p.stats, p.consts))}${p.stats.damage ? " Damage grows with the waves." : ""}</div>`;
 }
 const ENEMY_BY_KEY = Object.fromEntries(D.enemies.map((e) => [e.k, e]));
 const FAMILY_BY_ID = Object.fromEntries((D.families || []).map((f) => [f.id, f]));
@@ -354,7 +356,7 @@ function guidePage() {
       </tbody>
     </table>
     <p class="tot">
-      Lava takes ${D.consts.ground.lavaHurt} health every ${D.consts.ground.lavaEvery}s you stand in it, and drags at the orb while it
+      Lava takes ${D.consts.ground.lavaHurt} health every ${D.consts.ground.lavaEvery}s you stand in it, whether or not you were just hit, and drags at the orb while it
       rolls. The Dungeon's spikes come up through every grate at once, every ${+D.consts.ground.spikeBeat.toFixed(1)}s, for
       ${D.consts.ground.spikeHurt}; their tips show ${D.consts.ground.spikeWarn}s before. Both hurt walking enemies too, but not bosses or
       anything that floats. On ice, the faster you walk the further you slide. A ruin pillar with a glowing band throws

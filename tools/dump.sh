@@ -33,6 +33,11 @@ rm -rf "$STAGE"
 mkdir -p "$STAGE"
 cp "$WIKI/tools/dump_main.lua"    "$STAGE/main.lua"
 cp "$WIKI/tools/harness_conf.lua" "$STAGE/conf.lua"
+# No window at all: the dump only reads tables (dump_main.lua stands in for love.graphics).
+cat >> "$STAGE/conf.lua" <<'CONF'
+local base = love.conf
+function love.conf(t) base(t); t.window = false; t.modules.window = false; t.modules.graphics = false; t.modules.audio = false end
+CONF
 
 "$LOVE" "$STAGE"
 

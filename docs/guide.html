@@ -104,6 +104,9 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p>A new player's first run opens with a short lesson: walking, pushing the orb, pulling it back,
         hitting a dummy on the way out and on the way home, blinking, a small fight and a first card,
         and then wave one. Hold Enter to skip it. TUTORIAL, under PLAY on the main menu, plays it again.</p>
+    <h3>Looking back</h3>
+    <p>Your last 60 runs are under MATCH HISTORY on the main menu. Click one and its end screen opens again:
+        what killed you, your damage, your bests, the Runes it paid, the skin you wore and every card you had.</p>
     <h3>Why you died</h3>
     <p>The death screen has a recap down its left side: what killed you and how hard, which
         three enemies hurt you most, which three of your cards did the most damage, your biggest
@@ -193,8 +196,9 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   as plates over the bar. Mitigation — Stoneskin, Last Stand — runs through a single
   <code>mitigate()</code> funnel, so two sources cannot silently multiply into immunity.
   <br><br>
-  <b>Dying stays possible late in a run.</b> Invulnerability after a hit is <b>0.3s</b>, so a
-  crowd can land a second hit. Shields are capped at <b>30</b> (they never drain, but never grow
+  <b>Dying stays possible late in a run.</b> A hit leaves you flashing and untouchable for
+  <b>2s</b>, but a hit that holds you, like the Evil Wizard's hand, leaves you open to one more first, and
+  what wears you down (lava, poison, the cold) does not wait. Shields are capped at <b>30</b> (they never drain, but never grow
   past that). Life Steal heals on kills rather than hits, Overflow converts
   half, Second Wind is 3 seconds, Ward rebuilds in 25, and every difficulty heals a third of your
   max health between waves (Easy 40%). Every heal runs through one function, so a
@@ -216,7 +220,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </tbody>
     </table>
     <p class="tot">
-      Lava takes 6 health every 0.5s you stand in it, and drags at the orb while it
+      Lava takes 6 health every 0.5s you stand in it, whether or not you were just hit, and drags at the orb while it
       rolls. The Dungeon's spikes come up through every grate at once, every 3.8s, for
       12; their tips show 0.8s before. Both hurt walking enemies too, but not bosses or
       anything that floats. On ice, the faster you walk the further you slide. A ruin pillar with a glowing band throws
@@ -284,7 +288,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <h2 id="skins">The shop: skins</h2>
     <p>
       The SHOP sign on the main menu sells looks for Runes, cheapest first: skins for the wizard and skins for the orb. They change how
-      you look, never how strong you are. A plain robe colour is 5 Runes and a plain orb colour 5. The two at the
+      you look, never how strong you are. A plain robe colour is 20 Runes and a plain orb colour 20. The two at the
       bottom are not for sale: a boss gives them the first time you beat it. Skins are for runs you play alone; in a party
       everyone picks a colour in the lobby.
     </p>
@@ -292,41 +296,41 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <table>
       <thead><tr><th>Skin</th><th></th><th>Runes</th></tr></thead>
       <tbody>
-        <tr><td>Royal</td><td>Deep purple with a golden band.</td><td>15</td></tr>
-        <tr><td>Rival</td><td>The Evil Wizard's red, on the good side.</td><td>15</td></tr>
-        <tr><td>Midnight</td><td>Nearly black, with a cold blue light.</td><td>15</td></tr>
-        <tr><td>Pumpkin</td><td>For the last night of October.</td><td>15</td></tr>
-        <tr><td>Frostbite</td><td>Pale ice and a dark blue band.</td><td>15</td></tr>
-        <tr><td>Toxic</td><td>Swamp green that glows at the hat.</td><td>15</td></tr>
-        <tr><td>Bone</td><td>Old ivory with a blood red band.</td><td>15</td></tr>
-        <tr><td>Candy</td><td>Pink and mint. The orb is mint too.</td><td>15</td></tr>
-        <tr><td>Gentleman</td><td>A top hat, a tailcoat and a monocle.</td><td>25</td></tr>
-        <tr><td>Footballer</td><td>Number 10, fresh out of the tunnel.</td><td>25</td></tr>
-        <tr><td>Basketballer</td><td>Number 7, headband on.</td><td>25</td></tr>
-        <tr><td>Quarterback</td><td>Helmet, pads and number 88.</td><td>25</td></tr>
-        <tr><td>Chef</td><td>The hat, the scarf, the moustache.</td><td>25</td></tr>
-        <tr><td>Pirate</td><td>One good eye and a very good hat.</td><td>25</td></tr>
-        <tr><td>Astronaut</td><td>A long way from the Mossy Forest.</td><td>25</td></tr>
-        <tr><td>Santa</td><td>He knows which goblins were bad.</td><td>25</td></tr>
-        <tr><td>Knight</td><td>Full plate and a very red feather.</td><td>25</td></tr>
-        <tr><td>Cactus</td><td>Do not hug.</td><td>25</td></tr>
-        <tr><td>Pharaoh</td><td>Four thousand years old and still fast.</td><td>25</td></tr>
-        <tr><td>Deep Diver</td><td>Brass helmet, lead boots.</td><td>25</td></tr>
-        <tr><td>The Count</td><td>The cape does most of the work.</td><td>25</td></tr>
-        <tr><td>Patchwork</td><td>Sewn together on a stormy night.</td><td>25</td></tr>
-        <tr><td>Detective</td><td>He already knows who did it.</td><td>25</td></tr>
-        <tr><td>Viking</td><td>He came for the essence.</td><td>25</td></tr>
-        <tr><td>Ninja</td><td>You did not see him.</td><td>25</td></tr>
-        <tr><td>Dragon</td><td>A costume. Probably.</td><td>25</td></tr>
-        <tr><td>Hot Dog</td><td>Extra mustard.</td><td>25</td></tr>
-        <tr><td>Jester</td><td>The bells do not help him sneak.</td><td>25</td></tr>
-        <tr><td>Firefighter</td><td>Finally ready for the Ember Ruins.</td><td>25</td></tr>
-        <tr><td>Spider</td><td>Six more legs than he needs.</td><td>25</td></tr>
-        <tr><td>Hoop Head</td><td>His head is a basketball.</td><td>25</td></tr>
-        <tr><td>Soccer Head</td><td>His head is a soccer ball.</td><td>25</td></tr>
-        <tr><td>Eight Head</td><td>His head is an 8 ball. Ask it something.</td><td>25</td></tr>
-        <tr><td>Tennis Head</td><td>His head is a tennis ball.</td><td>25</td></tr>
-        <tr><td>Moon Head</td><td>His head is the moon.</td><td>25</td></tr>
+        <tr><td>Royal</td><td>Deep purple with a golden band.</td><td>60</td></tr>
+        <tr><td>Rival</td><td>The Evil Wizard's red, on the good side.</td><td>60</td></tr>
+        <tr><td>Midnight</td><td>Nearly black, with a cold blue light.</td><td>60</td></tr>
+        <tr><td>Pumpkin</td><td>For the last night of October.</td><td>60</td></tr>
+        <tr><td>Frostbite</td><td>Pale ice and a dark blue band.</td><td>60</td></tr>
+        <tr><td>Toxic</td><td>Swamp green that glows at the hat.</td><td>60</td></tr>
+        <tr><td>Bone</td><td>Old ivory with a blood red band.</td><td>60</td></tr>
+        <tr><td>Candy</td><td>Pink and mint. The orb is mint too.</td><td>60</td></tr>
+        <tr><td>Gentleman</td><td>A top hat, a tailcoat and a monocle.</td><td>100</td></tr>
+        <tr><td>Footballer</td><td>Number 10, fresh out of the tunnel.</td><td>100</td></tr>
+        <tr><td>Basketballer</td><td>Number 7, headband on.</td><td>100</td></tr>
+        <tr><td>Quarterback</td><td>Helmet, pads and number 88.</td><td>100</td></tr>
+        <tr><td>Chef</td><td>The hat, the scarf, the moustache.</td><td>100</td></tr>
+        <tr><td>Pirate</td><td>One good eye and a very good hat.</td><td>100</td></tr>
+        <tr><td>Astronaut</td><td>A long way from the Mossy Forest.</td><td>100</td></tr>
+        <tr><td>Santa</td><td>He knows which goblins were bad.</td><td>100</td></tr>
+        <tr><td>Knight</td><td>Full plate and a very red feather.</td><td>100</td></tr>
+        <tr><td>Cactus</td><td>Do not hug.</td><td>100</td></tr>
+        <tr><td>Pharaoh</td><td>Four thousand years old and still fast.</td><td>100</td></tr>
+        <tr><td>Deep Diver</td><td>Brass helmet, lead boots.</td><td>100</td></tr>
+        <tr><td>The Count</td><td>The cape does most of the work.</td><td>100</td></tr>
+        <tr><td>Patchwork</td><td>Sewn together on a stormy night.</td><td>100</td></tr>
+        <tr><td>Detective</td><td>He already knows who did it.</td><td>100</td></tr>
+        <tr><td>Viking</td><td>He came for the essence.</td><td>100</td></tr>
+        <tr><td>Ninja</td><td>You did not see him.</td><td>100</td></tr>
+        <tr><td>Dragon</td><td>A costume. Probably.</td><td>100</td></tr>
+        <tr><td>Hot Dog</td><td>Extra mustard.</td><td>100</td></tr>
+        <tr><td>Jester</td><td>The bells do not help him sneak.</td><td>100</td></tr>
+        <tr><td>Firefighter</td><td>Finally ready for the Ember Ruins.</td><td>100</td></tr>
+        <tr><td>Spider</td><td>Six more legs than he needs.</td><td>100</td></tr>
+        <tr><td>Hoop Head</td><td>His head is a basketball.</td><td>100</td></tr>
+        <tr><td>Soccer Head</td><td>His head is a soccer ball.</td><td>100</td></tr>
+        <tr><td>Eight Head</td><td>His head is an 8 ball. Ask it something.</td><td>100</td></tr>
+        <tr><td>Tennis Head</td><td>His head is a tennis ball.</td><td>100</td></tr>
+        <tr><td>Moon Head</td><td>His head is the moon.</td><td>100</td></tr>
         <tr><td>Yeti</td><td>Warm in the Frozen Graveyard.</td><td>Beat the Snow Beast</td></tr>
       </tbody>
     </table>
@@ -334,52 +338,52 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <table>
       <thead><tr><th>Skin</th><th></th><th>Runes</th></tr></thead>
       <tbody>
-        <tr><td>Soccer</td><td>Black and white, twelve panels.</td><td>10</td></tr>
-        <tr><td>Basketball</td><td>Good grip, better bounce.</td><td>10</td></tr>
-        <tr><td>Tennis</td><td>New balls, please.</td><td>10</td></tr>
-        <tr><td>Baseball</td><td>Red stitches and all.</td><td>10</td></tr>
-        <tr><td>Volleyball</td><td>Straight off the beach.</td><td>10</td></tr>
-        <tr><td>Bowling</td><td>Strikes only.</td><td>10</td></tr>
-        <tr><td>Beach Ball</td><td>It hurts more than it looks.</td><td>10</td></tr>
-        <tr><td>Golf</td><td>Hole in one hundred.</td><td>10</td></tr>
-        <tr><td>Watermelon</td><td>Surprisingly aerodynamic.</td><td>10</td></tr>
-        <tr><td>Yarn</td><td>The owl keeps looking at it.</td><td>10</td></tr>
-        <tr><td>Peppermint</td><td>Fresh breath, broken bones.</td><td>10</td></tr>
-        <tr><td>Cookie</td><td>One day old. Hard as rock.</td><td>10</td></tr>
-        <tr><td>Scarab</td><td>It rolls by itself, if you believe.</td><td>15</td></tr>
-        <tr><td>Toadstool</td><td>Not for eating.</td><td>15</td></tr>
-        <tr><td>Stitches</td><td>Three balls, or parts of them.</td><td>15</td></tr>
-        <tr><td>Temari</td><td>Wound by hand, one thread at a time.</td><td>15</td></tr>
-        <tr><td>Straw Ball</td><td>Keep it away from the lava.</td><td>15</td></tr>
-        <tr><td>Round Shield</td><td>Throwing it was not the plan.</td><td>15</td></tr>
-        <tr><td>Jester's Ball</td><td>Four bells, no manners.</td><td>15</td></tr>
-        <tr><td>Morningstar</td><td>Every side is the wrong side.</td><td>20</td></tr>
-        <tr><td>Cactus Ball</td><td>The flower is the friendly part.</td><td>20</td></tr>
-        <tr><td>Pumpkin</td><td>Carved, lit and thrown.</td><td>25</td></tr>
-        <tr><td>Bomb</td><td>It does not go off. Probably.</td><td>25</td></tr>
-        <tr><td>Beehive</td><td>They are still in there.</td><td>25</td></tr>
-        <tr><td>Dragon Egg</td><td>It is getting warmer.</td><td>25</td></tr>
-        <tr><td>Web</td><td>Something is moving in it.</td><td>25</td></tr>
-        <tr><td>8 Ball</td><td>Signs point to yes.</td><td>30</td></tr>
-        <tr><td>Disco</td><td>Every fight is a party.</td><td>30</td></tr>
-        <tr><td>Planet</td><td>Handle with care.</td><td>30</td></tr>
-        <tr><td>Moon</td><td>Craters included.</td><td>30</td></tr>
-        <tr><td>Crystal Ball</td><td>It sees a goblin in your future.</td><td>30</td></tr>
-        <tr><td>Sun</td><td>Do not look straight at it.</td><td>30</td></tr>
-        <tr><td>Sea Mine</td><td>Do not touch the red bits.</td><td>30</td></tr>
-        <tr><td>Skull</td><td>Alas.</td><td>30</td></tr>
-        <tr><td>Smiley</td><td>Happy to hit you.</td><td>35</td></tr>
-        <tr><td>Magma</td><td>Still flowing.</td><td>35</td></tr>
-        <tr><td>Storm</td><td>A thundercloud that takes orders.</td><td>35</td></tr>
-        <tr><td>Slime</td><td>It blinks. Try not to think about it.</td><td>35</td></tr>
-        <tr><td>Radar</td><td>Four contacts. Closing.</td><td>35</td></tr>
-        <tr><td>Clock</td><td>Time flies when you throw it.</td><td>35</td></tr>
-        <tr><td>Eyeball</td><td>It saw that.</td><td>40</td></tr>
-        <tr><td>Galaxy</td><td>A hundred billion stars, well shaken.</td><td>40</td></tr>
-        <tr><td>Plasma</td><td>Touch the glass.</td><td>40</td></tr>
-        <tr><td>Fishbowl</td><td>He is fine. He likes the rides.</td><td>45</td></tr>
-        <tr><td>Black Hole</td><td>Everything ends up in it sooner or later.</td><td>45</td></tr>
-        <tr><td>Snow Globe</td><td>Shaken, every time.</td><td>45</td></tr>
+        <tr><td>Soccer</td><td>Black and white, twelve panels.</td><td>40</td></tr>
+        <tr><td>Basketball</td><td>Good grip, better bounce.</td><td>40</td></tr>
+        <tr><td>Tennis</td><td>New balls, please.</td><td>40</td></tr>
+        <tr><td>Baseball</td><td>Red stitches and all.</td><td>40</td></tr>
+        <tr><td>Volleyball</td><td>Straight off the beach.</td><td>40</td></tr>
+        <tr><td>Bowling</td><td>Strikes only.</td><td>40</td></tr>
+        <tr><td>Beach Ball</td><td>It hurts more than it looks.</td><td>40</td></tr>
+        <tr><td>Golf</td><td>Hole in one hundred.</td><td>40</td></tr>
+        <tr><td>Watermelon</td><td>Surprisingly aerodynamic.</td><td>40</td></tr>
+        <tr><td>Yarn</td><td>The owl keeps looking at it.</td><td>40</td></tr>
+        <tr><td>Peppermint</td><td>Fresh breath, broken bones.</td><td>40</td></tr>
+        <tr><td>Cookie</td><td>One day old. Hard as rock.</td><td>40</td></tr>
+        <tr><td>Scarab</td><td>It rolls by itself, if you believe.</td><td>60</td></tr>
+        <tr><td>Toadstool</td><td>Not for eating.</td><td>60</td></tr>
+        <tr><td>Stitches</td><td>Three balls, or parts of them.</td><td>60</td></tr>
+        <tr><td>Temari</td><td>Wound by hand, one thread at a time.</td><td>60</td></tr>
+        <tr><td>Straw Ball</td><td>Keep it away from the lava.</td><td>60</td></tr>
+        <tr><td>Round Shield</td><td>Throwing it was not the plan.</td><td>60</td></tr>
+        <tr><td>Jester's Ball</td><td>Four bells, no manners.</td><td>60</td></tr>
+        <tr><td>Morningstar</td><td>Every side is the wrong side.</td><td>80</td></tr>
+        <tr><td>Cactus Ball</td><td>The flower is the friendly part.</td><td>80</td></tr>
+        <tr><td>Pumpkin</td><td>Carved, lit and thrown.</td><td>100</td></tr>
+        <tr><td>Bomb</td><td>It does not go off. Probably.</td><td>100</td></tr>
+        <tr><td>Beehive</td><td>They are still in there.</td><td>100</td></tr>
+        <tr><td>Dragon Egg</td><td>It is getting warmer.</td><td>100</td></tr>
+        <tr><td>Web</td><td>Something is moving in it.</td><td>100</td></tr>
+        <tr><td>8 Ball</td><td>Signs point to yes.</td><td>120</td></tr>
+        <tr><td>Disco</td><td>Every fight is a party.</td><td>120</td></tr>
+        <tr><td>Planet</td><td>Handle with care.</td><td>120</td></tr>
+        <tr><td>Moon</td><td>Craters included.</td><td>120</td></tr>
+        <tr><td>Crystal Ball</td><td>It sees a goblin in your future.</td><td>120</td></tr>
+        <tr><td>Sun</td><td>Do not look straight at it.</td><td>120</td></tr>
+        <tr><td>Sea Mine</td><td>Do not touch the red bits.</td><td>120</td></tr>
+        <tr><td>Skull</td><td>Alas.</td><td>120</td></tr>
+        <tr><td>Smiley</td><td>Happy to hit you.</td><td>140</td></tr>
+        <tr><td>Magma</td><td>Still flowing.</td><td>140</td></tr>
+        <tr><td>Storm</td><td>A thundercloud that takes orders.</td><td>140</td></tr>
+        <tr><td>Slime</td><td>It blinks. Try not to think about it.</td><td>140</td></tr>
+        <tr><td>Radar</td><td>Four contacts. Closing.</td><td>140</td></tr>
+        <tr><td>Clock</td><td>Time flies when you throw it.</td><td>140</td></tr>
+        <tr><td>Eyeball</td><td>It saw that.</td><td>160</td></tr>
+        <tr><td>Galaxy</td><td>A hundred billion stars, well shaken.</td><td>160</td></tr>
+        <tr><td>Plasma</td><td>Touch the glass.</td><td>160</td></tr>
+        <tr><td>Fishbowl</td><td>He is fine. He likes the rides.</td><td>180</td></tr>
+        <tr><td>Black Hole</td><td>Everything ends up in it sooner or later.</td><td>180</td></tr>
+        <tr><td>Snow Globe</td><td>Shaken, every time.</td><td>180</td></tr>
         <tr><td>Snowbeast</td><td>It feels everything that happens to it.</td><td>Beat the Snow Beast</td></tr>
       </tbody>
     </table>

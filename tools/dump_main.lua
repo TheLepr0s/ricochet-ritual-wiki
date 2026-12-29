@@ -22,6 +22,14 @@
 
 io.stdout:setvbuf("no")
 
+-- Run without a window (dump.sh): whatever the game asks of love.graphics answers with
+-- something that answers anything.
+if not love.graphics then
+    local any
+    any = setmetatable({}, { __index = function() return function() return any end end, __call = function() return any end })
+    love.graphics, love.window, love.audio = any, any, any
+end
+
 local BS = string.char(92)          -- a backslash, built rather than written
 
 -- Where the game and this checkout are. See tools/paths.lua.
@@ -563,9 +571,10 @@ local function build()
     -- Animation so no sprite has to load; the locals the page prints go through
     -- need(), so a rename breaks the dump rather than blanking a number.
     local PET_FILES = {
-        { "OwlCompanion",   "Owl",   { "CHAIN_RANGE", "CHAIN_MULT", "CHAIN_JUMPS" } },
+        { "OwlCompanion",   "Owl",   { "BOSS_STUN" } },
+        { "PupCompanion",   "Pup",   { "CHASE", "SPEED", "BOSS_SLOW" } },
         { "DemonCompanion", "Demon", { "CHASE_RANGE", "CLEAVE_RADIUS", "CLEAVE_MULT" } },
-        { "AngelCompanion", "Angel", { "RANGE", "LANCE_LEN", "LANCE_WIDTH" } },
+        { "AngelCompanion", "Angel", { "RANGE" } },
         { "GoatCompanion",  "Goat",  { "GUARD", "SPLASH", "SPLASH_MULT", "DASH_SPEED", "TROT_SPEED",
                                        "WANDER_SPEED", "WANDER_MIN", "WANDER_MAX" } },
     }

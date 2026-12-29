@@ -112,6 +112,11 @@ export const LOOP = [
         and then wave one. Hold Enter to skip it. TUTORIAL, under PLAY on the main menu, plays it again.`,
   },
   {
+    h: "Looking back",
+    p: `Your last 60 runs are under MATCH HISTORY on the main menu. Click one and its end screen opens again:
+        what killed you, your damage, your bests, the Runes it paid, the skin you wore and every card you had.`,
+  },
+  {
     h: "Why you died",
     p: `The death screen has a recap down its left side: what killed you and how hard, which
         three enemies hurt you most, which three of your cards did the most damage, your biggest
@@ -290,7 +295,6 @@ export const ENEMY_NOTE = {
   IceSpirit:  "What the Fire Spirit is in the Frozen Graveyard: the same pace and the same reach, with blocks of ice circling it that it throws one at a time.",
   LivingCandle: "What the Fire Spirit is in the Dungeon: a candle on a dish that hops after you and throws the flame off its own wick. It has to be on the ground to shoot. When the torches go out, its flame still lights the floor round it.",
   Wisp:       "A spiteful flame under an iron lantern cap. It keeps up with you and outranges the Fire Spirit. Watch its mouth: it rears back and drinks in light before it spits a wailing head at you.",
-  Hivemind:   "A bat that fires three bolts in a narrow fan. Individually weak, but it punishes the straight-line retreat that answers every other ranged enemy.",
   Bomber:     "The clock in a wave. It forces you to deal with it now rather than later, which is the only thing on the field that does.",
   Vampire:    "The first enemy that takes your movement away, and heals off you for doing it. He throws his cape open a fifth of a second before the bite: that is the moment to be elsewhere.",
   Nosferatu:  "More than twice a Vampire's health and faster. It roots for the same time, so the danger is purely how long it survives to keep doing it.",
@@ -330,7 +334,8 @@ export const CARD_NOTE = {
   TwinOrbs:    "The second orb matches the first's size, Heavy Orb included, and drops Overload when it ends. The second orb's direct hits deal 30% more.",
   Thunderclap: "Needs a real bounce: a wall touched slower than the orb's damage speed does nothing, as with Carom and Fracture.",
   BlackHoleCore: "Stacks up to three: 3 m at one card, 4.1 m at two, 5.2 m at three. The pull and the grind are as strong at the centre at every size and fade to nothing at the rim, so a wider well also pulls harder at any given distance, not just further. The grind, 9 a second at the centre, is a wave-1 figure that grows with the waves.",
-  OwlCompanion:  "Its numbers above are read from the game. A bolt strikes its target only; Owl Thunder makes it leap on, never to the same enemy twice. Its damage rides the enemy health curve. Owl Talons also gives it 20% more strikes a stack.",
+  OwlCompanion:  "Its numbers above are read from the game. It holds the scream until there is something near enough to hear it. Tailwind makes it up to +30% speed, Piercing Scream up to 2.5s of stun, Far Cry up to 12.8 m.",
+  PupCompanion:  "What a Beast run starts with. It goes for the nearest enemy that is not slowed yet, and trots at your heels when there is nobody to bite. Its slow counts for every card that asks for a slowed enemy.",
   DemonCompanion: "Its numbers above are read from the game. Its damage rides the enemy health curve, every swipe rakes the enemies around its target as well, and the curse multiplies damage from every source, the orb included; Curse Potency tops out at ×2.15. It goes for the nearest enemy that is NOT cursed yet, changing target the moment its swipe marks one; only when everything in reach is cursed does it renew the curse closest to running out. It walks round trees, not through them.",
   OrbitMode:     "A shard's hit carries the orb's standing bonuses — Berserker, Blood Pact, Momentum, Adrenaline, Rampage, Last Stand — can crit through Critical Mass, and grows with the square root of the enemy health curve (about ×1.9 by wave 20). Per-throw bonuses like Charged Shot and Comet do not apply: the ring is not a throw.",
   Quickening:    "+9 move speed a stack, so ten stacks is +90 (+45%). A hit costs 4 stacks.",
@@ -341,10 +346,10 @@ export const CARD_NOTE = {
   SecondWind:    "It puts you back on 30 HP and makes you invulnerable for 3 seconds: no damage and no roots, shown as a golden shell that flickers in its last second. The window is its own timer, so the Evil Wizard's hand, which wipes your ordinary iframes when it grabs you, cannot cut it short. The blast's 90 is a wave-1 figure that grows with the waves.",
   LifeSteal:     "Heals on the KILL — 2 HP for every enemy the orb kills — not on every hit.",
   Overflow:      "Only half of any overheal becomes shield. Shields hold at most 30 (Guardian's Steadfast boost adds 15) and never drain — see Staying alive on How to play.",
-  IronSkin:      "+0.06s of invulnerability a stack, on top of the 0.3s base.",
-  SafeHands:     "0.6s of invulnerability, against the 0.3s base.",
+  IronSkin:      "On top of the 2s everyone gets after a hit, up to three stacks.",
+  SafeHands:     "0.6s of invulnerability on every catch, without having to be hit for it.",
   GoatCompanion: "Its numbers above are read from the game. It rams whatever comes near you — always whatever is closest to you, switching mid-charge if something else gets nearer — and shoves the target hard, straight away from you; everything beside it is shoved the same way by the same share it takes of the damage. Between rams it never stands still, ambling from spot to spot around you and trotting to catch up if you outrun it. It has no daze of its own: Concussion adds one, and the shove plays under the daze rather than after it. It walks round trees, not through them.",
-  AngelCompanion: "Its numbers above are read from the game. Hovers over your right shoulder whichever way you face. Judgement HUMBLES — a judged enemy hits you softer, its shots included — and SMITES: when a judged enemy dies, a pillar of light hits everything around it and judges them too, so a kill in a judged crowd carries on through it. The Demon is the damage pick of the pair and the Angel the one that keeps you alive.",
+  AngelCompanion: "Its numbers above are read from the game. It flies to the nearest enemy without a halo, then the next, and comes back to your right shoulder when everyone near you wears one. A haloed enemy hits you softer, its shots included. In all it is worth as much as the Demon: the Demon makes everything you do hit harder, the Angel strikes by itself and softens what hits you.",
   GoatDamage:    "+7 is a wave-1 figure and rides the wave like the ram itself. Each stack also gives 20% more rams, down to a 0.4s floor between them.",
   GoatDaze:      "The goat's only daze. Everything a ram reaches is dazed, the target and the splash, 0.5s a stack up to 1.5s; bosses stay capped at 0.2s. A dazed enemy takes 15% more damage for as long as the daze lasts.",
   Boomerang:     "The return cannot be cancelled, and a throw that has not come home sets off again by itself. The return counts as a recall — Static Charge lets go when it starts, Tether and Gravity Snap work on the way, Volatile Core goes off on its first hit — but it does not spend the recall cooldown.",
@@ -655,8 +660,9 @@ export const DROP_NOTE = `The drop rate reads your health <b>fraction</b>, so it
   as plates over the bar. Mitigation — Stoneskin, Last Stand — runs through a single
   <code>mitigate()</code> funnel, so two sources cannot silently multiply into immunity.
   <br><br>
-  <b>Dying stays possible late in a run.</b> Invulnerability after a hit is <b>0.3s</b>, so a
-  crowd can land a second hit. Shields are capped at <b>30</b> (they never drain, but never grow
+  <b>Dying stays possible late in a run.</b> A hit leaves you flashing and untouchable for
+  <b>2s</b>, but a hit that holds you, like the Evil Wizard's hand, leaves you open to one more first, and
+  what wears you down (lava, poison, the cold) does not wait. Shields are capped at <b>30</b> (they never drain, but never grow
   past that). Life Steal heals on kills rather than hits, Overflow converts
   half, Second Wind is 3 seconds, Ward rebuilds in 25, and every difficulty heals a third of your
   max health between waves (Easy 40%). Every heal runs through one function, so a
