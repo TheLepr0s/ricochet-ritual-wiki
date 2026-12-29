@@ -219,7 +219,7 @@ export const AI = {
     p: `Carries a shield across a wide arc, and the shield turns to face you — up, down or
         sideways. An orb arriving inside that arc is refused outright — <code>takeDamage</code>
         returns false, exactly as an iframe-swallowed hit does — and bounces off harder than it
-        arrived. Make the orb arrive from somewhere you are not, arrive fast enough to punch
+        arrived, at the shield and never at the body behind it. Make the orb arrive from somewhere you are not, arrive fast enough to punch
         straight through, or blink past it: the shield swings round quickly, but not instantly.`,
   },
   SupportEnemy: {
@@ -335,7 +335,7 @@ export const CARD_NOTE = {
   Thunderclap: "Needs a real bounce: a wall touched slower than the orb's damage speed does nothing, as with Carom and Fracture.",
   BlackHoleCore: "Stacks up to three: 3 m at one card, 4.1 m at two, 5.2 m at three. The pull and the grind are as strong at the centre at every size and fade to nothing at the rim, so a wider well also pulls harder at any given distance, not just further. The grind, 9 a second at the centre, is a wave-1 figure that grows with the waves.",
   OwlCompanion:  "Its numbers above are read from the game. It holds the scream until there is something near enough to hear it. Tailwind makes it up to +30% speed, Piercing Scream up to 2.5s of stun, Far Cry up to 12.8 m.",
-  PupCompanion:  "What a Beast run starts with. It goes for the nearest enemy that is not slowed yet, and trots at your heels when there is nobody to bite. Its slow counts for every card that asks for a slowed enemy.",
+  SpiderCompanion: "What a Beast run starts with. It goes for the nearest enemy that is not slowed yet, and keeps close to you when there is nobody to bite. Its slow counts for every card that asks for a slowed enemy.",
   DemonCompanion: "Its numbers above are read from the game. Its damage rides the enemy health curve, every swipe rakes the enemies around its target as well, and the curse multiplies damage from every source, the orb included; Curse Potency tops out at ×2.15. It goes for the nearest enemy that is NOT cursed yet, changing target the moment its swipe marks one; only when everything in reach is cursed does it renew the curse closest to running out. It walks round trees, not through them.",
   OrbitMode:     "A shard's hit carries the orb's standing bonuses — Berserker, Blood Pact, Momentum, Adrenaline, Rampage, Last Stand — can crit through Critical Mass, and grows with the square root of the enemy health curve (about ×1.9 by wave 20). Per-throw bonuses like Charged Shot and Comet do not apply: the ring is not a throw.",
   Quickening:    "+9 move speed a stack, so ten stacks is +90 (+45%). A hit costs 4 stacks.",
@@ -349,7 +349,8 @@ export const CARD_NOTE = {
   IronSkin:      "On top of the 2s everyone gets after a hit, up to three stacks.",
   SafeHands:     "0.6s of invulnerability on every catch, without having to be hit for it.",
   GoatCompanion: "Its numbers above are read from the game. It rams whatever comes near you — always whatever is closest to you, switching mid-charge if something else gets nearer — and shoves the target hard, straight away from you; everything beside it is shoved the same way by the same share it takes of the damage. Between rams it never stands still, ambling from spot to spot around you and trotting to catch up if you outrun it. It has no daze of its own: Concussion adds one, and the shove plays under the daze rather than after it. It walks round trees, not through them.",
-  AngelCompanion: "Its numbers above are read from the game. It flies to the nearest enemy without a halo, then the next, and comes back to your right shoulder when everyone near you wears one. A haloed enemy hits you softer, its shots included. In all it is worth as much as the Demon: the Demon makes everything you do hit harder, the Angel strikes by itself and softens what hits you.",
+  AngelCompanion: "Its numbers above are read from the game. It keeps to your right shoulder, goes round with you as you turn, and throws its halo at the nearest enemy without one; another lights up over its head. A haloed enemy hits you softer, its shots included. In all it is worth as much as the Demon: the Demon makes everything you do hit harder, the Angel strikes by itself and softens what hits you.",
+  AngelPass:     "The nearest three without a halo, and each of them is struck as its halo lands, so a crowd of the nearly dead can go down one after another.",
   GoatDamage:    "+7 is a wave-1 figure and rides the wave like the ram itself. Each stack also gives 20% more rams, down to a 0.4s floor between them.",
   GoatDaze:      "The goat's only daze. Everything a ram reaches is dazed, the target and the splash, 0.5s a stack up to 1.5s; bosses stay capped at 0.2s. A dazed enemy takes 15% more damage for as long as the daze lasts.",
   Boomerang:     "The return cannot be cancelled, and a throw that has not come home sets off again by itself. The return counts as a recall — Static Charge lets go when it starts, Tether and Gravity Snap work on the way, Volatile Core goes off on its first hit — but it does not spend the recall cooldown.",

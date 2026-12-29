@@ -51,8 +51,8 @@ const PET_LINE = {
   DemonCompanion: (s, c) =>
     `${s.damage} claw damage at wave 1 every ${s.attack_cooldown}s, on enemies within ${metres(c.CHASE_RANGE)} m of you; every swipe rakes everything within ${metres(c.CLEAVE_RADIUS)} m of its target for ${share(c.CLEAVE_MULT)} and curses it: ×${s.curse_mult} damage taken for ${s.curse_duration}s.`,
   AngelCompanion: (s, c) =>
-    `A halo every ${s.cooldown}s or so, on enemies within ${metres(c.RANGE)} m of you, worn for ${s.halo_duration}s. Each calls down a beam of ${s.damage} at wave 1 as it goes on and again every ${s.beat}s, and a haloed enemy hits you ${share(1 - s.humble)} softer.`,
-  PupCompanion: (s, c) =>
+    `A halo thrown every ${s.cooldown}s at whoever is on the screen, worn for ${s.halo_duration}s. Each calls down a beam of ${s.damage} at wave 1 as it goes on and again every ${s.beat}s, and a haloed enemy hits you ${share(1 - s.humble)} softer.`,
+  SpiderCompanion: (s, c) =>
     `A bite of ${s.damage} at wave 1 every ${s.cooldown}s, on enemies within ${metres(c.CHASE)} m of you. A bitten enemy keeps ${share(s.slow_mult)} of its speed for ${s.slow}s, a boss ${share(c.BOSS_SLOW)}. It runs at ${share(c.SPEED)} of your own speed.`,
   GoatCompanion: (s, c) =>
     `A ram of ${s.damage} at wave 1 every ${s.cooldown}s on whatever comes within ${metres(c.GUARD)} m of you; everything within ${metres(c.SPLASH)} m of the target takes ${share(c.SPLASH_MULT)}. It charges at ${metres(c.DASH_SPEED)} m/s, trots at ${metres(c.TROT_SPEED)} m/s, and between rams ambles at ${metres(c.WANDER_SPEED)} m/s, ${metres(c.WANDER_MIN)}–${metres(c.WANDER_MAX)} m from you.`,
