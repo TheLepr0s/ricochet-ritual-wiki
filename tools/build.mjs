@@ -9,7 +9,7 @@
 // regenerating after a balance change is two commands and the page cannot
 // drift from the game. See README.md.
 
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as C from "./content.mjs";
@@ -44,6 +44,14 @@ const pct = (v, base = 1) => {
 function sprite(name, label, s = 1) {
   const p = PIC[name];
   return `<span class="sprite" role="img" aria-label="${esc(label)}" style="--w:${p.w};--h:${p.h};--n:${p.n};--s:${s};background-image:url(assets/img/${name}.png)"></span>`;
+}
+// A film of the game (tools/scenes_main.lua, tools/gif.mjs), if there is one of it.
+const GIF_DIR = join(ROOT, "docs", "assets", "gif");
+function film(name, label) {
+  const file = join(GIF_DIR, name + ".gif");
+  if (!existsSync(file)) return "";
+  const b = readFileSync(file);
+  return `<img class="film" src="assets/gif/${name}.gif" width="${b.readUInt16LE(6)}" height="${b.readUInt16LE(8)}" alt="${esc(label)}" loading="lazy">`;
 }
 const enemyName = spaced;
 // How big the game draws one, to the nearest whole pixel.
@@ -167,7 +175,7 @@ function toolbar(placeholder, chips = []) {
   return `<div class="toolbar">
       <input class="filter" id="page-filter" type="search" placeholder="${esc(placeholder)}" autocomplete="off" aria-label="Filter this page">
       <div id="page-chips">${chips
-        .map((c) => `<button type="button" class="chip" data-attr="${c.attr}" aria-pressed="false">${esc(c.label)}</button>`)
+        .map((c) => `<button type="button" class="chip" data-attr="${c.attr}"${c.set ? ` data-set="${c.set}"` : ""} aria-pressed="${c.on ? "true" : "false"}">${esc(c.label)}</button>`)
         .join("")}</div>
       <span class="hits" id="page-hits"></span>
     </div>`;
@@ -472,6 +480,14 @@ function bestiaryPage() {
   const ordinary = D.enemies.filter((e) => !e.x.is_boss).sort((a, b) => (a.unlock ?? 99) - (b.unlock ?? 99) || a.k.localeCompare(b.k));
   const bosses = D.enemies.filter((e) => e.x.is_boss);
 
+  // The maps it is found on: a map can swap one enemy for its own (Places.lua).
+  const swapped = new Set(D.places.flatMap((q) => Object.values(q.swap || {})));
+  const on = (e) => e.x.is_boss ? D.places.filter((q) => q.boss === e.k) : D.places.filter((q) => {
+    const sw = q.swap || {};
+    return swapped.has(e.k) ? Object.values(sw).includes(e.k) : !(e.k in sw);
+  });
+  const everywhere = (e) => on(e).length === D.places.length;
+
   function beast(e) {
     const ai = C.AI[e.ai] || { label: "", tone: "common", p: "" };
     const facts = [["Health", e.hp]];
@@ -482,18 +498,20 @@ function bestiaryPage() {
     if (e.unlock) facts.push(["First seen", `wave ${e.unlock}`]);
     if (e.ess) facts.push(["Essence", `${e.ess[0]} to ${e.ess[1]}`]);
     if (e.cap) facts.push(["At once", `${e.cap} at most`]);
+    facts.push(["Found", everywhere(e) ? "every map" : on(e).map(placeName).join(", ") || "no map yet"]);
     const p = PIC["enemies/" + e.k];
     const extra = C.ENEMY_EXTRA[e.k] ? `<p>${C.ENEMY_EXTRA[e.k]}</p>` : "";
     const wide = p.w > 160;
     return `<div class="beast" id="${slug(e.k)}"${wide ? ' style="grid-template-columns:276px 1fr"' : ""}
         data-hay="${hay(e.k, enemyName(e.k), ai.label, C.ENEMY_NOTE[e.k], "wave " + e.unlock)}"
-        data-boss="${e.x.is_boss ? 1 : 0}" data-ranged="${e.range >= 200 ? 1 : 0}">
+        data-boss="${e.x.is_boss ? 1 : 0}" data-everywhere="${everywhere(e) ? 1 : 0}" ${D.places.map((q) => `data-${q.id}="${on(e).includes(q) ? 1 : 0}"`).join(" ")} data-ranged="${e.range >= 200 ? 1 : 0}">
         <div class="portrait">${sprite("enemies/" + e.k, enemyName(e.k), p.w * 2 <= 160 ? 2 : 1)}</div>
         <div>
           <h3 data-anchor><span>${esc(enemyName(e.k))}</span></h3>
           <p class="kind">${ai.label === enemyName(e.k) || e.x.is_boss ? "" : esc(ai.label)}${e.x.is_boss ? `<a href="bosses.html#${slug(e.k)}">The whole fight</a>` : ""}</p>
           <p>${esc(C.ENEMY_NOTE[e.k] || "")}</p>${extra}
           <div class="facts">${facts.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
+          ${e.x.is_boss ? "" : film("attack-" + e.k.toLowerCase(), enemyName(e.k) + " attacking")}
         </div>
       </div>`;
   }
@@ -523,23 +541,24 @@ function bestiaryPage() {
   }
 
   const body = `    ${toolbar("Filter enemies…", [
-      { attr: "boss", label: "bosses" },
-      { attr: "ranged", label: "ranged" },
+      { attr: "", set: "where", label: "All", on: true },
+      { attr: "everywhere", set: "where", label: "On every map" },
+      ...D.places.map((q) => ({ attr: q.id, set: "where", label: placeName(q) })),
+      { attr: "boss", set: "where", label: "Bosses" },
+      { attr: "ranged", label: "Ranged" },
     ])}
 
     <div class="lineup">
       ${ordinary.map(lineupLink).join("\n      ")}
     </div>
 
-    <h2 id="roster">One by one</h2>
-    <p>In the order they start showing up. The numbers are for wave 1 on normal; everything gets tougher as the waves go on.</p>
+    <p>The numbers are for wave 1 on normal; everything gets tougher as the waves go on. In each group they come in the order they start showing up.</p>
     <div class="rows">
-      ${ordinary.map(beast).join("\n      ")}
-    </div>
-
-    <h2 id="bosses">Bosses</h2>
-    <p><a href="bosses.html">Every attack of theirs</a> has a page of its own.</p>
-    <div class="rows">
+      <h2 class="group-label" id="everywhere">On every map</h2>
+      ${ordinary.filter(everywhere).map(beast).join("\n      ")}
+      <h2 class="group-label" id="some-maps">Only on some maps</h2>
+      ${ordinary.filter((e) => !everywhere(e)).map(beast).join("\n      ")}
+      <h2 class="group-label" id="bosses">Bosses</h2>
       ${bosses.map(beast).join("\n      ")}
     </div>
 
@@ -555,7 +574,8 @@ function bestiaryPage() {
     title: "Enemies",
     lead: `${ordinary.length} kinds of enemy and ${bosses.length} bosses, standing here about as big as they are next to each other.`,
     toc: [
-      { id: "roster", label: "One by one" },
+      { id: "everywhere", label: "On every map" },
+      { id: "some-maps", label: "Only on some maps" },
       { id: "bosses", label: "Bosses" },
       { id: "behaviour", label: "How each kind fights" },
     ],
@@ -583,12 +603,9 @@ function bossesPage() {
     <h3>${esc(b.sub)}</h3>
     <p>${b.lead}</p>
     <div class="facts"><div><span>Health at first</span><b>${e.hp}</b></div><div><span>Damage on touch</span><b>${e.dmg}</b></div><div><span>Speed</span><b>${metres(e.spd)} m/s</b></div>${e.ess ? `<div><span>Essence</span><b>${e.ess[0]} to ${e.ess[1]}</b></div>` : ""}</div>
-    <table>
-      <thead><tr><th>Move</th><th>What it does</th></tr></thead>
-      <tbody>
-        ${b.moves.map((m) => `<tr><td>${esc(m.n)}</td><td>${m.d}</td></tr>`).join("\n        ")}
-      </tbody>
-    </table>
+    <div class="moves">
+      ${b.moves.map((m) => `<div class="move">${film(`move-${key.toLowerCase()}-${slug(m.n)}`, `${spaced(key)}: ${m.n}`)}<h4>${esc(m.n)}</h4><div>${m.d}</div></div>`).join("\n      ")}
+    </div>
     <p>${b.close}</p>`;
     })
     .join("\n\n");
@@ -1176,7 +1193,7 @@ function buildsPage() {
     <h2 id="shop">The Essence Shop</h2>
     <p>${C.SHOP_NOTE}</p>
     <p>
-      A weak enemy gives <b>0–2</b> essence and a Brute <b>3–6</b>; what each one gives is on the
+      A weak enemy gives <b>0–2</b> essence and a Stone Golem <b>3–6</b>; what each one gives is on the
       <a href="bestiary.html">Enemies</a> page. An elite gives about ${ess.eliteRolls} times as much, and a boss
       <b>${(ess.boss || []).join("–")}</b>.
     </p>
@@ -1263,12 +1280,13 @@ function abilitiesPage() {
         meta.push(`<div class="per">about ${m.kills} kills a cast</div>`);
         if (m.note) meta.push(`<div class="dep">${esc(m.note)}</div>`);
       } else {
-        meta.push(`<div class="dep">does no damage</div>`);
+        if (!/\d+ damage/.test(a.d)) meta.push(`<div class="dep">does no damage</div>`);
       }
-      return `<div class="row" id="${slug(a.id)}" style="--stripe:var(--legendary)"
+      return `<div class="move" id="${slug(a.id)}"
         data-hay="${hay(a.id, a.n, a.d)}" data-damaging="${m ? 1 : 0}">
-        <div class="r-name" data-anchor><span>${esc(a.n)}</span></div>
-        <div class="r-desc">${esc(a.d)}</div>
+        ${film("ability-" + a.id, a.n)}
+        <h3 data-anchor><span>${esc(a.n)}</span></h3>
+        <div>${esc(a.d)}</div>
         <div class="r-meta">${meta.join("")}</div>
       </div>`;
     })
@@ -1283,7 +1301,7 @@ function abilitiesPage() {
       effect is over.
     </p>
 
-    <div class="rows">
+    <div class="moves">
       ${rows}
     </div>
     ${EMPTY}

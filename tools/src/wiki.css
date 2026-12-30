@@ -144,8 +144,8 @@ td { font-variant-numeric: tabular-nums; }
   display: grid; grid-template-columns: minmax(140px, 190px) 1fr minmax(120px, 180px); gap: 4px 20px;
   padding: 9px 6px; border-bottom: 1px solid var(--rule);
 }
-.row:target, .beast:target, .trait:target, tr:target td { background: var(--mark); }
-.row[hidden], .beast[hidden], .trait[hidden], .group-label[hidden], .empty[hidden] { display: none; }
+.row:target, .beast:target, .move:target, .trait:target, tr:target td { background: var(--mark); }
+.row[hidden], .beast[hidden], .move[hidden], .trait[hidden], .group-label[hidden], .empty[hidden] { display: none; }
 .r-name { font-weight: 700; }
 .r-name > span:first-child { color: var(--stripe, inherit); }
 .r-desc > div + div { margin-top: 4px; }
@@ -174,6 +174,13 @@ td { font-variant-numeric: tabular-nums; }
 .facts div { padding: 3px 12px 4px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .facts span { display: block; font-size: 13.5px; color: var(--faint); }
 .facts b { font-variant-numeric: tabular-nums; }
+
+/* What an attack or an ability looks like, filmed in the game. */
+.film { display: block; width: 100%; height: auto; border: 3px solid var(--wood-line); image-rendering: auto; }
+.beast .film { max-width: 480px; margin-top: 12px; }
+.moves { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; margin: 16px 0 20px; align-items: start; }
+.move h3, .move h4 { font: 21px/1.1 var(--pixel); margin: 10px 0 4px; color: var(--ink); }
+.move .r-meta { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 0 14px; }
 
 /* ── The front page ──────────────────────────────────────────────────────── */
 .front .banner { height: 400px; }
@@ -282,6 +289,7 @@ footer { margin-top: 44px; padding-top: 12px; border-top: 1px solid var(--rule);
   .sidebar[data-open="1"] { display: block; }
   .sheet { padding: 16px 16px 26px; }
   .banner { height: 120px; } .front .banner { height: 220px; }
+  .moves { grid-template-columns: 1fr; }
   .row { grid-template-columns: 1fr; }
   .topbar-in { padding: 8px 10px 10px; gap: 10px; } .brand { font-size: 18px; }
 }

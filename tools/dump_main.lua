@@ -204,19 +204,19 @@ end
 -- ── Build ────────────────────────────────────────────────────────────────────
 local function build()
     local UPGRADETP      = require("ENUMS/UPGRADETP")
-    local UpgradeList    = require("Utilities/systems/UpgradeList")
-    local UpgradeManager = require("Utilities/systems/UpgradeManager")
-    local Achievements   = require("Utilities/systems/Achievements")
-    local Utility        = require("Utilities/systems/UtilityAbility")
-    local WaveModifier   = require("Utilities/systems/WaveModifier")
-    local WaveComposition= require("Utilities/systems/WaveComposition")
-    local WaveManager    = require("Utilities/systems/WaveManager")
-    local Difficulty     = require("Utilities/systems/Difficulty")
+    local UpgradeList    = require("Utilities/systems/cards/UpgradeList")
+    local UpgradeManager = require("Utilities/systems/cards/UpgradeManager")
+    local Achievements   = require("Utilities/systems/progress/Achievements")
+    local Utility        = require("Utilities/systems/cards/UtilityAbility")
+    local WaveModifier   = require("Utilities/systems/waves/WaveModifier")
+    local WaveComposition= require("Utilities/systems/waves/WaveComposition")
+    local WaveManager    = require("Utilities/systems/waves/WaveManager")
+    local Difficulty     = require("Utilities/systems/waves/Difficulty")
     local Pickup         = require("Objects/Pickups/Pickup")
-    local Families       = require("Utilities/systems/Families")
-    local Curses         = require("Utilities/systems/Curses")
-    local Shop           = require("Utilities/systems/Shop")
-    local EnemyTypes     = require("Objects/Entities/Enemies/EnemyTypes")
+    local Families       = require("Utilities/systems/cards/Families")
+    local Curses         = require("Utilities/systems/cards/Curses")
+    local Shop           = require("Utilities/systems/economy/Shop")
+    local EnemyTypes     = require("Objects/Entities/Enemies/Base/EnemyTypes")
 
     local TPNAME = {}
     for k, v in pairs(UPGRADETP) do TPNAME[v] = k end
@@ -321,18 +321,19 @@ local function build()
     --
     -- A type whose module is not in this list dumps with ai = nil and the page
     -- shows it with no behaviour at all -- which is what happened to the
-    -- Slug and the Siphon for a day. So an unresolved constructor is
+    -- Slug and the Floating Eye for a day. So an unresolved constructor is
     -- recorded as MISSING below and fails the dump, the same as a renamed local.
     local AI_FILES = {
-        "MeleeEnemy", "RangedEnemy", "BomberEnemy", "VampireEnemy", "CasterEnemy",
-        "FrogEnemy", "SplitterEnemy", "ShieldEnemy", "SupportEnemy",
-        "EvilWizardEnemy", "BossEnemy", "RevenantBoss", "SlugEnemy",
-        "SiphonEnemy", "CollectorBoss", "ElderOakBoss", "SnowBeastBoss", "CandleEnemy", "BaseEnemy",
+        "Base/MeleeEnemy", "Base/RangedEnemy", "All/BomberEnemy", "All/VampireEnemy",
+        "All/FrogEnemy", "All/SplitterEnemy", "All/ShieldEnemy", "All/SupportEnemy",
+        "All/EvilWizardEnemy", "All/SlugEnemy", "All/FloatingEyeEnemy", "Maps/Dungeon/CandleEnemy",
+        "Bosses/BossEnemy", "Bosses/RevenantBoss", "Bosses/CollectorBoss", "Bosses/ElderOakBoss", "Bosses/SnowBeastBoss",
+        "Base/BaseEnemy",
     }
     local aiName = {}
     for _, f in ipairs(AI_FILES) do
         local mod = require("Objects/Entities/Enemies/" .. f)
-        if type(mod) == "table" then aiName[mod] = f end
+        if type(mod) == "table" then aiName[mod] = f:match("[^/]+$") end
     end
     local function aiOf(ctor)
         if type(ctor) ~= "function" then return nil end
@@ -376,7 +377,7 @@ local function build()
             say("!! unresolved AI module for " .. k)
         end
         -- What it pays into the Essence Shop's purse (Essence.lua).
-        local Essence = require("Utilities/systems/Essence")
+        local Essence = require("Utilities/systems/economy/Essence")
         local eLo, eHi
         if e.is_boss then eLo, eHi = Essence.BOSS[1], Essence.BOSS[2]
         else eLo, eHi = Essence.range(k) end
@@ -455,7 +456,7 @@ local function build()
     local consts = obj()
     put(consts, "bossRotation", (function()
         local a = arr({})
-        for _, p in ipairs(require("Utilities/systems/Places").DEFS) do a[#a + 1] = p.boss end
+        for _, p in ipairs(require("Utilities/systems/maps/Places").DEFS) do a[#a + 1] = p.boss end
         return a
     end)())
     put(consts, "upgrade", scalarMap({
@@ -501,10 +502,10 @@ local function build()
     -- Each family's three shop boosts (FamilyBoons.lua), in the shop's order,
     -- with the game's own names and descriptions, so the page cannot drift
     -- from the shelf.
-    local FamilyBoons = require("Utilities/systems/FamilyBoons")
+    local FamilyBoons = require("Utilities/systems/cards/FamilyBoons")
     -- The family traits: three tiers per family, each named
     -- and described by the game. Older checkouts have no FamilyTraits.
-    local okT, FamilyTraits = pcall(require, "Utilities/systems/FamilyTraits")
+    local okT, FamilyTraits = pcall(require, "Utilities/systems/cards/FamilyTraits")
     if not okT then FamilyTraits = nil end
     local fams = arr({})
     for _, d in ipairs(Families.DEFS or {}) do
@@ -550,7 +551,7 @@ local function build()
         local t = (Shop.TRANSMUTE or {})[r]
         if t then trans[#trans + 1] = obj("from", r, "need", t.need, "into", t.into) end
     end
-    local Essence = require("Utilities/systems/Essence")
+    local Essence = require("Utilities/systems/economy/Essence")
     local ESS = obj("eliteRolls", Essence.ELITE_ROLLS, "boss", arr({ Essence.BOSS[1], Essence.BOSS[2] }),
                     "cards", scalarMap(UpgradeManager.ESSENCE_CARDS or {}))
     put(consts, "shop", obj(
@@ -626,7 +627,7 @@ local function build()
                      "tasks", arr(tasks), "colors", arr(colors))
 
     -- ── Places and Runes ─────────────────────────────────────────────────────
-    local PlacesMod, places = require("Utilities/systems/Places"), arr({})
+    local PlacesMod, places = require("Utilities/systems/maps/Places"), arr({})
     for _, p in ipairs(PlacesMod.DEFS) do
         local favor = {}
         for k in pairs(p.favor or {}) do favor[#favor + 1] = k end
@@ -638,7 +639,7 @@ local function build()
                               "spikeHurt", need(PlacesMod, "SPIKE_HURT", "Places"), "bounce", need(PlacesMod, "BOUNCE", "Places"),
                               "spikeBeat", PlacesMod.SPIKE_DOWN + PlacesMod.SPIKE_WARN + PlacesMod.SPIKE_UP, "spikeWarn", PlacesMod.SPIKE_WARN))
     -- Each place's own event: its tuning is the capitals on its row.
-    local PE, events = require("Utilities/systems/PlaceEvents"), arr({})
+    local PE, events = require("Utilities/systems/maps/PlaceEvents"), arr({})
     for _, d in ipairs(PE.DEFS) do
         local t = {}
         for k, v in pairs(d) do if type(k) == "string" and k:match("^[A-Z_]+$") and type(v) == "number" then t[k] = v end end
@@ -648,7 +649,7 @@ local function build()
     put(consts, "eventEvery", need(PE, "EVERY", "PlaceEvents"))
     local Obst = require("Objects/Obstacles/Obstacle")
     put(consts, "chest", obj("units", need(Obst, "CHEST_UNITS", "Obstacle"), "least", need(Obst, "CHEST_LEAST", "Obstacle")))
-    local RunesMod, packs, rcurses = require("Utilities/systems/Runes"), arr({}), arr({})
+    local RunesMod, packs, rcurses = require("Utilities/systems/economy/Runes"), arr({}), arr({})
     for _, p in ipairs(RunesMod.PACKS) do
         local cards = arr({})
         for _, c in ipairs(p.cards) do cards[#cards + 1] = UpgradeList[c].name end
@@ -673,10 +674,10 @@ local function build()
     end
     local wiz, orbs = {}, {}
     for _, s in ipairs(Seats.SKINS) do
-        wiz[#wiz + 1] = { id = s.id, n = s.name, d = s.text, beat = s.beat, cost = s.sheets and need(RunesMod, "COSTUME_COST", "Runes") or need(RunesMod, "SKIN_COST", "Runes") }
+        wiz[#wiz + 1] = { id = s.id, n = s.name, d = s.text, beat = s.beat, cost = s.cost }
     end
     for _, b in ipairs(Seats.BALLS) do
-        orbs[#orbs + 1] = { id = b.id, n = b.name, d = b.text, beat = b.beat, cost = b.cost or need(RunesMod, "BALL_COST", "Runes") }
+        orbs[#orbs + 1] = { id = b.id, n = b.name, d = b.text, beat = b.beat, cost = b.cost }
     end
     local skins = obj("robe", need(RunesMod, "COLOR_COST", "Runes"), "dye", need(RunesMod, "ORB_COST", "Runes"),
                       "wizard", looks(wiz), "orb", looks(orbs))

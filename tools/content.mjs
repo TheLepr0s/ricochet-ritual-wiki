@@ -99,7 +99,7 @@ export const GOOD_TO_KNOW = [
   { h: "Your first run", p: `The first time you play, a short lesson comes before wave one. Hold Enter to skip it. TUTORIAL,
         under PLAY on the main menu, plays it again.` },
   { h: "Use the trees", p: `Shooters only fire when they can see you, and their shots stop at the first tree. They do fly over rocks and
-        stumps. A Siphon's beam breaks as soon as something stands between you. On easy and normal there is always room for
+        stumps. A Floating Eye's beam breaks as soon as something stands between you. On easy and normal there is always room for
         two orbs between any two obstacles; on hard the woods are tight.` },
   { h: "Arrows at the edge", p: `A big arrow points to your orb when it is off the screen, with how far away it is. A red one points to
         the boss. When three or fewer enemies are left, arrows point to them too.` },
@@ -148,13 +148,13 @@ export const AI = {
   },
   SupportEnemy: {
     label: "Support", tone: "uncommon",
-    p: `It never comes close. It stays at middle distance and helps the others: it heals the most wounded near it, or calls new ones out of the ground. The Plague Priest halves your healing while you stand in its ring, and every few seconds it throws a cloud of plague at the spot where you stand, marked on the ground all the way. A small badge above the health bar shows what each one does.`,
+    p: `It never comes close. It stays at middle distance and helps the others: the Zombie heals the most wounded near it. The Plague Priest halves your healing while you stand in its ring, and every few seconds it throws a cloud of plague at the spot where you stand, marked on the ground all the way. A small badge above the health bar shows what each one does.`,
   },
   SlugEnemy: {
     label: "Hazard", tone: "uncommon",
     p: `The floor is its weapon. It leaves small pools of rot behind it as it walks. From 3 to 8.8 m away it also throws a ball of poison every 3.4s at the spot where you stand. The spot is marked while the ball flies, and the ball bursts there into a big pool. Standing in a pool hurts you again and again. The pools stay for a while after the slug is dead.`,
   },
-  SiphonEnemy: {
+  FloatingEyeEnemy: {
     label: "Drain", tone: "epic",
     p: `It keeps its distance, winds up for a moment, then ties a beam to you that hurts you about once a second and heals it. The beam needs to see you: put a tree or a rock between you and it snaps, and it has to start over.`,
   },
@@ -188,25 +188,23 @@ export const AI = {
 
 /* ── One line each on what a type is FOR ────────────────────────────────── */
 export const ENEMY_NOTE = {
-  Mushroom:   "The first thing you meet. It walks up to you and punches. Two hits with a plain orb kill it.",
+  Mushroom:   "The first thing you meet. It walks up to you, leans back and brings its cap down on you. Two hits with a plain orb kill it.",
   Goblin:     "Small, quick and easy to kill. It crouches and its dagger glints just before it stabs, so you can step back.",
-  Brute:      "A big blue mushroom with a lot of health. It hits hard, but you can always outwalk it.",
+  StoneGolem: "Boulders and moss with a lot of health. Its fist hits hard, but you can always outwalk it.",
   FireSpirit: "Throws the burning rocks that circle it. A new rock gathers beside it before each throw. It is slow, so you can simply walk away.",
   IceSpirit:  "The Frozen Graveyard's Fire Spirit. It keeps blocks of ice around it and throws them one at a time.",
   LivingCandle: "The Dungeon's Fire Spirit. It hops after you on its dish and throws the flame off its own wick, but only while it is on the ground. When the torches go out, its flame still lights the floor.",
   Wisp:       "An angry flame under an iron cap. It keeps up with you and shoots from far away. It rears back and breathes in before it spits.",
   Bomber:     "Runs at you with a bomb over its head and blows itself up. Kill it early, or get out of the red circle.",
   Vampire:    "Holds you still and drinks from you, healing itself. He throws his cape open just before he bites. Move then.",
-  Nosferatu:  "A stronger, faster Vampire with more than twice the health.",
   EvilWizard: "Casts from far away. Standing next to him is no safer: anyone too close gets hit by his backlash.",
   Frog:       "Shows you a green lane, then leaps down it. Step out of the lane and hit it while it catches its breath.",
-  Sporeling:  "Splits into two Goblins when it dies. Kill it with some room around you.",
-  Bulwark:    "Carries a shield that throws your orb back. Hit it from behind, or hit it very fast.",
-  Witchdoctor:"Heals the most hurt enemies near it. Kill it first. There are never more than two at once.",
-  Bonecaller: "Keeps raising more enemies from the ground, and they stay when it dies. Kill it early.",
+  BigSlime:   "Hops at you and throws its weight around. When it dies it comes apart into two Small Slimes, so kill it with some room around you.",
+  SmallSlime: "Half of a Big Slime: quicker, weaker and in a hurry. It never comes by itself.",
+  Orc:        "Holds up a shield that turns to face you and throws your orb back. Hit him from behind, or hit him very fast. His axe hits hard.",
+  Zombie:     "The blue core in its back heals the most hurt enemies near it. When the arms of light come out, it is healing. Kill it first. There are never more than two at once.",
   Slug:       "Everything it does poisons you: its bite, the ball it throws, and the slime it leaves behind it. Poison hurts once a second for three seconds. While you have it, your health bar is green.",
-  Siphon:     "Stays back and drains you with a beam, healing itself. The beam breaks as soon as a tree is between you.",
-  Broodmother:"Calls Goblins without stopping, but they all fall dead when she does. Ignore them and go for her.",
+  FloatingEye:"Stays back and drains you with a beam while it stares, healing itself. The beam breaks as soon as a tree is between you.",
   PlaguePriest: "While you stand in its ring you heal only half as much. It also throws a cloud that poisons you. The game says HEALING HALVED next to your health bar.",
   ElderOak:       "The Mossy Forest's boss. Slow, and it warns you well ahead, but the ground itself fights for it.",
   SnowBeast:      "The Frozen Graveyard's boss. Every attack is shown first, and each one covers a different shape.",
@@ -221,7 +219,6 @@ export const ENEMY_EXTRA = {
   Bomber:       "The bomb swells and glows for 0.45 seconds before it goes off.",
   PaleRevenant: "It goes straight through trees and rocks, so nothing on the map protects you from it.",
   Slug:         "It drops slime by how far it walks, so one that is stuck does not pile it up. The pool from a thrown ball is the big one, and slime stays for a while after the Slug dies.",
-  Broodmother:  "The Goblins that die with her still give score and drops.",
 };
 
 /* ── Cards: facts that live in code rather than on the card ────────────────
@@ -251,7 +248,7 @@ export const CARD_NOTE = {
   GoatDamage:    "+7 is a wave-1 figure and rides the wave like the ram itself. Each stack also gives 20% more rams, down to a 0.4s floor between them.",
   GoatDaze:      "The goat's only daze. Everything a ram reaches is dazed, the target and the splash, 0.5s a stack up to 1.5s; bosses stay capped at 0.2s. A dazed enemy takes 15% more damage for as long as the daze lasts.",
   Boomerang:     "The return cannot be cancelled, and a throw that has not come home sets off again by itself. The return counts as a recall — Static Charge lets go when it starts, Tether and Gravity Snap work on the way, Volatile Core goes off on its first hit — but it does not spend the recall cooldown.",
-  RaiseDead:     "A risen enemy fights the way it did alive: a Slug lobs its ball and leaves pools, a Fire Spirit shoots, an Evil Wizard sends its hands, a Bonecaller raises more, a Witchdoctor heals you. None of it can hurt you. With nothing to fight near it, it walks back to you.",
+  RaiseDead:     "A risen enemy fights the way it did alive: a Slug lobs its ball and leaves pools, a Fire Spirit shoots, an Evil Wizard sends its hands, a Zombie heals you. None of it can hurt you. With nothing to fight near it, it walks back to you.",
   WreckingBall:  "The 20% slow applies to the throw and the recall alike (a recall tops out at 6.1 m/s instead of 7.6).",
   Shatter:       "A freeze is not the rare state it sounds: Freezing Shot re-freezes on every second hit, so a body you keep hitting stays frozen.",
   Bowling:       "The orb shoves twice as hard with it. What a thrown body strikes takes the full hit, and the thrown body hurts itself once: the hit again, off scenery or off another enemy.",
@@ -497,13 +494,13 @@ export const COMP_ANSWER = {
   siege:        "Anything that flanks, pierces or ignores a guard. Four of them is a wave.",
   murmuration:  "Close the distance, or swat the shots out of the air.",
   thehunt:      "Footwork. Nothing here can be out-damaged from a standstill.",
-  congregation: "Target priority. Kill the supports or the wave refills faster than it empties.",
+  congregation: "Target priority. Kill the Zombies and the Priests first, or the rest will not die.",
   demolition:   "Spacing. Everything on the field punishes killing it up close.",
   coven:        "Do not get chained. Every one of them is a root somewhere on the map.",
 };
 
-export const COMP_NOTE = `<b>Every entry pays for its roster.</b> A wave of nothing but Bulwarks
-  and Brutes at the normal count is not a themed wave, it is a wall — so THE SIEGE runs at a
+export const COMP_NOTE = `<b>Every entry pays for its roster.</b> A wave of nothing but Orcs
+  and Stone Golems at the normal count is not a themed wave, it is a wall — so THE SIEGE runs at a
   fraction of the usual number with a tighter concurrent cap, while MURMURATION, built from things
   that die to a glance, runs above it. A composition is a different <b>shape</b> of wave, not a
   harder one, and the score multiplier is what it pays you for the trouble.
@@ -616,7 +613,7 @@ export const ELITES = `Any ordinary spawn can arrive <b>crowned</b>: more health
   <br><br>
   <b>The health bonus is not one number.</b> Base health across the roster spans twelve-fold, so
   a flat multiplier would charge every type the same percentage and a wildly different
-  <em>absolute</em> price: an elite Brute would take most of a boss fight to kill. So the bonus
+  <em>absolute</em> price: an elite Stone Golem would take most of a boss fight to kill. So the bonus
   falls off with the type's <b>base</b> health on a square root: quadruple the base and the bonus
   halves, with a floor so a tank is still meaningfully tankier. It is read off the row rather
   than off the scaled figure, so the shape is identical on every wave and elites do not weaken as

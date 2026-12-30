@@ -5,6 +5,9 @@
 -- this as its main.lua and runs it out of sight.
 --
 --   lovec <staged copy> <docs/assets/img> <what>      what: places, bosses, looks
+--   lovec <staged copy> <a folder> <what>             what: abilities, moves, attacks
+--
+-- The last three are films: raw frames, which tools/gif.mjs makes GIFs of.
 io.stdout:setvbuf("no")
 require("game_main")
 local windowed = require("harness_windowed")
@@ -12,7 +15,11 @@ local load_, update, draw = love.load, love.update, love.draw
 local OUT
 math.randomseed(7)
 
-local function frame(n) for _ = 1, n or 1 do update(1 / 60); draw(); love.graphics.present() end end
+-- The game's own clock, so what plays off it plays at the right speed in a film.
+local clock = 100
+love.timer.getTime = function() return clock end
+local function tick(n) for _ = 1, n or 1 do clock = clock + 1 / 60; update(1 / 60) end end
+local function frame(n) for _ = 1, n or 1 do tick(); draw(); love.graphics.present() end end
 local function write(path, data)
     local f = assert(io.open(OUT .. "/" .. path .. ".png", "wb"))
     f:write(data:encode("png"):getString()); f:close(); print("  " .. path)
@@ -70,16 +77,16 @@ local WHAT = {}
 function WHAT.places()
     local PLACES = {
         { "forest", "forest", { { "Mushroom", 260, -120 }, { "Goblin", -250, 40 }, { "Frog", 300, 130 }, { "Vampire", -330, -130 } } },
-        { "graveyard", "ice", { { "IceSpirit", 280, -110 }, { "Vampire", -270, -80 }, { "Bomber", 300, 120 }, { "Bonecaller", -330, 120 } } },
-        { "ruins", "lava", { { "FireSpirit", 280, -110 }, { "Brute", -290, 60 }, { "EvilWizard", 320, 110 }, { "Goblin", -220, -130 } } },
-        { "dungeon", "room", { { "LivingCandle", 210, -60 }, { "Goblin", -210, 60 }, { "Bulwark", 230, 110 }, { "Witchdoctor", -230, -90 } } },
+        { "graveyard", "ice", { { "IceSpirit", 280, -110 }, { "Vampire", -270, -80 }, { "Bomber", 300, 120 }, { "Zombie", -330, 120 } } },
+        { "ruins", "lava", { { "FireSpirit", 280, -110 }, { "StoneGolem", -290, 60 }, { "EvilWizard", 320, 110 }, { "Goblin", -220, -130 } } },
+        { "dungeon", "room", { { "LivingCandle", 210, -60 }, { "Goblin", -210, 60 }, { "Orc", 230, 110 }, { "Zombie", -230, -90 } } },
     }
     for i, p in ipairs(PLACES) do
         begin(i); stand(look(p[2])); frame(20)
         for _, e in ipairs(p[3]) do put(e[1], e[2], e[3]) end
         frame(14); shot("maps/" .. p[1], 1200, 640)
     end
-    local PE = require("Utilities/systems/PlaceEvents")
+    local PE = require("Utilities/systems/maps/PlaceEvents")
     local function event(place, id, kind)
         begin(place, 5); stand(look(kind)); ActiveWave.new_wave = true
         local e = ActiveWave:spawnEnemyOfType("Mushroom", 300, 300, true); e.update = function() end
@@ -102,6 +109,131 @@ function WHAT.bosses()
         local e = put(b[1], 300, -40); ActiveWave.boss_ref = e; e.attack_cd = b[3] and 99 or 0.3
         frame(20); if b[3] then e:begin(b[3]); frame(b[4]) else frame(95) end
         shot("maps/boss-" .. b[1], 1200, 640)
+    end
+end
+
+-- ── Films ────────────────────────────────────────────────────────────────────
+-- `secs` seconds of the middle of the screen, w x h, twelve pictures a second. `cue` is a
+-- list of { when, what to do }.
+local FPS = 12
+local function film(name, secs, w, h, cue, ox, oy)
+    local n = math.floor(secs * FPS)
+    local fh = assert(io.open(OUT .. "/" .. name .. ".raw", "wb"))
+    fh:write(w, " ", h, " ", n, " ", FPS, "\n")
+    for i = 1, n do
+        for _, c in ipairs(cue or {}) do if not c.done and (i - 1) / FPS >= c[1] then c.done = true; c[2]() end end
+        tick(60 / FPS)
+        love.graphics.captureScreenshot(function(img)
+            local W, H = img:getDimensions()
+            local out = love.image.newImageData(w, h)
+            out:paste(img, 0, 0, math.floor((W - w) / 2) + (ox or 0), math.floor((H - h) / 2) + (oy or 0), w, h)
+            fh:write(out:getString())
+        end)
+        draw(); love.graphics.present()
+    end
+    fh:close(); print("  film " .. name)
+end
+-- The ground round him is bare of what stands in the way, and the picture holds still.
+local function clearing(rx, ry)
+    for _, list in ipairs({ PhysicalObjects, GameRunner.activeObjects }) do for k = #list, 1, -1 do
+        local o = list[k]
+        if o.static and math.abs(o.x - Player.x) < rx and math.abs(o.y - Player.y) < ry then table.remove(list, k) end
+    end end
+    Grid.walls, Grid.wallBuckets = {}, {}
+    if ScreenFX then ScreenFX.hit = function() end end
+end
+-- Only the `k`th of every `of`, so several of these can run side by side.
+local share = { 1, 1 }
+local turn = 0
+local function mine() turn = turn + 1; return (turn - 1) % share[2] + 1 == share[1] end
+
+local GROUND = { "forest", "ice", "lava", "room" }
+function WHAT.abilities()
+    local Utility = require("Utilities/systems/cards/UtilityAbility")
+    local LONG = { nuke = 2.8, sentry = 4.5, storm = 4.5, singularity = 4.6, overload = 4.5, decoy = 4.5, rewind = 4.4, cryo = 4.2, dilation = 4.5 }
+    local WIDE = { forcefield = { 840, 540 }, nuke = { 760, 480 }, singularity = { 680, 480, 30, -90 }, meteor = { 640, 400 } }
+    for _, d in ipairs(Utility.DEFS) do if mine() then
+        begin(1, 3); stand(look("forest")); clearing(420, 300); frame(5)
+        Player:setUtility(d); Player.utility_charges = 1
+        for i = 0, 7 do
+            local a = i / 8 * 2 * math.pi + .3
+            local e = put(({ "Mushroom", "Goblin", "Mushroom", "StoneGolem" })[i % 4 + 1], math.cos(a) * 235, math.sin(a) * 140)
+            e.stats.health = e.stats.health * (d.id == "sentry" and 1 or 1.6); e.stats.max_health = e.stats.health
+        end
+        local o = Player.orbs[1]
+        local cue = { { .7, function() if not Player:fireUtility() then print("ERROR " .. d.id .. " did not go off") end end } }
+        if d.id == "overload" then for i, v in ipairs({ { 900, 260 }, { -900, 150 }, { 700, -420 }, { -800, -200 } }) do
+            cue[#cue + 1] = { .3 + i * .8, function() o.x, o.y, o.vx, o.vy = Player.x, Player.y, v[1], v[2] end }
+        end end
+        if d.id == "rewind" then                                    -- he has to have been somewhere
+            Player.x = Player.x - 150; GameRunner:snapCamera()
+            local act = Player.inputSource.getAction
+            Player.inputSource.getAction = function(...) local a = act(...); a.x_m, a.y_m, a.moved = clock < Player._until and 1 or 0, 0, clock < Player._until; return a end
+            Player._until = clock + 1.5; cue[1][1] = 2.2
+        end
+        local W = WIDE[d.id] or { 560, 340 }
+        film("ability-" .. d.id, LONG[d.id] or 3.6, W[1], W[2], cue, W[3], W[4])
+    end end
+end
+
+-- Every attack of every boss, the wizard standing off to the left of it.
+function WHAT.moves()
+    local function boss(kind, place, moves)
+        for _, m in ipairs(moves) do if mine() then
+            begin(place, 3); stand(look(GROUND[place])); clearing(700, 460)
+            local far = m.far or 270
+            local e = put(kind, far, -20); ActiveWave.boss_ref = e
+            e._stole, e.attack_cd, e.phase = true, 99, m.phase or 2
+            e.slam_cd, e.slam_timer = 99, e.slam_timer
+            if kind ~= "PaleRevenant" then e.stats.speed = 0 end          -- it stays in the picture
+            frame(12); e.attack_cd = 99
+            local cue = { { .4, function() m.go(e) end } }
+            film("move-" .. kind:lower() .. "-" .. m[1], m.secs or 3.6, m.w or 640, m.h or 380, cue, m.w and 0 or 120, m.w and 0 or -20)
+        end end
+    end
+    local function act(k) return function(e) e:begin(k) end end
+    local function call(k) return function(e) e[k](e) end end
+    boss("ElderOak", 1, { { "roots", go = act("roots"), secs = 5 }, { "leaves", go = act("leaves"), secs = 4 }, { "thorns", go = act("thorns"), secs = 4, w = 760, h = 580 }, { "sweep", go = act("sweep"), far = 200, secs = 2.6 } })
+    boss("SnowBeast", 2, { { "snowballs", go = act("snowballs"), secs = 3.6 }, { "spikes", go = act("spikes"), secs = 3.6 }, { "leap", go = act("leap"), secs = 3 }, { "roar", go = act("roar"), secs = 3.6 } })
+    boss("DreadSovereign", 3, { { "slam", go = function(e) e.slam_cd, e.slam_cooldown = 0, 0; e:_slam() end, far = 190, secs = 2.6 }, { "bolt-ring", go = call("_barrage"), secs = 2.6, far = 330 }, { "alternating-rings", go = call("_alternate"), secs = 3.4, far = 330 },
+        { "wall", go = call("_wall"), secs = 3, far = 330 }, { "volley", go = call("_volley"), secs = 3, far = 330 }, { "spiral", go = call("_spiral"), secs = 3.4, far = 330 } })
+    boss("PaleRevenant", 4, { { "dash-combo", go = call("_beginCombo"), secs = 4 }, { "leap", go = call("_beginLeap"), secs = 3 }, { "phantom-cross", go = call("_beginPhantom"), secs = 4, w = 800, h = 520 }, { "reaper-s-wheel", go = call("_beginReap"), far = 150, secs = 4 } })
+    boss("Collector", 4, { { "coin-fan", go = call("_fan"), secs = 3 }, { "snatch", go = call("_beginSnatch"), secs = 2.6 }, { "vault", go = call("_vault"), secs = 4 }, { "bags", go = call("_bags"), secs = 3.6 },
+        { "spill", go = call("_spill"), secs = 4 }, { "hoard", go = call("_hoard"), far = 170, secs = 2.6 }, { "blink", go = call("_blink"), secs = 2, w = 900, h = 700 },
+        { "the-theft", go = function(e) for _, k in ipairs({ "SecondWind", "Juggernaut", "OrbDamage" }) do for _, u in ipairs(UpgradeManager.AllUpgrades) do if u.name == k then UpgradeManager:applyUpgrade(u) end end end; e:_steal() end, secs = 3 } })
+end
+
+-- What each enemy does to you. It is played through once to see when it first attacks, and
+-- then again, the same, with the camera on.
+function WHAT.attacks()
+    local PLACE = { IceSpirit = 2, LivingCandle = 4, FireSpirit = 3, EvilWizard = 3 }
+    local FAR = { EvilWizard = 210, Zombie = 180, FloatingEye = 190, FireSpirit = 200, IceSpirit = 200, Wisp = 200, Frog = 210, Slug = 190, LivingCandle = 190, PlaguePriest = 180 }
+    local WITH = { Zombie = { "StoneGolem", 130, 70 } }
+    local ANIMTP = require("ENUMS/ANIMTP")
+    for _, kind in ipairs(WaveManager and WaveManager.SPAWNABLE or require("Utilities/systems/waves/WaveManager").SPAWNABLE) do
+        local row = require("Objects/Entities/Enemies/Base/EnemyTypes")[kind]
+        if row and not row.is_boss and mine() then
+            local at
+            local function set()
+                clock = 100
+                begin(PLACE[kind] or 1, 9); stand(look(GROUND[PLACE[kind] or 1])); clearing(520, 360)
+                local e = put(kind, FAR[kind] or 150, 10)
+                if WITH[kind] then local b = put(WITH[kind][1], WITH[kind][2], WITH[kind][3]); b.stats.health = b.stats.max_health * .3 end
+                Player.orbs[1].x = Player.x - 60
+                return e
+            end
+            local e = set()
+            for i = 1, 60 * 9 do
+                tick(); draw()
+                local hit = e.animation.type == ANIMTP.ATTACK or not e.stats.alive
+                for _, o in ipairs(PhysicalObjects) do if o.coll_class == COLLISION.PROJECTILE_ENEMY then hit = true end end
+                if hit then at = i break end
+            end
+            e = set()
+            local skip = math.max(0, (at or 60) - 42)
+            for _ = 1, skip do tick(); draw() end
+            film("attack-" .. kind:lower(), 3.4, 480, 280, nil, 60, 0)
+        end
     end
 end
 
@@ -129,6 +261,7 @@ function love.load(args)
     load_({}); windowed()
     if Runes then Runes.save = function() end end
     if AudioManager then AudioManager.muted = true end
+    if args[#args]:match("^%d/%d$") then local a, b = table.remove(args):match("(%d)/(%d)"); share = { tonumber(a), tonumber(b) } end
     for i = 2, #args do local ok, e = xpcall(WHAT[args[i]], debug.traceback); if not ok then print("ERROR " .. args[i] .. ": " .. e) end end
     love.event.quit()
 end

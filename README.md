@@ -29,6 +29,7 @@ available to it.
 
 Step 2 is only needed when something looks different in the game. It runs the game itself, out of sight, for the maps, the
 events, the bosses and the skins; `tools/pictures.sh enemies` (or `places`, `bosses`, `looks`) takes only those.
+`abilities`, `moves` and `attacks` film the game instead, and `tools/gif.mjs` turns the films into docs/assets/gif.
 
 | Want to change | Edit |
 | --- | --- |

@@ -64,8 +64,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       A boss comes every tenth wave. Which one depends on the map:
     </p>
     <div class="lineup stone">
-      <a href="#elderoak"><span class="sprite" role="img" aria-label="Elder Oak" style="--w:246;--h:216;--n:10;--s:1;background-image:url(assets/img/enemies/ElderOak.png)"></span>Elder Oak</a>
-      <a href="#snowbeast"><span class="sprite" role="img" aria-label="Snow Beast" style="--w:206;--h:178;--n:10;--s:1;background-image:url(assets/img/enemies/SnowBeast.png)"></span>Snow Beast</a>
+      <a href="#elderoak"><span class="sprite" role="img" aria-label="Elder Oak" style="--w:246;--h:218;--n:10;--s:1;background-image:url(assets/img/enemies/ElderOak.png)"></span>Elder Oak</a>
+      <a href="#snowbeast"><span class="sprite" role="img" aria-label="Snow Beast" style="--w:207;--h:178;--n:10;--s:1;background-image:url(assets/img/enemies/SnowBeast.png)"></span>Snow Beast</a>
       <a href="#dreadsovereign"><span class="sprite" role="img" aria-label="Dread Sovereign" style="--w:77;--h:91;--n:10;--s:2;background-image:url(assets/img/enemies/DreadSovereign.png)"></span>Dread Sovereign</a>
       <a href="#collector"><span class="sprite" role="img" aria-label="Collector" style="--w:46;--h:98;--n:12;--s:2;background-image:url(assets/img/enemies/Collector.png)"></span>Collector</a>
     </div>
@@ -85,22 +85,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p>A tree that has had enough, and the first boss most players meet. It is slow and everything
            it does is told well ahead, but the ground is on its side.</p>
     <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>1.2 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
-    <table>
-      <thead><tr><th>Move</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>Roots</td><td>Both fists into the earth, and roots come up under your feet one after another —
+    <div class="moves">
+      <div class="move"><img class="film" src="assets/gif/move-elderoak-roots.gif" width="640" height="380" alt="Elder Oak: Roots" loading="lazy"><h4>Roots</h4><div>Both fists into the earth, and roots come up under your feet one after another —
                         5, 7, then 10 of them as phases fall — each where you stood a moment before.
                         Keep walking. Caught by one, you are held for about half a second. A root
-                        stands there a while after it comes up.</td></tr>
-        <tr><td>Leaves</td><td>It shakes its crown and leaves wind out from it in three, four, then five
-                         arms. Go round with them.</td></tr>
-        <tr><td>Thorns</td><td>A ring of brambles closes round you with one way out, marked a second ahead.
+                        stands there a while after it comes up.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-elderoak-leaves.gif" width="640" height="380" alt="Elder Oak: Leaves" loading="lazy"><h4>Leaves</h4><div>It shakes its crown and leaves wind out from it in three, four, then five
+                         arms. Go round with them.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-elderoak-thorns.gif" width="760" height="580" alt="Elder Oak: Thorns" loading="lazy"><h4>Thorns</h4><div>A ring of brambles closes round you with one way out, marked a second ahead.
                          Take it, or stay in for the four or five seconds it stands and dodge what
-                         comes next in there. Your orb bounces off the brambles.</td></tr>
-        <tr><td>Sweep</td><td>Stand too close and a long arm comes right across the front of it, and throws
-                        you back.</td></tr>
-      </tbody>
-    </table>
+                         comes next in there. Your orb bounces off the brambles.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-elderoak-sweep.gif" width="640" height="380" alt="Elder Oak: Sweep" loading="lazy"><h4>Sweep</h4><div>Stand too close and a long arm comes right across the front of it, and throws
+                        you back.</div></div>
+    </div>
     <p>Beating it for the first time opens the Frozen Graveyard.</p>
 
     <h2 id="snowbeast">Snow Beast</h2>
@@ -109,20 +106,17 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p>Everything he does lands somewhere you were shown first, and each attack asks you to leave
            a different shape.</p>
     <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>1.5 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
-    <table>
-      <thead><tr><th>Move</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>Snowballs</td><td>Three, four, then six lobbed at marked circles, one of them always on you.
-                            From phase two they break into shards where they land.</td></tr>
-        <tr><td>Spikes</td><td>Both fists into the ground, and ice runs out along marked lanes: one, three,
+    <div class="moves">
+      <div class="move"><img class="film" src="assets/gif/move-snowbeast-snowballs.gif" width="640" height="380" alt="Snow Beast: Snowballs" loading="lazy"><h4>Snowballs</h4><div>Three, four, then six lobbed at marked circles, one of them always on you.
+                            From phase two they break into shards where they land.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-snowbeast-spikes.gif" width="640" height="380" alt="Snow Beast: Spikes" loading="lazy"><h4>Spikes</h4><div>Both fists into the ground, and ice runs out along marked lanes: one, three,
                          then five of them. The spikes stand for about two seconds and hurt whoever
-                         touches them until they are gone.</td></tr>
-        <tr><td>Leap</td><td>Up, and down on the circle he picked. Three in a row in phase three.</td></tr>
-        <tr><td>Roar</td><td>Phase two onwards. A cone of freezing breath that turns after you while he walks
+                         touches them until they are gone.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-snowbeast-leap.gif" width="640" height="380" alt="Snow Beast: Leap" loading="lazy"><h4>Leap</h4><div>Up, and down on the circle he picked. Three in a row in phase three.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-snowbeast-roar.gif" width="640" height="380" alt="Snow Beast: Roar" loading="lazy"><h4>Roar</h4><div>Phase two onwards. A cone of freezing breath that turns after you while he walks
                        slowly behind it. Stay in it for two thirds of a second and you freeze solid for
-                       a moment.</td></tr>
-      </tbody>
-    </table>
+                       a moment.</div></div>
+    </div>
     <p>Beating him for the first time opens the Ember Ruins, and gives you the <b>Yeti</b> skin and
             the <b>Snowbeast</b> orb, which are not for sale.</p>
 
@@ -133,33 +127,30 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
            distance — every attack announces itself long before it lands, and every one of them
            is survivable by moving.</p>
     <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
-    <table>
-      <thead><tr><th>Move</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>Slam</td><td>A wide ground telegraph, then a shockwave. The radius and the wind-up are
+    <div class="moves">
+      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-slam.gif" width="640" height="380" alt="Dread Sovereign: Slam" loading="lazy"><h4>Slam</h4><div>A wide ground telegraph, then a shockwave. The radius and the wind-up are
                        tuned together against one rule: running must work. From the edge of its
                        own trigger range you can clear the circle on foot, without blink, in its
-                       0.9s wind-up.</td></tr>
-        <tr><td>Bolt ring</td><td>A full ring of oversized bolts, one aimed at you — 8, 11 then 15 as
+                       0.9s wind-up.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-bolt-ring.gif" width="640" height="380" alt="Dread Sovereign: Bolt ring" loading="lazy"><h4>Bolt ring</h4><div>A full ring of oversized bolts, one aimed at you — 8, 11 then 15 as
                             phases fall. Big enough to walk between: a movement puzzle, not a
                             damage check. The bolts fly at 495px/s, fast enough that a ring has to
-                            be read rather than strolled through.</td></tr>
-        <tr><td>Alternating rings</td><td>Three to five rings in quick succession, each turned half a
+                            be read rather than strolled through.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-alternating-rings.gif" width="640" height="380" alt="Dread Sovereign: Alternating rings" loading="lazy"><h4>Alternating rings</h4><div>Three to five rings in quick succession, each turned half a
                                     gap from the one before, so the lane you stood in for one ring
-                                    is a bolt for the next. You step sideways every ring.</td></tr>
-        <tr><td>Wall</td><td>A line of bolts fifteen wide, aimed at you, with a two-bolt hole in
+                                    is a bolt for the next. You step sideways every ring.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-wall.gif" width="640" height="380" alt="Dread Sovereign: Wall" loading="lazy"><h4>Wall</h4><div>A line of bolts fifteen wide, aimed at you, with a two-bolt hole in
                        it. The line and its hole are drawn on the ground first and it fires exactly
                        as drawn. The hole is never where you stand and never further than you can
                        walk before it arrives, even from slam range. Two walls back to back in
-                       phase three.</td></tr>
-        <tr><td>Volley</td><td>A fast stream of five to nine single bolts, each re-aimed at you as it
+                       phase three.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-volley.gif" width="640" height="380" alt="Dread Sovereign: Volley" loading="lazy"><h4>Volley</h4><div>A fast stream of five to nine single bolts, each re-aimed at you as it
                          fires. Standing still eats every one; a steady sideways walk makes each
-                         miss behind you.</td></tr>
-        <tr><td>Spiral</td><td>Phase two onwards. Two arms of bolts wound out over a second and a half.
+                         miss behind you.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-spiral.gif" width="640" height="380" alt="Dread Sovereign: Spiral" loading="lazy"><h4>Spiral</h4><div>Phase two onwards. Two arms of bolts wound out over a second and a half.
                          The space between shots widens as they fly, so the way through is a little
-                         way out, not up close.</td></tr>
-      </tbody>
-    </table>
+                         way out, not up close.</div></div>
+    </div>
     <p>The telegraph lengths are the design. At nearly a second of wind-up, the Sovereign is
             asking you to read it.
             The ranged patterns come in a <b>fixed order per phase</b> — ring, wall, volley,
@@ -176,10 +167,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
            this run — and holds them, circling its head and named under its health bar, until it
            dies. Then every one comes back.</p>
     <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>1.4 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
-    <table>
-      <thead><tr><th>Move</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>The theft</td><td>On arrival. It takes anything the shop's Transmute could take back
+    <div class="moves">
+      <div class="move"><img class="film" src="assets/gif/move-collector-the-theft.gif" width="640" height="380" alt="Collector: The theft" loading="lazy"><h4>The theft</h4><div>On arrival. It takes anything the shop's Transmute could take back
                             exactly, and companions, which it holds rather than kills (the pet
                             simply stops until it is returned). Never Twin Orbs or a Contract, and
                             never a card that something else you own depends on. A stackable card
@@ -189,26 +178,25 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
                             the three cards face up and chains them, each card circling its head
                             wears a padlock, the health bar names them in their rarity colours,
                             and your <b>[U] upgrade list</b> keeps them, dimmed and chained, marked
-                            <em>held by the Collector</em>, until it dies.</td></tr>
-        <tr><td>Coin fan</td><td>Aimed fans of gold coins — 4, 5 then 6 wide, two or three rounds, each
+                            <em>held by the Collector</em>, until it dies.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-collector-coin-fan.gif" width="640" height="380" alt="Collector: Coin fan" loading="lazy"><h4>Coin fan</h4><div>Aimed fans of gold coins — 4, 5 then 6 wide, two or three rounds, each
                            round shifted half a gap. There is room to stand between two coins. Unlike the Sovereign's patterns these die on
-                           whatever they hit: cover is a real answer here.</td></tr>
-        <tr><td>Snatch</td><td>A grab lane locked on you, drawn for 0.8s. Still inside it when it closes
+                           whatever they hit: cover is a real answer here.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-collector-snatch.gif" width="640" height="380" alt="Collector: Snatch" loading="lazy"><h4>Snatch</h4><div>A grab lane locked on you, drawn for 0.8s. Still inside it when it closes
                          and you are hit and yanked across the floor to its feet. Measured from the
-                         same point and at the same width the lane is drawn.</td></tr>
-        <tr><td>Vault</td><td>Three, four then five chests thrown at marked spots around you, one always on
-                        you. They break open where they land and the coins fly out.</td></tr>
-        <tr><td>Bags</td><td>Money bags lobbed at you, smaller and quicker than the chests, that burst the
-                       same way.</td></tr>
-        <tr><td>Spill</td><td>Phase two onwards. It empties a purse at you: handfuls of coins, thrown from side to
-                        side. Step through between two of them.</td></tr>
-        <tr><td>Hoard</td><td>If you are within 200px when its next attack comes up, a ring of coins
-                        outward instead. It does not want you near.</td></tr>
-        <tr><td>Blink</td><td>It steps away to somewhere at range and clear of scenery, and the next
+                         same point and at the same width the lane is drawn.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-collector-vault.gif" width="640" height="380" alt="Collector: Vault" loading="lazy"><h4>Vault</h4><div>Three, four then five chests thrown at marked spots around you, one always on
+                        you. They break open where they land and the coins fly out.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-collector-bags.gif" width="640" height="380" alt="Collector: Bags" loading="lazy"><h4>Bags</h4><div>Money bags lobbed at you, smaller and quicker than the chests, that burst the
+                       same way.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-collector-spill.gif" width="640" height="380" alt="Collector: Spill" loading="lazy"><h4>Spill</h4><div>Phase two onwards. It empties a purse at you: handfuls of coins, thrown from side to
+                        side. Step through between two of them.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-collector-hoard.gif" width="640" height="380" alt="Collector: Hoard" loading="lazy"><h4>Hoard</h4><div>If you are within 200px when its next attack comes up, a ring of coins
+                        outward instead. It does not want you near.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-collector-blink.gif" width="900" height="700" alt="Collector: Blink" loading="lazy"><h4>Blink</h4><div>It steps away to somewhere at range and clear of scenery, and the next
                         attack follows quickly. It also blinks out if it is stuck against
-                        something.</td></tr>
-      </tbody>
-    </table>
+                        something.</div></div>
+    </div>
     <p>It keeps its distance and strafes, like a merchant behind a counter: the other bosses
             come to you, so this one makes you do the chasing.</p>
 
@@ -218,19 +206,17 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
            speed, not one projectile, and every move a commitment you beat by moving rather than
            by standing somewhere clever.</p>
     <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>2.4 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
-    <table>
-      <thead><tr><th>Move</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>Dash combo</td><td>Three, four, then five dashes in a row as phases fall, each with its
+    <div class="moves">
+      <div class="move"><img class="film" src="assets/gif/move-palerevenant-dash-combo.gif" width="640" height="380" alt="Pale Revenant: Dash combo" loading="lazy"><h4>Dash combo</h4><div>Three, four, then five dashes in a row as phases fall, each with its
                              own short wind-up and a gap between. The direction locks at the
                              wind-up, so a combo is a sequence of dodges rather than one. Every dash
                              runs its full length straight through trees and rocks, and the lane is
-                             drawn full length to match.</td></tr>
-        <tr><td>Leap</td><td>Goes airborne and comes down in a wide circle. The hitbox stays on the
+                             drawn full length to match.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-palerevenant-leap.gif" width="640" height="380" alt="Pale Revenant: Leap" loading="lazy"><h4>Leap</h4><div>Goes airborne and comes down in a wide circle. The hitbox stays on the
                        ground for the whole flight — only the sprite is lifted — so what you see
-                       and what hurts never disagree.</td></tr>
-        <tr><td>Forced leap</td><td>After two dash combos it must leap, even at close range.</td></tr>
-        <tr><td>Phantom Cross</td><td>Every third attack. It plants and marks two, three, then four
+                       and what hurts never disagree.</div></div>
+      <div class="move"><h4>Forced leap</h4><div>After two dash combos it must leap, even at close range.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-palerevenant-phantom-cross.gif" width="800" height="520" alt="Pale Revenant: Phantom Cross" loading="lazy"><h4>Phantom Cross</h4><div>Every third attack. It plants and marks two, three, then four
                                 lanes that all cross at your feet, a thousand pixels long. After the
                                 wind-up it slashes down the lanes itself, one after another: it
                                 vanishes, reappears at the end of a lane and streaks through in a
@@ -239,15 +225,14 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
                                 scenery for the whole attack. One hit however many lanes you stand
                                 in. Step out of the X between two lanes: the wind-up is long enough
                                 that walking between them clears the nearest lane even in phase
-                                three.</td></tr>
-        <tr><td>Reaper's Wheel</td><td>When you are close it plants, and a spectral scythe appears
+                                three.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-palerevenant-reaper-s-wheel.gif" width="640" height="380" alt="Pale Revenant: Reaper's Wheel" loading="lazy"><h4>Reaper's Wheel</h4><div>When you are close it plants, and a spectral scythe appears
                                   pointing just past you, with arrows round a 300 / 330 / 350px
                                   circle showing which way it will turn. Then it swings one full
                                   turn. The blade starts past you, so it reaches you last: running
                                   straight out of the circle always works, even from point blank.
-                                  Running the way it turns carries you across the blade.</td></tr>
-      </tbody>
-    </table>
+                                  Running the way it turns carries you across the blade.</div></div>
+    </div>
     <p>Its speed is capped below the wizard's own, even at phase three, on purpose: kiting
             has to stay an answer, or the fight stops being about reading it and becomes a
             question about whether blink is up.</p>

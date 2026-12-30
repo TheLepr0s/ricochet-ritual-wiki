@@ -185,8 +185,17 @@
     for (const c of chips) {
       c.addEventListener("click", () => {
         const id = c.dataset.attr;
-        active.has(id) ? active.delete(id) : active.add(id);
-        c.setAttribute("aria-pressed", active.has(id) ? "true" : "false");
+        if (c.dataset.set) {
+          // One of a set: picking it lets go of the others. No attribute: all of them.
+          for (const o of chips) if (o.dataset.set === c.dataset.set) {
+            active.delete(o.dataset.attr);
+            o.setAttribute("aria-pressed", o === c ? "true" : "false");
+          }
+          if (id) active.add(id);
+        } else {
+          active.has(id) ? active.delete(id) : active.add(id);
+          c.setAttribute("aria-pressed", active.has(id) ? "true" : "false");
+        }
         apply();
       });
     }

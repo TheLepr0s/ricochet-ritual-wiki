@@ -91,13 +91,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <tr><td>Wave 3</td><td><a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#goblin">Goblin</a></td></tr>
         <tr><td>Wave 4</td><td><a href="bestiary.html#vampire">Vampire</a></td></tr>
         <tr><td>Wave 5</td><td><a href="bestiary.html#evilwizard">Evil Wizard</a>, <a href="bestiary.html#frog">Frog</a></td></tr>
-        <tr><td>Wave 6</td><td><a href="bestiary.html#sporeling">Sporeling</a>, <a href="bestiary.html#wisp">Wisp</a></td></tr>
-        <tr><td>Wave 7</td><td><a href="bestiary.html#brute">Brute</a>, <a href="bestiary.html#slug">Slug</a></td></tr>
-        <tr><td>Wave 8</td><td><a href="bestiary.html#bulwark">Bulwark</a></td></tr>
-        <tr><td>Wave 9</td><td><a href="bestiary.html#nosferatu">Nosferatu</a>, <a href="bestiary.html#siphon">Siphon</a></td></tr>
-        <tr><td>Wave 10</td><td><a href="bestiary.html#witchdoctor">Witchdoctor</a></td></tr>
-        <tr><td>Wave 11</td><td><a href="bestiary.html#bonecaller">Bonecaller</a></td></tr>
-        <tr><td>Wave 13</td><td><a href="bestiary.html#broodmother">Broodmother</a></td></tr>
+        <tr><td>Wave 6</td><td><a href="bestiary.html#bigslime">Big Slime</a>, <a href="bestiary.html#wisp">Wisp</a></td></tr>
+        <tr><td>Wave 7</td><td><a href="bestiary.html#slug">Slug</a>, <a href="bestiary.html#stonegolem">Stone Golem</a></td></tr>
+        <tr><td>Wave 8</td><td><a href="bestiary.html#orc">Orc</a></td></tr>
+        <tr><td>Wave 9</td><td><a href="bestiary.html#floatingeye">Floating Eye</a></td></tr>
+        <tr><td>Wave 10</td><td><a href="bestiary.html#zombie">Zombie</a></td></tr>
         <tr><td>Wave 14</td><td><a href="bestiary.html#plaguepriest">Plague Priest</a></td></tr>
       </tbody>
     </table>
@@ -110,16 +108,6 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-desc">The horde is faster and hits harder. Kills are worth more.</div>
         <div class="r-meta"><div class="per">enemy damage <span class="tot">+15%</span></div><div class="per">score per kill <span class="tot">+50%</span></div><div class="per">enemy speed <span class="tot">+70%</span></div></div>
       </div>
-      <div class="row" id="swarm" style="--stripe:var(--epic)" data-hay="swarm swarm far more of them, far more fragile, and they arrive fast.">
-        <div class="r-name" data-anchor><span>SWARM</span></div>
-        <div class="r-desc">Far more of them, far more fragile, and they arrive fast.</div>
-        <div class="r-meta"><div class="per">wave size <span class="tot">+70%</span></div><div class="per">enemy health <span class="tot">-55%</span></div><div class="per">concurrent cap <span class="tot">+50%</span></div><div class="per">spawn interval <span class="tot">-45%</span></div></div>
-      </div>
-      <div class="row" id="ironhide" style="--stripe:var(--epic)" data-hay="ironhide iron hide thick-skinned and slow. bring something that hits hard.">
-        <div class="r-name" data-anchor><span>IRON HIDE</span></div>
-        <div class="r-desc">Thick-skinned and slow. Bring something that hits hard.</div>
-        <div class="r-meta"><div class="per">enemy health <span class="tot">+90%</span></div><div class="per">score per kill <span class="tot">+30%</span></div><div class="per">enemy speed <span class="tot">-25%</span></div></div>
-      </div>
       <div class="row" id="eliteguard" style="--stripe:var(--epic)" data-hay="eliteguard elite guard every single one wears a crown. there are fewer of them.">
         <div class="r-name" data-anchor><span>ELITE GUARD</span></div>
         <div class="r-desc">Every single one wears a crown. There are fewer of them.</div>
@@ -129,21 +117,6 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-name" data-anchor><span>VOLATILE</span></div>
         <div class="r-desc">Everything you kill explodes. Mind where you are standing.</div>
         <div class="r-meta"><div class="per">enemy health <span class="tot">-20%</span></div><div class="per">score per kill <span class="tot">+25%</span></div><div class="per">corpses explode</div></div>
-      </div>
-      <div class="row" id="bounty" style="--stripe:var(--epic)" data-hay="bounty bounty they hit harder, but every kill pays double.">
-        <div class="r-name" data-anchor><span>BOUNTY</span></div>
-        <div class="r-desc">They hit harder, but every kill pays double.</div>
-        <div class="r-meta"><div class="per">enemy damage <span class="tot">+25%</span></div><div class="per">essence per kill <span class="tot">+100%</span></div><div class="per">score per kill <span class="tot">+120%</span></div></div>
-      </div>
-      <div class="row" id="infestation" style="--stripe:var(--epic)" data-hay="infestation infestation everything here breeds. kill them somewhere with room.">
-        <div class="r-name" data-anchor><span>INFESTATION</span></div>
-        <div class="r-desc">Everything here breeds. Kill them somewhere with room.</div>
-        <div class="r-meta"><div class="per">wave size <span class="tot">-45%</span></div><div class="per">enemy health <span class="tot">-30%</span></div><div class="per">score per kill <span class="tot">+40%</span></div><div class="per">everything splits on death</div></div>
-      </div>
-      <div class="row" id="frenzy" style="--stripe:var(--epic)" data-hay="frenzy frenzy they come in a constant stream and never stop arriving.">
-        <div class="r-name" data-anchor><span>FRENZY</span></div>
-        <div class="r-desc">They come in a constant stream and never stop arriving.</div>
-        <div class="r-meta"><div class="per">enemy health <span class="tot">-25%</span></div><div class="per">concurrent cap <span class="tot">+80%</span></div><div class="per">score per kill <span class="tot">+35%</span></div><div class="per">spawn interval <span class="tot">-70%</span></div><div class="per">enemy speed <span class="tot">+50%</span></div></div>
       </div>
     </div>
 
@@ -155,12 +128,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </p>
     <div class="rows">
       <div class="row" id="siege" style="--stripe:var(--epic)"
-        data-hay="siege the siege armour, and plenty of it. few, slow, and very hard to move. brute bulwark nosferatu">
+        data-hay="siege the siege armour, and plenty of it. few, slow, and very hard to move. orc stonegolem">
         <div class="r-name" data-anchor><span>THE SIEGE</span></div>
         <div class="r-desc">
           <div>Armour, and plenty of it. Few, slow, and very hard to move.</div>
           <div class="tot"><b>Answer:</b> Anything that flanks, pierces or ignores a guard. Four of them is a wave.</div>
-          <div class="per"><a href="bestiary.html#brute">Brute</a>, <a href="bestiary.html#bulwark">Bulwark</a>, <a href="bestiary.html#nosferatu">Nosferatu</a></div>
+          <div class="per"><a href="bestiary.html#orc">Orc</a>, <a href="bestiary.html#stonegolem">Stone Golem</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-60%</span></div>
@@ -187,12 +160,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         </div>
       </div>
       <div class="row" id="thehunt" style="--stripe:var(--epic)"
-        data-hay="thehunt the hunt everything here is faster than you and none of it stops. frog goblin sporeling">
+        data-hay="thehunt the hunt everything here is faster than you and none of it stops. bigslime frog goblin">
         <div class="r-name" data-anchor><span>THE HUNT</span></div>
         <div class="r-desc">
           <div>Everything here is faster than you and none of it stops.</div>
           <div class="tot"><b>Answer:</b> Footwork. Nothing here can be out-damaged from a standstill.</div>
-          <div class="per"><a href="bestiary.html#frog">Frog</a>, <a href="bestiary.html#goblin">Goblin</a>, <a href="bestiary.html#sporeling">Sporeling</a></div>
+          <div class="per"><a href="bestiary.html#bigslime">Big Slime</a>, <a href="bestiary.html#frog">Frog</a>, <a href="bestiary.html#goblin">Goblin</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-15%</span></div>
@@ -203,12 +176,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         </div>
       </div>
       <div class="row" id="congregation" style="--stripe:var(--epic)"
-        data-hay="congregation the congregation they are keeping each other alive. decide what dies first. bonecaller mushroom plaguepriest vampire witchdoctor">
+        data-hay="congregation the congregation they are keeping each other alive. decide what dies first. mushroom plaguepriest vampire zombie">
         <div class="r-name" data-anchor><span>THE CONGREGATION</span></div>
         <div class="r-desc">
           <div>They are keeping each other alive. Decide what dies first.</div>
-          <div class="tot"><b>Answer:</b> Target priority. Kill the supports or the wave refills faster than it empties.</div>
-          <div class="per"><a href="bestiary.html#bonecaller">Bonecaller</a>, <a href="bestiary.html#mushroom">Mushroom</a>, <a href="bestiary.html#plaguepriest">Plague Priest</a>, <a href="bestiary.html#vampire">Vampire</a>, <a href="bestiary.html#witchdoctor">Witchdoctor</a></div>
+          <div class="tot"><b>Answer:</b> Target priority. Kill the Zombies and the Priests first, or the rest will not die.</div>
+          <div class="per"><a href="bestiary.html#mushroom">Mushroom</a>, <a href="bestiary.html#plaguepriest">Plague Priest</a>, <a href="bestiary.html#vampire">Vampire</a>, <a href="bestiary.html#zombie">Zombie</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-10%</span></div>
@@ -219,12 +192,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         </div>
       </div>
       <div class="row" id="demolition" style="--stripe:var(--epic)"
-        data-hay="demolition demolition everything on this wave either explodes or divides. mind where you stand. bomber mushroom sporeling">
+        data-hay="demolition demolition everything on this wave either explodes or divides. mind where you stand. bigslime bomber mushroom">
         <div class="r-name" data-anchor><span>DEMOLITION</span></div>
         <div class="r-desc">
           <div>Everything on this wave either explodes or divides. Mind where you stand.</div>
           <div class="tot"><b>Answer:</b> Spacing. Everything on the field punishes killing it up close.</div>
-          <div class="per"><a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#mushroom">Mushroom</a>, <a href="bestiary.html#sporeling">Sporeling</a></div>
+          <div class="per"><a href="bestiary.html#bigslime">Big Slime</a>, <a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#mushroom">Mushroom</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-20%</span></div>
@@ -251,8 +224,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         </div>
       </div>
     </div>
-    <div class="note"><b>Every entry pays for its roster.</b> A wave of nothing but Bulwarks
-  and Brutes at the normal count is not a themed wave, it is a wall — so THE SIEGE runs at a
+    <div class="note"><b>Every entry pays for its roster.</b> A wave of nothing but Orcs
+  and Stone Golems at the normal count is not a themed wave, it is a wall — so THE SIEGE runs at a
   fraction of the usual number with a tighter concurrent cap, while MURMURATION, built from things
   that die to a glance, runs above it. A composition is a different <b>shape</b> of wave, not a
   harder one, and the score multiplier is what it pays you for the trouble.
@@ -275,7 +248,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   <br><br>
   <b>The health bonus is not one number.</b> Base health across the roster spans twelve-fold, so
   a flat multiplier would charge every type the same percentage and a wildly different
-  <em>absolute</em> price: an elite Brute would take most of a boss fight to kill. So the bonus
+  <em>absolute</em> price: an elite Stone Golem would take most of a boss fight to kill. So the bonus
   falls off with the type's <b>base</b> health on a square root: quadruple the base and the bonus
   halves, with a floor so a tank is still meaningfully tankier. It is read off the row rather
   than off the scaled figure, so the shape is identical on every wave and elites do not weaken as

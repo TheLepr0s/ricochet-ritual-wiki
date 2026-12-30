@@ -6,13 +6,8 @@
 --   tools/pictures.sh     (see README.md)
 --
 -- ── Why this is not just a file copy ─────────────────────────────────────────
--- Eleven of the eighteen enemies share art with another one. A Brute, a
--- Toadstool and a Sporeling are all the same mushroom sheet, and what tells
--- them apart in play is the recolour BaseEnemy:draw applies at render time --
--- a YIQ hue rotation, or a multiply tint for the sprites with no chroma to
--- rotate. Copying the PNGs out would therefore produce a bestiary in which a
--- third of the roster is the same picture repeated, which is worse than having
--- no pictures.
+-- An enemy can share its art with another one (the Dread Sovereign and the Evil Wizard do):
+-- what tells them apart is `hue`, `tint` and `scale` in its row.
 --
 -- So the shader here is the same one, character for character, lifted from
 -- BaseEnemy.lua. If the game's recolouring changes, these regenerate different
@@ -64,7 +59,7 @@ function require(name)
     return res
 end
 
--- Verbatim from Objects/Entities/Enemies/BaseEnemy.lua. Copied rather than
+-- Verbatim from Objects/Entities/Enemies/Base/BaseEnemy.lua. Copied rather than
 -- required because pulling BaseEnemy in drags the whole entity graph with it.
 local hueShader = love.graphics.newShader([[
     extern number hue;
@@ -170,7 +165,7 @@ local function strip(path, out, n, w, hue, tint, over)
 end
 
 local function build()
-    local EnemyTypes = require("Objects/Entities/Enemies/EnemyTypes")
+    local EnemyTypes = require("Objects/Entities/Enemies/Base/EnemyTypes")
     local keys = {}
     for k in pairs(EnemyTypes) do keys[#keys + 1] = k end
     table.sort(keys)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enemies · Ricochet Ritual</title>
-<meta name="description" content="20 kinds of enemy and 5 bosses, standing here about as big as they are next to each other.">
+<meta name="description" content="18 kinds of enemy and 5 bosses, standing here about as big as they are next to each other.">
 <link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
@@ -30,7 +30,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
       <a href="coop.html">Co-op</a>
       <div class="nav-group">The world</div><a href="maps.html">Maps</a>
-      <a href="bestiary.html" aria-current="page">Enemies</a><div class="toc"><a href="#roster">One by one</a><a href="#bosses">Bosses</a><a href="#behaviour">How each kind fights</a></div>
+      <a href="bestiary.html" aria-current="page">Enemies</a><div class="toc"><a href="#everywhere">On every map</a><a href="#some-maps">Only on some maps</a><a href="#bosses">Bosses</a><a href="#behaviour">How each kind fights</a></div>
       <a href="bosses.html">Bosses</a>
       <a href="waves.html">Waves</a>
       <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
@@ -48,318 +48,314 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <div class="sheet">
     <div class="page-head" id="top">
       <h1>Enemies</h1>
-      <p>20 kinds of enemy and 5 bosses, standing here about as big as they are next to each other.</p>
+      <p>18 kinds of enemy and 5 bosses, standing here about as big as they are next to each other.</p>
     </div>
     <div class="toolbar">
       <input class="filter" id="page-filter" type="search" placeholder="Filter enemies…" autocomplete="off" aria-label="Filter this page">
-      <div id="page-chips"><button type="button" class="chip" data-attr="boss" aria-pressed="false">bosses</button><button type="button" class="chip" data-attr="ranged" aria-pressed="false">ranged</button></div>
+      <div id="page-chips"><button type="button" class="chip" data-attr="" data-set="where" aria-pressed="true">All</button><button type="button" class="chip" data-attr="everywhere" data-set="where" aria-pressed="false">On every map</button><button type="button" class="chip" data-attr="forest" data-set="where" aria-pressed="false">Mossy Forest</button><button type="button" class="chip" data-attr="graveyard" data-set="where" aria-pressed="false">Frozen Graveyard</button><button type="button" class="chip" data-attr="ruins" data-set="where" aria-pressed="false">Ember Ruins</button><button type="button" class="chip" data-attr="dungeon" data-set="where" aria-pressed="false">The Dungeon</button><button type="button" class="chip" data-attr="boss" data-set="where" aria-pressed="false">Bosses</button><button type="button" class="chip" data-attr="ranged" aria-pressed="false">Ranged</button></div>
       <span class="hits" id="page-hits"></span>
     </div>
 
     <div class="lineup">
-      <a href="bestiary.html#mushroom"><span class="sprite" role="img" aria-label="Mushroom" style="--w:61;--h:69;--n:8;--s:1;background-image:url(assets/img/enemies/Mushroom.png)"></span>Mushroom</a>
+      <a href="bestiary.html#mushroom"><span class="sprite" role="img" aria-label="Mushroom" style="--w:83;--h:76;--n:10;--s:1;background-image:url(assets/img/enemies/Mushroom.png)"></span>Mushroom</a>
       <a href="bestiary.html#firespirit"><span class="sprite" role="img" aria-label="Fire Spirit" style="--w:51;--h:64;--n:8;--s:1;background-image:url(assets/img/enemies/FireSpirit.png)"></span>Fire Spirit</a>
       <a href="bestiary.html#bomber"><span class="sprite" role="img" aria-label="Bomber" style="--w:54;--h:105;--n:10;--s:1;background-image:url(assets/img/enemies/Bomber.png)"></span>Bomber</a>
-      <a href="bestiary.html#goblin"><span class="sprite" role="img" aria-label="Goblin" style="--w:25;--h:29;--n:8;--s:2;background-image:url(assets/img/enemies/Goblin.png)"></span>Goblin</a>
+      <a href="bestiary.html#goblin"><span class="sprite" role="img" aria-label="Goblin" style="--w:71;--h:57;--n:10;--s:1;background-image:url(assets/img/enemies/Goblin.png)"></span>Goblin</a>
       <a href="bestiary.html#vampire"><span class="sprite" role="img" aria-label="Vampire" style="--w:43;--h:83;--n:12;--s:1;background-image:url(assets/img/enemies/Vampire.png)"></span>Vampire</a>
       <a href="bestiary.html#evilwizard"><span class="sprite" role="img" aria-label="Evil Wizard" style="--w:77;--h:91;--n:10;--s:1;background-image:url(assets/img/enemies/EvilWizard.png)"></span>Evil Wizard</a>
       <a href="bestiary.html#frog"><span class="sprite" role="img" aria-label="Frog" style="--w:64;--h:63;--n:8;--s:1;background-image:url(assets/img/enemies/Frog.png)"></span>Frog</a>
-      <a href="bestiary.html#sporeling"><span class="sprite" role="img" aria-label="Sporeling" style="--w:61;--h:69;--n:8;--s:1;background-image:url(assets/img/enemies/Sporeling.png)"></span>Sporeling</a>
+      <a href="bestiary.html#bigslime"><span class="sprite" role="img" aria-label="Big Slime" style="--w:90;--h:73;--n:10;--s:1;background-image:url(assets/img/enemies/BigSlime.png)"></span>Big Slime</a>
       <a href="bestiary.html#wisp"><span class="sprite" role="img" aria-label="Wisp" style="--w:67;--h:96;--n:12;--s:1;background-image:url(assets/img/enemies/Wisp.png)"></span>Wisp</a>
-      <a href="bestiary.html#brute"><span class="sprite" role="img" aria-label="Brute" style="--w:61;--h:69;--n:8;--s:2;background-image:url(assets/img/enemies/Brute.png)"></span>Brute</a>
-      <a href="bestiary.html#slug"><span class="sprite" role="img" aria-label="Slug" style="--w:83;--h:64;--n:8;--s:1;background-image:url(assets/img/enemies/Slug.png)"></span>Slug</a>
-      <a href="bestiary.html#bulwark"><span class="sprite" role="img" aria-label="Bulwark" style="--w:43;--h:83;--n:12;--s:1;background-image:url(assets/img/enemies/Bulwark.png)"></span>Bulwark</a>
-      <a href="bestiary.html#nosferatu"><span class="sprite" role="img" aria-label="Nosferatu" style="--w:43;--h:83;--n:12;--s:1;background-image:url(assets/img/enemies/Nosferatu.png)"></span>Nosferatu</a>
-      <a href="bestiary.html#siphon"><span class="sprite" role="img" aria-label="Siphon" style="--w:43;--h:83;--n:12;--s:1;background-image:url(assets/img/enemies/Siphon.png)"></span>Siphon</a>
-      <a href="bestiary.html#witchdoctor"><span class="sprite" role="img" aria-label="Witchdoctor" style="--w:77;--h:91;--n:10;--s:1;background-image:url(assets/img/enemies/Witchdoctor.png)"></span>Witchdoctor</a>
-      <a href="bestiary.html#bonecaller"><span class="sprite" role="img" aria-label="Bonecaller" style="--w:77;--h:91;--n:10;--s:1;background-image:url(assets/img/enemies/Bonecaller.png)"></span>Bonecaller</a>
-      <a href="bestiary.html#broodmother"><span class="sprite" role="img" aria-label="Broodmother" style="--w:61;--h:69;--n:8;--s:2;background-image:url(assets/img/enemies/Broodmother.png)"></span>Broodmother</a>
+      <a href="bestiary.html#slug"><span class="sprite" role="img" aria-label="Slug" style="--w:101;--h:99;--n:10;--s:1;background-image:url(assets/img/enemies/Slug.png)"></span>Slug</a>
+      <a href="bestiary.html#stonegolem"><span class="sprite" role="img" aria-label="Stone Golem" style="--w:128;--h:105;--n:10;--s:1;background-image:url(assets/img/enemies/StoneGolem.png)"></span>Stone Golem</a>
+      <a href="bestiary.html#orc"><span class="sprite" role="img" aria-label="Orc" style="--w:83;--h:109;--n:10;--s:1;background-image:url(assets/img/enemies/Orc.png)"></span>Orc</a>
+      <a href="bestiary.html#floatingeye"><span class="sprite" role="img" aria-label="Floating Eye" style="--w:68;--h:115;--n:10;--s:1;background-image:url(assets/img/enemies/FloatingEye.png)"></span>Floating Eye</a>
+      <a href="bestiary.html#zombie"><span class="sprite" role="img" aria-label="Zombie" style="--w:72;--h:109;--n:10;--s:1;background-image:url(assets/img/enemies/Zombie.png)"></span>Zombie</a>
       <a href="bestiary.html#plaguepriest"><span class="sprite" role="img" aria-label="Plague Priest" style="--w:87;--h:93;--n:8;--s:1;background-image:url(assets/img/enemies/PlaguePriest.png)"></span>Plague Priest</a>
-      <a href="bestiary.html#icespirit"><span class="sprite" role="img" aria-label="Ice Spirit" style="--w:78;--h:92;--n:24;--s:1;background-image:url(assets/img/enemies/IceSpirit.png)"></span>Ice Spirit</a>
+      <a href="bestiary.html#icespirit"><span class="sprite" role="img" aria-label="Ice Spirit" style="--w:78;--h:94;--n:24;--s:1;background-image:url(assets/img/enemies/IceSpirit.png)"></span>Ice Spirit</a>
       <a href="bestiary.html#livingcandle"><span class="sprite" role="img" aria-label="Living Candle" style="--w:88;--h:114;--n:16;--s:1;background-image:url(assets/img/enemies/LivingCandle.png)"></span>Living Candle</a>
+      <a href="bestiary.html#smallslime"><span class="sprite" role="img" aria-label="Small Slime" style="--w:52;--h:43;--n:10;--s:1;background-image:url(assets/img/enemies/SmallSlime.png)"></span>Small Slime</a>
     </div>
 
-    <h2 id="roster">One by one</h2>
-    <p>In the order they start showing up. The numbers are for wave 1 on normal; everything gets tougher as the waves go on.</p>
+    <p>The numbers are for wave 1 on normal; everything gets tougher as the waves go on. In each group they come in the order they start showing up.</p>
     <div class="rows">
+      <h2 class="group-label" id="everywhere">On every map</h2>
       <div class="beast" id="mushroom"
-        data-hay="mushroom mushroom melee the first thing you meet. it walks up to you and punches. two hits with a plain orb kill it. wave 1"
-        data-boss="0" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Mushroom" style="--w:61;--h:69;--n:8;--s:2;background-image:url(assets/img/enemies/Mushroom.png)"></span></div>
+        data-hay="mushroom mushroom melee the first thing you meet. it walks up to you, leans back and brings its cap down on you. two hits with a plain orb kill it. wave 1"
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Mushroom" style="--w:83;--h:76;--n:10;--s:1;background-image:url(assets/img/enemies/Mushroom.png)"></span></div>
         <div>
           <h3 data-anchor><span>Mushroom</span></h3>
           <p class="kind">Melee</p>
-          <p>The first thing you meet. It walks up to you and punches. Two hits with a plain orb kill it.</p>
-          <div class="facts"><div><span>Health</span><b>45</b></div><div><span>Damage</span><b>5</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>First seen</span><b>wave 1</b></div><div><span>Essence</span><b>0 to 2</b></div></div>
-        </div>
-      </div>
-      <div class="beast" id="firespirit"
-        data-hay="firespirit fire spirit ranged throws the burning rocks that circle it. a new rock gathers beside it before each throw. it is slow, so you can simply walk away. wave 2"
-        data-boss="0" data-ranged="1">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Fire Spirit" style="--w:51;--h:64;--n:8;--s:2;background-image:url(assets/img/enemies/FireSpirit.png)"></span></div>
-        <div>
-          <h3 data-anchor><span>Fire Spirit</span></h3>
-          <p class="kind">Ranged</p>
-          <p>Throws the burning rocks that circle it. A new rock gathers beside it before each throw. It is slow, so you can simply walk away.</p>
-          <div class="facts"><div><span>Health</span><b>40</b></div><div><span>Damage</span><b>8</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>First seen</span><b>wave 2</b></div><div><span>Essence</span><b>0 to 2</b></div></div>
+          <p>The first thing you meet. It walks up to you, leans back and brings its cap down on you. Two hits with a plain orb kill it.</p>
+          <div class="facts"><div><span>Health</span><b>45</b></div><div><span>Damage</span><b>5</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>First seen</span><b>wave 1</b></div><div><span>Essence</span><b>0 to 2</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-mushroom.gif" width="480" height="280" alt="Mushroom attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="bomber"
         data-hay="bomber bomber bomber runs at you with a bomb over its head and blows itself up. kill it early, or get out of the red circle. wave 3"
-        data-boss="0" data-ranged="0">
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
         <div class="portrait"><span class="sprite" role="img" aria-label="Bomber" style="--w:54;--h:105;--n:10;--s:2;background-image:url(assets/img/enemies/Bomber.png)"></span></div>
         <div>
           <h3 data-anchor><span>Bomber</span></h3>
           <p class="kind"></p>
           <p>Runs at you with a bomb over its head and blows itself up. Kill it early, or get out of the red circle.</p><p>The bomb swells and glows for 0.45 seconds before it goes off.</p>
-          <div class="facts"><div><span>Health</span><b>30</b></div><div><span>Blast</span><b>15, 2.7 m around it</b></div><div><span>Speed</span><b>1.6 m/s</b></div><div><span>First seen</span><b>wave 3</b></div><div><span>Essence</span><b>0 to 2</b></div></div>
+          <div class="facts"><div><span>Health</span><b>30</b></div><div><span>Blast</span><b>15, 2.7 m around it</b></div><div><span>Speed</span><b>1.6 m/s</b></div><div><span>First seen</span><b>wave 3</b></div><div><span>Essence</span><b>0 to 2</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-bomber.gif" width="480" height="280" alt="Bomber attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="goblin"
         data-hay="goblin goblin melee small, quick and easy to kill. it crouches and its dagger glints just before it stabs, so you can step back. wave 3"
-        data-boss="0" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Goblin" style="--w:25;--h:29;--n:8;--s:2;background-image:url(assets/img/enemies/Goblin.png)"></span></div>
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Goblin" style="--w:71;--h:57;--n:10;--s:2;background-image:url(assets/img/enemies/Goblin.png)"></span></div>
         <div>
           <h3 data-anchor><span>Goblin</span></h3>
           <p class="kind">Melee</p>
           <p>Small, quick and easy to kill. It crouches and its dagger glints just before it stabs, so you can step back.</p>
-          <div class="facts"><div><span>Health</span><b>14</b></div><div><span>Damage</span><b>4</b></div><div><span>Speed</span><b>1.8 m/s</b></div><div><span>First seen</span><b>wave 3</b></div><div><span>Essence</span><b>0 to 1</b></div></div>
+          <div class="facts"><div><span>Health</span><b>14</b></div><div><span>Damage</span><b>4</b></div><div><span>Speed</span><b>1.8 m/s</b></div><div><span>First seen</span><b>wave 3</b></div><div><span>Essence</span><b>0 to 1</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-goblin.gif" width="480" height="280" alt="Goblin attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="vampire"
         data-hay="vampire vampire vampire holds you still and drinks from you, healing itself. he throws his cape open just before he bites. move then. wave 4"
-        data-boss="0" data-ranged="0">
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
         <div class="portrait"><span class="sprite" role="img" aria-label="Vampire" style="--w:43;--h:83;--n:12;--s:2;background-image:url(assets/img/enemies/Vampire.png)"></span></div>
         <div>
           <h3 data-anchor><span>Vampire</span></h3>
           <p class="kind"></p>
           <p>Holds you still and drinks from you, healing itself. He throws his cape open just before he bites. Move then.</p>
-          <div class="facts"><div><span>Health</span><b>85</b></div><div><span>Damage</span><b>10</b></div><div><span>Speed</span><b>1.1 m/s</b></div><div><span>First seen</span><b>wave 4</b></div><div><span>Essence</span><b>1 to 3</b></div></div>
+          <div class="facts"><div><span>Health</span><b>85</b></div><div><span>Damage</span><b>10</b></div><div><span>Speed</span><b>1.1 m/s</b></div><div><span>First seen</span><b>wave 4</b></div><div><span>Essence</span><b>1 to 3</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-vampire.gif" width="480" height="280" alt="Vampire attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="evilwizard"
         data-hay="evilwizard evil wizard caster casts from far away. standing next to him is no safer: anyone too close gets hit by his backlash. wave 5"
-        data-boss="0" data-ranged="1">
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="1">
         <div class="portrait"><span class="sprite" role="img" aria-label="Evil Wizard" style="--w:77;--h:91;--n:10;--s:2;background-image:url(assets/img/enemies/EvilWizard.png)"></span></div>
         <div>
           <h3 data-anchor><span>Evil Wizard</span></h3>
           <p class="kind">Caster</p>
           <p>Casts from far away. Standing next to him is no safer: anyone too close gets hit by his backlash.</p>
-          <div class="facts"><div><span>Health</span><b>120</b></div><div><span>Damage</span><b>9</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>6.4 m</b></div><div><span>First seen</span><b>wave 5</b></div><div><span>Essence</span><b>2 to 4</b></div></div>
+          <div class="facts"><div><span>Health</span><b>120</b></div><div><span>Damage</span><b>9</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>6.4 m</b></div><div><span>First seen</span><b>wave 5</b></div><div><span>Essence</span><b>2 to 4</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-evilwizard.gif" width="480" height="280" alt="Evil Wizard attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="frog"
         data-hay="frog frog leaper shows you a green lane, then leaps down it. step out of the lane and hit it while it catches its breath. wave 5"
-        data-boss="0" data-ranged="1">
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="1">
         <div class="portrait"><span class="sprite" role="img" aria-label="Frog" style="--w:64;--h:63;--n:8;--s:2;background-image:url(assets/img/enemies/Frog.png)"></span></div>
         <div>
           <h3 data-anchor><span>Frog</span></h3>
           <p class="kind">Leaper</p>
           <p>Shows you a green lane, then leaps down it. Step out of the lane and hit it while it catches its breath.</p>
-          <div class="facts"><div><span>Health</span><b>75</b></div><div><span>Damage</span><b>14</b></div><div><span>Speed</span><b>1.7 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>First seen</span><b>wave 5</b></div><div><span>Essence</span><b>1 to 3</b></div></div>
+          <div class="facts"><div><span>Health</span><b>75</b></div><div><span>Damage</span><b>14</b></div><div><span>Speed</span><b>1.7 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>First seen</span><b>wave 5</b></div><div><span>Essence</span><b>1 to 3</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-frog.gif" width="480" height="280" alt="Frog attacking" loading="lazy">
         </div>
       </div>
-      <div class="beast" id="sporeling"
-        data-hay="sporeling sporeling splitter splits into two goblins when it dies. kill it with some room around you. wave 6"
-        data-boss="0" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Sporeling" style="--w:61;--h:69;--n:8;--s:2;background-image:url(assets/img/enemies/Sporeling.png)"></span></div>
+      <div class="beast" id="bigslime"
+        data-hay="bigslime big slime splitter hops at you and throws its weight around. when it dies it comes apart into two small slimes, so kill it with some room around you. wave 6"
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Big Slime" style="--w:90;--h:73;--n:10;--s:1;background-image:url(assets/img/enemies/BigSlime.png)"></span></div>
         <div>
-          <h3 data-anchor><span>Sporeling</span></h3>
+          <h3 data-anchor><span>Big Slime</span></h3>
           <p class="kind">Splitter</p>
-          <p>Splits into two Goblins when it dies. Kill it with some room around you.</p>
-          <div class="facts"><div><span>Health</span><b>80</b></div><div><span>Damage</span><b>6</b></div><div><span>Speed</span><b>0.9 m/s</b></div><div><span>First seen</span><b>wave 6</b></div><div><span>Essence</span><b>1 to 3</b></div></div>
+          <p>Hops at you and throws its weight around. When it dies it comes apart into two Small Slimes, so kill it with some room around you.</p>
+          <div class="facts"><div><span>Health</span><b>80</b></div><div><span>Damage</span><b>6</b></div><div><span>Speed</span><b>0.9 m/s</b></div><div><span>First seen</span><b>wave 6</b></div><div><span>Essence</span><b>1 to 3</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-bigslime.gif" width="480" height="280" alt="Big Slime attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="wisp"
         data-hay="wisp wisp ranged an angry flame under an iron cap. it keeps up with you and shoots from far away. it rears back and breathes in before it spits. wave 6"
-        data-boss="0" data-ranged="1">
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="1">
         <div class="portrait"><span class="sprite" role="img" aria-label="Wisp" style="--w:67;--h:96;--n:12;--s:2;background-image:url(assets/img/enemies/Wisp.png)"></span></div>
         <div>
           <h3 data-anchor><span>Wisp</span></h3>
           <p class="kind">Ranged</p>
           <p>An angry flame under an iron cap. It keeps up with you and shoots from far away. It rears back and breathes in before it spits.</p>
-          <div class="facts"><div><span>Health</span><b>30</b></div><div><span>Damage</span><b>11</b></div><div><span>Speed</span><b>1.4 m/s</b></div><div><span>Reach</span><b>7.2 m</b></div><div><span>First seen</span><b>wave 6</b></div><div><span>Essence</span><b>0 to 2</b></div></div>
-        </div>
-      </div>
-      <div class="beast" id="brute"
-        data-hay="brute brute melee a big blue mushroom with a lot of health. it hits hard, but you can always outwalk it. wave 7"
-        data-boss="0" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Brute" style="--w:61;--h:69;--n:8;--s:2;background-image:url(assets/img/enemies/Brute.png)"></span></div>
-        <div>
-          <h3 data-anchor><span>Brute</span></h3>
-          <p class="kind">Melee</p>
-          <p>A big blue mushroom with a lot of health. It hits hard, but you can always outwalk it.</p>
-          <div class="facts"><div><span>Health</span><b>260</b></div><div><span>Damage</span><b>16</b></div><div><span>Speed</span><b>0.5 m/s</b></div><div><span>First seen</span><b>wave 7</b></div><div><span>Essence</span><b>3 to 6</b></div></div>
+          <div class="facts"><div><span>Health</span><b>30</b></div><div><span>Damage</span><b>11</b></div><div><span>Speed</span><b>1.4 m/s</b></div><div><span>Reach</span><b>7.2 m</b></div><div><span>First seen</span><b>wave 6</b></div><div><span>Essence</span><b>0 to 2</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-wisp.gif" width="480" height="280" alt="Wisp attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="slug"
         data-hay="slug slug hazard everything it does poisons you: its bite, the ball it throws, and the slime it leaves behind it. poison hurts once a second for three seconds. while you have it, your health bar is green. wave 7"
-        data-boss="0" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Slug" style="--w:83;--h:64;--n:8;--s:1;background-image:url(assets/img/enemies/Slug.png)"></span></div>
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Slug" style="--w:101;--h:99;--n:10;--s:1;background-image:url(assets/img/enemies/Slug.png)"></span></div>
         <div>
           <h3 data-anchor><span>Slug</span></h3>
           <p class="kind">Hazard</p>
           <p>Everything it does poisons you: its bite, the ball it throws, and the slime it leaves behind it. Poison hurts once a second for three seconds. While you have it, your health bar is green.</p><p>It drops slime by how far it walks, so one that is stuck does not pile it up. The pool from a thrown ball is the big one, and slime stays for a while after the Slug dies.</p>
-          <div class="facts"><div><span>Health</span><b>105</b></div><div><span>Damage</span><b>10</b></div><div><span>Speed</span><b>0.5 m/s</b></div><div><span>First seen</span><b>wave 7</b></div><div><span>Essence</span><b>3 to 5</b></div><div><span>At once</span><b>3 at most</b></div></div>
+          <div class="facts"><div><span>Health</span><b>105</b></div><div><span>Damage</span><b>10</b></div><div><span>Speed</span><b>0.5 m/s</b></div><div><span>First seen</span><b>wave 7</b></div><div><span>Essence</span><b>3 to 5</b></div><div><span>At once</span><b>3 at most</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-slug.gif" width="480" height="280" alt="Slug attacking" loading="lazy">
         </div>
       </div>
-      <div class="beast" id="bulwark"
-        data-hay="bulwark bulwark shield carries a shield that throws your orb back. hit it from behind, or hit it very fast. wave 8"
-        data-boss="0" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Bulwark" style="--w:43;--h:83;--n:12;--s:2;background-image:url(assets/img/enemies/Bulwark.png)"></span></div>
+      <div class="beast" id="stonegolem"
+        data-hay="stonegolem stone golem melee boulders and moss with a lot of health. its fist hits hard, but you can always outwalk it. wave 7"
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Stone Golem" style="--w:128;--h:105;--n:10;--s:1;background-image:url(assets/img/enemies/StoneGolem.png)"></span></div>
         <div>
-          <h3 data-anchor><span>Bulwark</span></h3>
+          <h3 data-anchor><span>Stone Golem</span></h3>
+          <p class="kind">Melee</p>
+          <p>Boulders and moss with a lot of health. Its fist hits hard, but you can always outwalk it.</p>
+          <div class="facts"><div><span>Health</span><b>260</b></div><div><span>Damage</span><b>16</b></div><div><span>Speed</span><b>0.5 m/s</b></div><div><span>First seen</span><b>wave 7</b></div><div><span>Essence</span><b>3 to 6</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-stonegolem.gif" width="480" height="280" alt="Stone Golem attacking" loading="lazy">
+        </div>
+      </div>
+      <div class="beast" id="orc"
+        data-hay="orc orc shield holds up a shield that turns to face you and throws your orb back. hit him from behind, or hit him very fast. his axe hits hard. wave 8"
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Orc" style="--w:83;--h:109;--n:10;--s:1;background-image:url(assets/img/enemies/Orc.png)"></span></div>
+        <div>
+          <h3 data-anchor><span>Orc</span></h3>
           <p class="kind">Shield</p>
-          <p>Carries a shield that throws your orb back. Hit it from behind, or hit it very fast.</p>
-          <div class="facts"><div><span>Health</span><b>230</b></div><div><span>Damage</span><b>14</b></div><div><span>Speed</span><b>0.6 m/s</b></div><div><span>First seen</span><b>wave 8</b></div><div><span>Essence</span><b>3 to 5</b></div><div><span>At once</span><b>3 at most</b></div></div>
+          <p>Holds up a shield that turns to face you and throws your orb back. Hit him from behind, or hit him very fast. His axe hits hard.</p>
+          <div class="facts"><div><span>Health</span><b>230</b></div><div><span>Damage</span><b>14</b></div><div><span>Speed</span><b>0.6 m/s</b></div><div><span>First seen</span><b>wave 8</b></div><div><span>Essence</span><b>3 to 5</b></div><div><span>At once</span><b>3 at most</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-orc.gif" width="480" height="280" alt="Orc attacking" loading="lazy">
         </div>
       </div>
-      <div class="beast" id="nosferatu"
-        data-hay="nosferatu nosferatu vampire a stronger, faster vampire with more than twice the health. wave 9"
-        data-boss="0" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Nosferatu" style="--w:43;--h:83;--n:12;--s:2;background-image:url(assets/img/enemies/Nosferatu.png)"></span></div>
+      <div class="beast" id="floatingeye"
+        data-hay="floatingeye floating eye drain stays back and drains you with a beam while it stares, healing itself. the beam breaks as soon as a tree is between you. wave 9"
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Floating Eye" style="--w:68;--h:115;--n:10;--s:2;background-image:url(assets/img/enemies/FloatingEye.png)"></span></div>
         <div>
-          <h3 data-anchor><span>Nosferatu</span></h3>
-          <p class="kind">Vampire</p>
-          <p>A stronger, faster Vampire with more than twice the health.</p>
-          <div class="facts"><div><span>Health</span><b>190</b></div><div><span>Damage</span><b>15</b></div><div><span>Speed</span><b>1.2 m/s</b></div><div><span>First seen</span><b>wave 9</b></div><div><span>Essence</span><b>3 to 5</b></div></div>
-        </div>
-      </div>
-      <div class="beast" id="siphon"
-        data-hay="siphon siphon drain stays back and drains you with a beam, healing itself. the beam breaks as soon as a tree is between you. wave 9"
-        data-boss="0" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Siphon" style="--w:43;--h:83;--n:12;--s:2;background-image:url(assets/img/enemies/Siphon.png)"></span></div>
-        <div>
-          <h3 data-anchor><span>Siphon</span></h3>
+          <h3 data-anchor><span>Floating Eye</span></h3>
           <p class="kind">Drain</p>
-          <p>Stays back and drains you with a beam, healing itself. The beam breaks as soon as a tree is between you.</p>
-          <div class="facts"><div><span>Health</span><b>140</b></div><div><span>Speed</span><b>0.9 m/s</b></div><div><span>First seen</span><b>wave 9</b></div><div><span>Essence</span><b>2 to 4</b></div><div><span>At once</span><b>2 at most</b></div></div>
+          <p>Stays back and drains you with a beam while it stares, healing itself. The beam breaks as soon as a tree is between you.</p>
+          <div class="facts"><div><span>Health</span><b>140</b></div><div><span>Speed</span><b>0.9 m/s</b></div><div><span>First seen</span><b>wave 9</b></div><div><span>Essence</span><b>2 to 4</b></div><div><span>At once</span><b>2 at most</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-floatingeye.gif" width="480" height="280" alt="Floating Eye attacking" loading="lazy">
         </div>
       </div>
-      <div class="beast" id="witchdoctor"
-        data-hay="witchdoctor witchdoctor support heals the most hurt enemies near it. kill it first. there are never more than two at once. wave 10"
-        data-boss="0" data-ranged="1">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Witchdoctor" style="--w:77;--h:91;--n:10;--s:2;background-image:url(assets/img/enemies/Witchdoctor.png)"></span></div>
+      <div class="beast" id="zombie"
+        data-hay="zombie zombie support the blue core in its back heals the most hurt enemies near it. when the arms of light come out, it is healing. kill it first. there are never more than two at once. wave 10"
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="1">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Zombie" style="--w:72;--h:109;--n:10;--s:2;background-image:url(assets/img/enemies/Zombie.png)"></span></div>
         <div>
-          <h3 data-anchor><span>Witchdoctor</span></h3>
+          <h3 data-anchor><span>Zombie</span></h3>
           <p class="kind">Support</p>
-          <p>Heals the most hurt enemies near it. Kill it first. There are never more than two at once.</p>
-          <div class="facts"><div><span>Health</span><b>130</b></div><div><span>Damage</span><b>6</b></div><div><span>Speed</span><b>0.9 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>First seen</span><b>wave 10</b></div><div><span>Essence</span><b>2 to 4</b></div><div><span>At once</span><b>2 at most</b></div></div>
-        </div>
-      </div>
-      <div class="beast" id="bonecaller"
-        data-hay="bonecaller bonecaller support keeps raising more enemies from the ground, and they stay when it dies. kill it early. wave 11"
-        data-boss="0" data-ranged="1">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Bonecaller" style="--w:77;--h:91;--n:10;--s:2;background-image:url(assets/img/enemies/Bonecaller.png)"></span></div>
-        <div>
-          <h3 data-anchor><span>Bonecaller</span></h3>
-          <p class="kind">Support</p>
-          <p>Keeps raising more enemies from the ground, and they stay when it dies. Kill it early.</p>
-          <div class="facts"><div><span>Health</span><b>165</b></div><div><span>Damage</span><b>8</b></div><div><span>Speed</span><b>0.7 m/s</b></div><div><span>Reach</span><b>6.8 m</b></div><div><span>First seen</span><b>wave 11</b></div><div><span>Essence</span><b>2 to 4</b></div><div><span>At once</span><b>2 at most</b></div></div>
-        </div>
-      </div>
-      <div class="beast" id="broodmother"
-        data-hay="broodmother broodmother support calls goblins without stopping, but they all fall dead when she does. ignore them and go for her. wave 13"
-        data-boss="0" data-ranged="1">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Broodmother" style="--w:61;--h:69;--n:8;--s:2;background-image:url(assets/img/enemies/Broodmother.png)"></span></div>
-        <div>
-          <h3 data-anchor><span>Broodmother</span></h3>
-          <p class="kind">Support</p>
-          <p>Calls Goblins without stopping, but they all fall dead when she does. Ignore them and go for her.</p><p>The Goblins that die with her still give score and drops.</p>
-          <div class="facts"><div><span>Health</span><b>260</b></div><div><span>Damage</span><b>8</b></div><div><span>Speed</span><b>0.6 m/s</b></div><div><span>Reach</span><b>6.8 m</b></div><div><span>First seen</span><b>wave 13</b></div><div><span>Essence</span><b>3 to 6</b></div><div><span>At once</span><b>1 at most</b></div></div>
+          <p>The blue core in its back heals the most hurt enemies near it. When the arms of light come out, it is healing. Kill it first. There are never more than two at once.</p>
+          <div class="facts"><div><span>Health</span><b>130</b></div><div><span>Damage</span><b>6</b></div><div><span>Speed</span><b>0.9 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>First seen</span><b>wave 10</b></div><div><span>Essence</span><b>2 to 4</b></div><div><span>At once</span><b>2 at most</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-zombie.gif" width="480" height="280" alt="Zombie attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="plaguepriest"
         data-hay="plaguepriest plague priest support while you stand in its ring you heal only half as much. it also throws a cloud that poisons you. the game says healing halved next to your health bar. wave 14"
-        data-boss="0" data-ranged="0">
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
         <div class="portrait"><span class="sprite" role="img" aria-label="Plague Priest" style="--w:87;--h:93;--n:8;--s:1;background-image:url(assets/img/enemies/PlaguePriest.png)"></span></div>
         <div>
           <h3 data-anchor><span>Plague Priest</span></h3>
           <p class="kind">Support</p>
           <p>While you stand in its ring you heal only half as much. It also throws a cloud that poisons you. The game says HEALING HALVED next to your health bar.</p>
-          <div class="facts"><div><span>Health</span><b>150</b></div><div><span>Damage</span><b>10</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>First seen</span><b>wave 14</b></div><div><span>Essence</span><b>2 to 4</b></div><div><span>At once</span><b>2 at most</b></div></div>
+          <div class="facts"><div><span>Health</span><b>150</b></div><div><span>Damage</span><b>10</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>First seen</span><b>wave 14</b></div><div><span>Essence</span><b>2 to 4</b></div><div><span>At once</span><b>2 at most</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-plaguepriest.gif" width="480" height="280" alt="Plague Priest attacking" loading="lazy">
+        </div>
+      </div>
+      <div class="beast" id="smallslime"
+        data-hay="smallslime small slime melee half of a big slime: quicker, weaker and in a hurry. it never comes by itself. wave null"
+        data-boss="0" data-everywhere="1" data-forest="1" data-graveyard="1" data-ruins="1" data-dungeon="1" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Small Slime" style="--w:52;--h:43;--n:10;--s:2;background-image:url(assets/img/enemies/SmallSlime.png)"></span></div>
+        <div>
+          <h3 data-anchor><span>Small Slime</span></h3>
+          <p class="kind">Melee</p>
+          <p>Half of a Big Slime: quicker, weaker and in a hurry. It never comes by itself.</p>
+          <div class="facts"><div><span>Health</span><b>26</b></div><div><span>Damage</span><b>4</b></div><div><span>Speed</span><b>1.3 m/s</b></div><div><span>Essence</span><b>0 to 1</b></div><div><span>Found</span><b>every map</b></div></div>
+          <img class="film" src="assets/gif/attack-smallslime.gif" width="480" height="280" alt="Small Slime attacking" loading="lazy">
+        </div>
+      </div>
+      <h2 class="group-label" id="some-maps">Only on some maps</h2>
+      <div class="beast" id="firespirit"
+        data-hay="firespirit fire spirit ranged throws the burning rocks that circle it. a new rock gathers beside it before each throw. it is slow, so you can simply walk away. wave 2"
+        data-boss="0" data-everywhere="0" data-forest="1" data-graveyard="0" data-ruins="1" data-dungeon="0" data-ranged="1">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Fire Spirit" style="--w:51;--h:64;--n:8;--s:2;background-image:url(assets/img/enemies/FireSpirit.png)"></span></div>
+        <div>
+          <h3 data-anchor><span>Fire Spirit</span></h3>
+          <p class="kind">Ranged</p>
+          <p>Throws the burning rocks that circle it. A new rock gathers beside it before each throw. It is slow, so you can simply walk away.</p>
+          <div class="facts"><div><span>Health</span><b>40</b></div><div><span>Damage</span><b>8</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>First seen</span><b>wave 2</b></div><div><span>Essence</span><b>0 to 2</b></div><div><span>Found</span><b>Mossy Forest, Ember Ruins</b></div></div>
+          <img class="film" src="assets/gif/attack-firespirit.gif" width="480" height="280" alt="Fire Spirit attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="icespirit"
         data-hay="icespirit ice spirit ranged the frozen graveyard's fire spirit. it keeps blocks of ice around it and throws them one at a time. wave null"
-        data-boss="0" data-ranged="1">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Ice Spirit" style="--w:78;--h:92;--n:24;--s:2;background-image:url(assets/img/enemies/IceSpirit.png)"></span></div>
+        data-boss="0" data-everywhere="0" data-forest="0" data-graveyard="1" data-ruins="0" data-dungeon="0" data-ranged="1">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Ice Spirit" style="--w:78;--h:94;--n:24;--s:2;background-image:url(assets/img/enemies/IceSpirit.png)"></span></div>
         <div>
           <h3 data-anchor><span>Ice Spirit</span></h3>
           <p class="kind">Ranged</p>
           <p>The Frozen Graveyard's Fire Spirit. It keeps blocks of ice around it and throws them one at a time.</p>
-          <div class="facts"><div><span>Health</span><b>40</b></div><div><span>Damage</span><b>8</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>Essence</span><b>0 to 2</b></div></div>
+          <div class="facts"><div><span>Health</span><b>40</b></div><div><span>Damage</span><b>8</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>Essence</span><b>0 to 2</b></div><div><span>Found</span><b>Frozen Graveyard</b></div></div>
+          <img class="film" src="assets/gif/attack-icespirit.gif" width="480" height="280" alt="Ice Spirit attacking" loading="lazy">
         </div>
       </div>
       <div class="beast" id="livingcandle"
         data-hay="livingcandle living candle hopper the dungeon's fire spirit. it hops after you on its dish and throws the flame off its own wick, but only while it is on the ground. when the torches go out, its flame still lights the floor. wave null"
-        data-boss="0" data-ranged="1">
+        data-boss="0" data-everywhere="0" data-forest="0" data-graveyard="0" data-ruins="0" data-dungeon="1" data-ranged="1">
         <div class="portrait"><span class="sprite" role="img" aria-label="Living Candle" style="--w:88;--h:114;--n:16;--s:1;background-image:url(assets/img/enemies/LivingCandle.png)"></span></div>
         <div>
           <h3 data-anchor><span>Living Candle</span></h3>
           <p class="kind">Hopper</p>
           <p>The Dungeon's Fire Spirit. It hops after you on its dish and throws the flame off its own wick, but only while it is on the ground. When the torches go out, its flame still lights the floor.</p>
-          <div class="facts"><div><span>Health</span><b>40</b></div><div><span>Damage</span><b>8</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>Essence</span><b>0 to 2</b></div></div>
+          <div class="facts"><div><span>Health</span><b>40</b></div><div><span>Damage</span><b>8</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>6 m</b></div><div><span>Essence</span><b>0 to 2</b></div><div><span>Found</span><b>The Dungeon</b></div></div>
+          <img class="film" src="assets/gif/attack-livingcandle.gif" width="480" height="280" alt="Living Candle attacking" loading="lazy">
         </div>
       </div>
-    </div>
-
-    <h2 id="bosses">Bosses</h2>
-    <p><a href="bosses.html">Every attack of theirs</a> has a page of its own.</p>
-    <div class="rows">
+      <h2 class="group-label" id="bosses">Bosses</h2>
       <div class="beast" id="collector"
         data-hay="collector collector boss the dungeon's boss. it takes your three best cards and keeps them until it dies. wave null"
-        data-boss="1" data-ranged="1">
+        data-boss="1" data-everywhere="0" data-forest="0" data-graveyard="0" data-ruins="0" data-dungeon="1" data-ranged="1">
         <div class="portrait"><span class="sprite" role="img" aria-label="Collector" style="--w:46;--h:98;--n:12;--s:2;background-image:url(assets/img/enemies/Collector.png)"></span></div>
         <div>
           <h3 data-anchor><span>Collector</span></h3>
           <p class="kind"><a href="bosses.html#collector">The whole fight</a></p>
           <p>The Dungeon's boss. It takes your three best cards and keeps them until it dies.</p>
-          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>1.4 m/s</b></div><div><span>Reach</span><b>8.6 m</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
+          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>1.4 m/s</b></div><div><span>Reach</span><b>8.6 m</b></div><div><span>Essence</span><b>30 to 45</b></div><div><span>Found</span><b>The Dungeon</b></div></div>
+          
         </div>
       </div>
       <div class="beast" id="dreadsovereign"
         data-hay="dreadsovereign dread sovereign boss the ember ruins' boss. it walks slowly and fights from far away. wave null"
-        data-boss="1" data-ranged="1">
+        data-boss="1" data-everywhere="0" data-forest="0" data-graveyard="0" data-ruins="1" data-dungeon="0" data-ranged="1">
         <div class="portrait"><span class="sprite" role="img" aria-label="Dread Sovereign" style="--w:77;--h:91;--n:10;--s:2;background-image:url(assets/img/enemies/DreadSovereign.png)"></span></div>
         <div>
           <h3 data-anchor><span>Dread Sovereign</span></h3>
           <p class="kind"><a href="bosses.html#dreadsovereign">The whole fight</a></p>
           <p>The Ember Ruins' boss. It walks slowly and fights from far away.</p>
-          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>9.2 m</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
+          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Reach</span><b>9.2 m</b></div><div><span>Essence</span><b>30 to 45</b></div><div><span>Found</span><b>Ember Ruins</b></div></div>
+          
         </div>
       </div>
       <div class="beast" id="elderoak" style="grid-template-columns:276px 1fr"
         data-hay="elderoak elder oak boss the mossy forest's boss. slow, and it warns you well ahead, but the ground itself fights for it. wave null"
-        data-boss="1" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Elder Oak" style="--w:246;--h:216;--n:10;--s:1;background-image:url(assets/img/enemies/ElderOak.png)"></span></div>
+        data-boss="1" data-everywhere="0" data-forest="1" data-graveyard="0" data-ruins="0" data-dungeon="0" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Elder Oak" style="--w:246;--h:218;--n:10;--s:1;background-image:url(assets/img/enemies/ElderOak.png)"></span></div>
         <div>
           <h3 data-anchor><span>Elder Oak</span></h3>
           <p class="kind"><a href="bosses.html#elderoak">The whole fight</a></p>
           <p>The Mossy Forest's boss. Slow, and it warns you well ahead, but the ground itself fights for it.</p>
-          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>1.2 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
+          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>1.2 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div><div><span>Found</span><b>Mossy Forest</b></div></div>
+          
         </div>
       </div>
       <div class="beast" id="palerevenant"
         data-hay="palerevenant pale revenant boss belongs to no map: it only comes from the f3 developer menu. it is fast and dashes in straight lines. wave null"
-        data-boss="1" data-ranged="0">
+        data-boss="1" data-everywhere="0" data-forest="0" data-graveyard="0" data-ruins="0" data-dungeon="0" data-ranged="0">
         <div class="portrait"><span class="sprite" role="img" aria-label="Pale Revenant" style="--w:49;--h:69;--n:4;--s:2;background-image:url(assets/img/enemies/PaleRevenant.png)"></span></div>
         <div>
           <h3 data-anchor><span>Pale Revenant</span></h3>
           <p class="kind"><a href="bosses.html#palerevenant">The whole fight</a></p>
           <p>Belongs to no map: it only comes from the F3 developer menu. It is fast and dashes in straight lines.</p><p>It goes straight through trees and rocks, so nothing on the map protects you from it.</p>
-          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>2.4 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
+          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>2.4 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div><div><span>Found</span><b>no map yet</b></div></div>
+          
         </div>
       </div>
       <div class="beast" id="snowbeast" style="grid-template-columns:276px 1fr"
         data-hay="snowbeast snow beast boss the frozen graveyard's boss. every attack is shown first, and each one covers a different shape. wave null"
-        data-boss="1" data-ranged="0">
-        <div class="portrait"><span class="sprite" role="img" aria-label="Snow Beast" style="--w:206;--h:178;--n:10;--s:1;background-image:url(assets/img/enemies/SnowBeast.png)"></span></div>
+        data-boss="1" data-everywhere="0" data-forest="0" data-graveyard="1" data-ruins="0" data-dungeon="0" data-ranged="0">
+        <div class="portrait"><span class="sprite" role="img" aria-label="Snow Beast" style="--w:207;--h:178;--n:10;--s:1;background-image:url(assets/img/enemies/SnowBeast.png)"></span></div>
         <div>
           <h3 data-anchor><span>Snow Beast</span></h3>
           <p class="kind"><a href="bosses.html#snowbeast">The whole fight</a></p>
           <p>The Frozen Graveyard's boss. Every attack is shown first, and each one covers a different shape.</p>
-          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>1.5 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
+          <div class="facts"><div><span>Health</span><b>2000</b></div><div><span>Damage</span><b>20</b></div><div><span>Speed</span><b>1.5 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div><div><span>Found</span><b>Frozen Graveyard</b></div></div>
+          
         </div>
       </div>
     </div>
@@ -367,25 +363,15 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <h2 id="behaviour">How each kind fights</h2>
     <p>Some enemies share the same way of fighting and only differ in their numbers.</p>
     <div class="rows">
+      <div class="row" id="ai-splitterenemy" style="--stripe:var(--uncommon)" data-hay="splitterenemy splitter an ordinary fighter until it dies. then two smaller ones come out of it, each with part of its health. they cannot be hurt for a moment after they appear, so one explosion does not clear them all.">
+        <div class="r-name" data-anchor><span>Splitter</span></div>
+        <div class="r-desc">An ordinary fighter until it dies. Then two smaller ones come out of it, each with part of its health. They cannot be hurt for a moment after they appear, so one explosion does not clear them all.</div>
+        <div class="r-meta"><div class="per"><a href="#bigslime">Big Slime</a></div></div>
+      </div>
       <div class="row" id="ai-bomberenemy" style="--stripe:var(--warn)" data-hay="bomberenemy bomber it never swings. it runs at you, lights its fuse 1.8 m away and goes off after a 0.45s flash. the blast reaches 2.7 m. one plain hit from the orb pops it, so hit it early. freezing or stunning it stops even a lit fuse.">
         <div class="r-name" data-anchor><span>Bomber</span></div>
         <div class="r-desc">It never swings. It runs at you, lights its fuse 1.8 m away and goes off after a 0.45s flash. The blast reaches 2.7 m. One plain hit from the orb pops it, so hit it early. Freezing or stunning it stops even a lit fuse.</div>
         <div class="r-meta"><div class="per"><a href="#bomber">Bomber</a></div></div>
-      </div>
-      <div class="row" id="ai-supportenemy" style="--stripe:var(--uncommon)" data-hay="supportenemy support it never comes close. it stays at middle distance and helps the others: it heals the most wounded near it, or calls new ones out of the ground. the plague priest halves your healing while you stand in its ring, and every few seconds it throws a cloud of plague at the spot where you stand, marked on the ground all the way. a small badge above the health bar shows what each one does.">
-        <div class="r-name" data-anchor><span>Support</span></div>
-        <div class="r-desc">It never comes close. It stays at middle distance and helps the others: it heals the most wounded near it, or calls new ones out of the ground. The Plague Priest halves your healing while you stand in its ring, and every few seconds it throws a cloud of plague at the spot where you stand, marked on the ground all the way. A small badge above the health bar shows what each one does.</div>
-        <div class="r-meta"><div class="per"><a href="#bonecaller">Bonecaller</a>, <a href="#broodmother">Broodmother</a>, <a href="#plaguepriest">Plague Priest</a>, <a href="#witchdoctor">Witchdoctor</a></div></div>
-      </div>
-      <div class="row" id="ai-meleeenemy" style="--stripe:var(--common)" data-hay="meleeenemy melee walks straight at you and swings once in reach. the first swing lands almost at once, so treat its reach as something you never step into. if you stay in reach, the swings after that take their full wind-up.">
-        <div class="r-name" data-anchor><span>Melee</span></div>
-        <div class="r-desc">Walks straight at you and swings once in reach. The first swing lands almost at once, so treat its reach as something you never step into. If you stay in reach, the swings after that take their full wind-up.</div>
-        <div class="r-meta"><div class="per"><a href="#brute">Brute</a>, <a href="#goblin">Goblin</a>, <a href="#mushroom">Mushroom</a></div></div>
-      </div>
-      <div class="row" id="ai-shieldenemy" style="--stripe:var(--rare)" data-hay="shieldenemy shield its shield covers a wide side of it and turns to face you. an orb that hits the shield does no damage and bounces off hard. bring the orb in from behind, throw it fast enough to break through, or blink past: the shield turns quickly, but not at once.">
-        <div class="r-name" data-anchor><span>Shield</span></div>
-        <div class="r-desc">Its shield covers a wide side of it and turns to face you. An orb that hits the shield does no damage and bounces off hard. Bring the orb in from behind, throw it fast enough to break through, or blink past: the shield turns quickly, but not at once.</div>
-        <div class="r-meta"><div class="per"><a href="#bulwark">Bulwark</a></div></div>
       </div>
       <div class="row" id="ai-collectorboss" style="--stripe:var(--legendary)" data-hay="collectorboss boss the thief. it takes your three best cards when it arrives and keeps away from you for the whole fight, with fans of coins that trees stop, a grab that pulls you in, and chests and money bags that burst around you. kill it and every card comes back.">
         <div class="r-name" data-anchor><span>Boss</span></div>
@@ -414,30 +400,40 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-desc">Walks into range, stops and throws fireballs that grow stronger with the waves. One that throws a fan of them hits for less with each. <b>Trees are cover</b>: a shot dies on the first tree it meets, and a shooter only fires when it can see you. Rocks and stumps are too low to stop one. When it cannot see you, it circles, then comes closer. Get close, leave, or put a tree between you.</div>
         <div class="r-meta"><div class="per"><a href="#firespirit">Fire Spirit</a>, <a href="#icespirit">Ice Spirit</a>, <a href="#wisp">Wisp</a></div></div>
       </div>
+      <div class="row" id="ai-floatingeyeenemy" style="--stripe:var(--epic)" data-hay="floatingeyeenemy drain it keeps its distance, winds up for a moment, then ties a beam to you that hurts you about once a second and heals it. the beam needs to see you: put a tree or a rock between you and it snaps, and it has to start over.">
+        <div class="r-name" data-anchor><span>Drain</span></div>
+        <div class="r-desc">It keeps its distance, winds up for a moment, then ties a beam to you that hurts you about once a second and heals it. The beam needs to see you: put a tree or a rock between you and it snaps, and it has to start over.</div>
+        <div class="r-meta"><div class="per"><a href="#floatingeye">Floating Eye</a></div></div>
+      </div>
       <div class="row" id="ai-frogenemy" style="--stripe:var(--warn)" data-hay="frogenemy leaper it comes closer in small hops, crouches, shows a green lane on the ground, then leaps along it. the lane is fixed the moment it appears and shows exactly where the leap will hurt, so step out of it. after the leap the frog stands winded, and that is your moment to hit it. it cannot jump through walls, trees or rocks: the lane stops there, and so does the frog. with too little room to leap, it hops closer instead.">
         <div class="r-name" data-anchor><span>Leaper</span></div>
         <div class="r-desc">It comes closer in small hops, crouches, shows a green lane on the ground, then leaps along it. The lane is fixed the moment it appears and shows exactly where the leap will hurt, so step out of it. After the leap the frog stands winded, and that is your moment to hit it. It cannot jump through walls, trees or rocks: the lane stops there, and so does the frog. With too little room to leap, it hops closer instead.</div>
         <div class="r-meta"><div class="per"><a href="#frog">Frog</a></div></div>
+      </div>
+      <div class="row" id="ai-meleeenemy" style="--stripe:var(--common)" data-hay="meleeenemy melee walks straight at you and swings once in reach. the first swing lands almost at once, so treat its reach as something you never step into. if you stay in reach, the swings after that take their full wind-up.">
+        <div class="r-name" data-anchor><span>Melee</span></div>
+        <div class="r-desc">Walks straight at you and swings once in reach. The first swing lands almost at once, so treat its reach as something you never step into. If you stay in reach, the swings after that take their full wind-up.</div>
+        <div class="r-meta"><div class="per"><a href="#goblin">Goblin</a>, <a href="#mushroom">Mushroom</a>, <a href="#smallslime">Small Slime</a>, <a href="#stonegolem">Stone Golem</a></div></div>
       </div>
       <div class="row" id="ai-candleenemy" style="--stripe:var(--uncommon)" data-hay="candleenemy hopper a shooter that moves in jumps, like the frog. it only shoots while it stands on the ground, so watch it when it lands.">
         <div class="r-name" data-anchor><span>Hopper</span></div>
         <div class="r-desc">A shooter that moves in jumps, like the Frog. It only shoots while it stands on the ground, so watch it when it lands.</div>
         <div class="r-meta"><div class="per"><a href="#livingcandle">Living Candle</a></div></div>
       </div>
-      <div class="row" id="ai-vampireenemy" style="--stripe:var(--epic)" data-hay="vampireenemy vampire its bite hurts you, heals it and &lt;b&gt;holds you in place&lt;/b&gt; for 0.6s. kill it during the bite and you are free at once. after any hold ends, nothing can hold you again for 3s.">
-        <div class="r-name" data-anchor><span>Vampire</span></div>
-        <div class="r-desc">Its bite hurts you, heals it and <b>holds you in place</b> for 0.6s. Kill it during the bite and you are free at once. After any hold ends, nothing can hold you again for 3s.</div>
-        <div class="r-meta"><div class="per"><a href="#nosferatu">Nosferatu</a>, <a href="#vampire">Vampire</a></div></div>
+      <div class="row" id="ai-shieldenemy" style="--stripe:var(--rare)" data-hay="shieldenemy shield its shield covers a wide side of it and turns to face you. an orb that hits the shield does no damage and bounces off hard. bring the orb in from behind, throw it fast enough to break through, or blink past: the shield turns quickly, but not at once.">
+        <div class="r-name" data-anchor><span>Shield</span></div>
+        <div class="r-desc">Its shield covers a wide side of it and turns to face you. An orb that hits the shield does no damage and bounces off hard. Bring the orb in from behind, throw it fast enough to break through, or blink past: the shield turns quickly, but not at once.</div>
+        <div class="r-meta"><div class="per"><a href="#orc">Orc</a></div></div>
       </div>
       <div class="row" id="ai-revenantboss" style="--stripe:var(--legendary)" data-hay="revenantboss boss the fast one. dashes one after another, a leap, the phantom cross and the reaper's wheel. it never shoots, and trees and rocks do not stop anything it does.">
         <div class="r-name" data-anchor><span>Boss</span></div>
         <div class="r-desc">The fast one. Dashes one after another, a leap, the Phantom Cross and the Reaper's Wheel. It never shoots, and trees and rocks do not stop anything it does.</div>
         <div class="r-meta"><div class="per"><a href="#palerevenant">Pale Revenant</a></div></div>
       </div>
-      <div class="row" id="ai-siphonenemy" style="--stripe:var(--epic)" data-hay="siphonenemy drain it keeps its distance, winds up for a moment, then ties a beam to you that hurts you about once a second and heals it. the beam needs to see you: put a tree or a rock between you and it snaps, and it has to start over.">
-        <div class="r-name" data-anchor><span>Drain</span></div>
-        <div class="r-desc">It keeps its distance, winds up for a moment, then ties a beam to you that hurts you about once a second and heals it. The beam needs to see you: put a tree or a rock between you and it snaps, and it has to start over.</div>
-        <div class="r-meta"><div class="per"><a href="#siphon">Siphon</a></div></div>
+      <div class="row" id="ai-supportenemy" style="--stripe:var(--uncommon)" data-hay="supportenemy support it never comes close. it stays at middle distance and helps the others: the zombie heals the most wounded near it. the plague priest halves your healing while you stand in its ring, and every few seconds it throws a cloud of plague at the spot where you stand, marked on the ground all the way. a small badge above the health bar shows what each one does.">
+        <div class="r-name" data-anchor><span>Support</span></div>
+        <div class="r-desc">It never comes close. It stays at middle distance and helps the others: the Zombie heals the most wounded near it. The Plague Priest halves your healing while you stand in its ring, and every few seconds it throws a cloud of plague at the spot where you stand, marked on the ground all the way. A small badge above the health bar shows what each one does.</div>
+        <div class="r-meta"><div class="per"><a href="#plaguepriest">Plague Priest</a>, <a href="#zombie">Zombie</a></div></div>
       </div>
       <div class="row" id="ai-slugenemy" style="--stripe:var(--uncommon)" data-hay="slugenemy hazard the floor is its weapon. it leaves small pools of rot behind it as it walks. from 3 to 8.8 m away it also throws a ball of poison every 3.4s at the spot where you stand. the spot is marked while the ball flies, and the ball bursts there into a big pool. standing in a pool hurts you again and again. the pools stay for a while after the slug is dead.">
         <div class="r-name" data-anchor><span>Hazard</span></div>
@@ -451,10 +447,10 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         that stay standing, a leap, and a cone of freezing breath that follows you.</div>
         <div class="r-meta"><div class="per"><a href="#snowbeast">Snow Beast</a></div></div>
       </div>
-      <div class="row" id="ai-splitterenemy" style="--stripe:var(--uncommon)" data-hay="splitterenemy splitter an ordinary fighter until it dies. then two smaller ones come out of it, each with part of its health. they cannot be hurt for a moment after they appear, so one explosion does not clear them all.">
-        <div class="r-name" data-anchor><span>Splitter</span></div>
-        <div class="r-desc">An ordinary fighter until it dies. Then two smaller ones come out of it, each with part of its health. They cannot be hurt for a moment after they appear, so one explosion does not clear them all.</div>
-        <div class="r-meta"><div class="per"><a href="#sporeling">Sporeling</a></div></div>
+      <div class="row" id="ai-vampireenemy" style="--stripe:var(--epic)" data-hay="vampireenemy vampire its bite hurts you, heals it and &lt;b&gt;holds you in place&lt;/b&gt; for 0.6s. kill it during the bite and you are free at once. after any hold ends, nothing can hold you again for 3s.">
+        <div class="r-name" data-anchor><span>Vampire</span></div>
+        <div class="r-desc">Its bite hurts you, heals it and <b>holds you in place</b> for 0.6s. Kill it during the bite and you are free at once. After any hold ends, nothing can hold you again for 3s.</div>
+        <div class="r-meta"><div class="per"><a href="#vampire">Vampire</a></div></div>
       </div>
     </div>
     <div class="empty" id="page-empty" hidden>Nothing matches the current filters.</div>
