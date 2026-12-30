@@ -316,7 +316,7 @@ export const BOSSES = {
                          arms. Go round with them.` },
       { n: "Thorns", d: `A ring of brambles closes round you with one way out, marked a second ahead.
                          Take it, or stay in for the four or five seconds it stands and dodge what
-                         comes next in there.` },
+                         comes next in there. Your orb bounces off the brambles.` },
       { n: "Sweep", d: `Stand too close and a long arm comes right across the front of it, and throws
                         you back.` },
     ],

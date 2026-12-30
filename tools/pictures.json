@@ -19,7 +19,7 @@
   "enemies/PlaguePriest": { "w": 87, "h": 93, "n": 8 },
   "enemies/Siphon": { "w": 43, "h": 83, "n": 12 },
   "enemies/Slug": { "w": 83, "h": 64, "n": 8 },
-  "enemies/SnowBeast": { "w": 198, "h": 178, "n": 10 },
+  "enemies/SnowBeast": { "w": 206, "h": 178, "n": 10 },
   "enemies/Sporeling": { "w": 61, "h": 69, "n": 8 },
   "enemies/Vampire": { "w": 43, "h": 83, "n": 12 },
   "enemies/Wisp": { "w": 67, "h": 96, "n": 12 },
