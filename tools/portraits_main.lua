@@ -145,7 +145,10 @@ local function strip(path, out, n, w, hue, tint, over)
     love.graphics.setShader(); love.graphics.setColor(1, 1, 1, 1)
     if over then
         local o = imageFromDisk(ROOT .. over[1])
-        for i = 0, n - 1 do love.graphics.draw(o, i * w + over[2] - o:getWidth() / 2, over[3] - o:getHeight() / 2) end
+        -- `cols`, `col`: it is one picture of a sheet, laid over by its top edge
+        local cols, ow = over.cols or 1, o:getWidth() / (over.cols or 1)
+        local q = love.graphics.newQuad((over.col or 0) * ow, 0, ow, o:getHeight(), o:getDimensions())
+        for i = 0, n - 1 do love.graphics.draw(o, q, i * w + over[2] - ow / 2, over.cols and over[3] or over[3] - o:getHeight() / 2) end
     end
     love.graphics.setCanvas()
     local data = canvas:newImageData()
@@ -174,7 +177,8 @@ local function build()
         local walk = e.animations and e.animations[1] and e.animations[1].walkAnim
         if walk and walk.sprite then
             local img = assert(imageFromDisk(ROOT .. walk.sprite))
-            strip(walk.sprite, "enemies/" .. key, walk.frames or 1, math.floor(img:getWidth() / (walk.frames or 1)), e.hue, e.tint)
+            strip(walk.sprite, "enemies/" .. key, walk.frames or 1, math.floor(img:getWidth() / (walk.frames or 1)), e.hue, e.tint,
+                  key == "Orc" and { "Sprites/Enemy/All/Orc/orc_shield_16.png", walk.xoffset, 0, cols = 16, col = 1 } or nil)     -- his shield is a sheet of its own
         else say("!! no walk sheet: " .. key) end
     end
     local P = "Sprites/Pets/"

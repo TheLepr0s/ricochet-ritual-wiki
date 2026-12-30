@@ -12,7 +12,7 @@
   "enemies/IceSpirit": { "w": 78, "h": 94, "n": 24 },
   "enemies/LivingCandle": { "w": 88, "h": 114, "n": 16 },
   "enemies/Mushroom": { "w": 83, "h": 76, "n": 10 },
-  "enemies/Orc": { "w": 83, "h": 109, "n": 10 },
+  "enemies/Orc": { "w": 97, "h": 109, "n": 10 },
   "enemies/PaleRevenant": { "w": 49, "h": 69, "n": 4 },
   "enemies/PlaguePriest": { "w": 87, "h": 93, "n": 8 },
   "enemies/Slug": { "w": 101, "h": 99, "n": 10 },
