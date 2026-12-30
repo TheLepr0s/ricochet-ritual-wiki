@@ -23,7 +23,7 @@
     if (t) root.setAttribute("data-theme", t);
     else root.removeAttribute("data-theme");
     try { t ? localStorage.setItem("rr-theme", t) : localStorage.removeItem("rr-theme"); } catch (e) {}
-    if (themeBtn) themeBtn.textContent = t === "light" ? "☀" : t === "dark" ? "☾" : "◐";
+    if (themeBtn) themeBtn.textContent = t === "light" ? "Day" : t === "dark" ? "Night" : "Auto";
   }
   if (themeBtn) {
     let cur = null;
@@ -228,7 +228,7 @@
       if (hitsEl) {
         hitsEl.textContent = (q || active.size)
           ? shown + " of " + rows.length
-          : rows.length + " entries";
+          : "";
       }
     }
 

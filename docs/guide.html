@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to play · Ricochet Ritual</title>
-<meta name="description" content="One orb, thrown and recalled. Everything below follows from that.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<meta name="description" content="Throw the orb, pull it back, stay alive. The rest is detail, and it is all here.">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,129 +14,100 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="guide-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html" aria-current="page"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html" aria-current="page">How to play</a><div class="toc"><a href="#controls">Controls</a><a href="#loop">The run</a><a href="#know">Good to know</a><a href="#upgrades">Picking a card</a><a href="#drops">Staying alive</a><a href="#places">Where you play</a><a href="#runes">Runes</a><a href="#glossary">Words the game uses</a><a href="#difficulty">Difficulty</a></div>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html">Families</a>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#controls">Controls</a><a href="#loop">The run</a><a href="#upgrades">The upgrade screen</a><a href="#drops">Staying alive</a><a href="#places">Places</a><a href="#events">Place events</a><a href="#runes">Runes</a><a href="#skins">The shop: skins</a><a href="#difficulty">Difficulty</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/forest.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>How to play</h1>
-      <p>One orb, thrown and recalled. Everything below follows from that.</p>
+      <p>Throw the orb, pull it back, stay alive. The rest is detail, and it is all here.</p>
     </div>
     <h2 id="controls">Controls</h2>
     <table>
       <thead><tr><th>Input</th><th>Does</th><th></th></tr></thead>
       <tbody>
-        <tr><td><code>W A S D</code></td><td>Move</td><td>Diagonals are normalised, so cutting a corner is not faster than running straight.</td></tr>
-        <tr><td><code>Mouse</code></td><td>Aim</td><td>The wizard faces the cursor whichever way it is walking. A controller works too: the left stick or the D-pad walks, and every other button is listed, and can be changed, in the settings.</td></tr>
-        <tr><td><code>Left click</code></td><td>Throw / swing</td><td>With the orb in hand, throws it. With the orb out, swings at whatever is next to you. Holding it does nothing unless you have taken Charged Shot, which moves the throw to the release and winds it up while held.</td></tr>
-        <tr><td><code>Right click (hold)</code></td><td>Recall</td><td>Drags the orb back to you. Let go early and it keeps the velocity it had built.</td></tr>
-        <tr><td><code>Space</code></td><td>Blink</td><td>Instant, passes through walls and enemies, and cannot land you inside geometry.</td></tr>
-        <tr><td><code>F</code></td><td>Utility ability</td><td>Only bound if you brought one: abilities are unlocked with Runes and picked in the Ritual Circle, before the run.</td></tr>
-        <tr><td><code>U</code></td><td>My Upgrades</td><td>Lists every card you hold, coloured by rarity. Escape (or U again) closes it.</td></tr>
-        <tr><td><code>Escape</code></td><td>Pause</td><td>Opens settings without leaving the run: sound, picture, every key and button, and comfort options such as less shake, softer flashes, larger text and rarity marks for colourblind players. Everything freezes and goes silent: sound effects are held and the music stops. The music also stops whenever the game window is in the background, and comes back when you return — unless the game is still paused.</td></tr>
+        <tr><td><code>W A S D</code></td><td>Move</td><td></td></tr>
+        <tr><td><code>Mouse</code></td><td>Aim</td><td>A controller works too. Every key and button can be changed in the settings.</td></tr>
+        <tr><td><code>Left click</code></td><td>Throw</td><td>Hits the orb away from you. With the Charged Shot card you can hold it to wind up.</td></tr>
+        <tr><td><code>Right click (hold)</code></td><td>Pull</td><td>Pulls the orb back to you. Let go early and it keeps its speed.</td></tr>
+        <tr><td><code>Space</code></td><td>Blink</td><td>A short teleport, straight through enemies, trees and walls.</td></tr>
+        <tr><td><code>F</code></td><td>Ability</td><td>If you brought one. You unlock them with Runes and pick one in the Ritual Circle before the run.</td></tr>
+        <tr><td><code>U</code></td><td>My Upgrades</td><td>Shows every card you have.</td></tr>
+        <tr><td><code>Escape</code></td><td>Pause</td><td>Sound, picture, controls, and options such as less shake, softer flashes and larger text.</td></tr>
         <tr><td><code>F11</code></td><td>Fullscreen</td><td></td></tr>
-        <tr><td><code>F3</code></td><td>Developer overlay</td><td>Spawns anything, grants any card or ability, forces a wave modifier or special wave.</td></tr>
+        <tr><td><code>F3</code></td><td>Cheat menu</td><td>For trying things out: any enemy, any card, any wave.</td></tr>
       </tbody>
     </table>
 
     <h2 id="loop">The run</h2>
-    <h3>Throw it, then get it back</h3>
-    <p>You have one orb and it is both the weapon and the problem. Thrown, it flies until
-        something stops it, bouncing off walls and enemies and losing speed the whole time.
-        Held, you have a melee swing and nothing else. Nearly every card in the game is an
-        answer to some version of the question "what happens between the throw and the catch".</p>
-    <h3>Recall is a second weapon</h3>
-    <p>Holding right click hauls the orb back, and a returning orb hits whatever it meets just
-        as hard as a thrown one. It comes home round the scenery, not through it — a tree in the
-        way stops it until you step aside. Releasing early keeps the speed it gathered, so
-        a recall is also how you re-aim without picking the orb up. Walking into a moving orb
-        catches it — you do not have to wait for it to come to rest.</p>
-    <h3>A wave, then one card</h3>
-    <p>Clear the field and the upgrade screen deals three cards, and you take <b>one</b>.
-        Utility abilities are not dealt here: they are picked in the Ritual Circle before the run. The
-        next wave, and whatever it brings, only begins once you have chosen. Rerolls
-        and banishes accumulate on a timer rather than being spent currency, so a bad screen
-        late in a run is a smaller disaster than a bad screen early.</p>
-    <h3>A build, not a pile</h3>
-    <p>Every card belongs to one of twelve <a href="families.html">families</a>, and every card you
-        own in a family makes that family's other cards likelier to turn up, the family you started
-        with likelier still, and any family you hold three cards of again — so an early lean
-        compounds into an identity. Hold <b>3, 5 and 7</b> different cards of one family and its three
-        <a href="families.html#traits">traits</a> switch on, tracked in a column on the right of the
-        screen; a card that would complete one says so above it. A run starts with one card from
-        the family you <a href="families.html#start">pick on the menu</a>. A
-        legendary bought in the shop comes with a <b>curse</b>, printed on the card before you take it. The run ends
-        with your build's name — the leading family's adjective and the runner-up's noun, a
-        <i>Frost Juggernaut</i> — and each build name keeps its own records.</p>
-    <h3>Every fifth wave, the Essence Shop</h3>
-    <p>Kills earn essence — the stronger the enemy, the more — and after every
-        fifth wave, once you have taken your free card, a <a href="builds.html#shop">shop</a> opens: a boost and a card pack for each of your two biggest families, a reroll, and <b>Transmute</b>, which sacrifices random cards you own for a choice
-        of one a rarity higher. Unspent essence carries over, and your total sits in the top-right
-        corner beside a purple orb.</p>
-    <h3>Your first run</h3>
-    <p>A new player's first run opens with a short lesson: walking, pushing the orb, pulling it back,
-        hitting a dummy on the way out and on the way home, blinking, a small fight and a first card,
-        and then wave one. Hold Enter to skip it. TUTORIAL, under PLAY on the main menu, plays it again.</p>
-    <h3>Looking back</h3>
-    <p>Your last 60 runs are under MATCH HISTORY on the main menu. Click one and its end screen opens again:
-        what killed you, your damage, your bests, the Runes it paid, the skin you wore and every card you had.</p>
-    <h3>Why you died</h3>
-    <p>The death screen has a recap down its left side: what killed you and how hard, which
-        three enemies hurt you most, which three of your cards did the most damage, your biggest
-        single hit, and how much you were healing per wave — averaged only since your healing
-        last changed (a healing card, a curse, the drop rate halving), so it describes the build
-        you died with rather than the one you had ten waves ago. <b>See Upgrades</b> opens every
-        card you ended the run with, and the screen waits for <b>Continue</b> (or Space) rather
-        than closing on the first click. Kills made through the F3 developer menu never count
-        toward the recap.</p>
-    <h3>It gets specific, not just bigger</h3>
-    <p>Waves ramp, but the interesting pressure comes from named events: a modifier that
-        changes the rules of one wave, a designed wave built from one kind of enemy, the
-        <a href="guide.html#events">place's own event</a>, and the <a href="bosses.html">place's boss</a> every tenth. None of them are simply "the same wave with more health".</p>
-    <h3>The field is part of the fight</h3>
-    <p>Trees are cover, not just obstacles. A ranged enemy only fires with a clear line to
-        you and its shots die on the first tree they cross (they fly over rocks and stumps), and
-        a Siphon's beam
-        snaps the moment something comes between you. Enemies arrive from just past the edge of
-        the screen, walk round scenery rather than through it, and spread into a ring rather
-        than a heap. When your orb is off screen a big outlined arrow at the edge points to it —
-        one per orb if you have two — with how far away it is written beside it. A boss always has
-        its own arrow: a large crimson one at the edge, labelled BOSS and with its name, whenever it
-        is off screen, and a crimson marker bobbing over its head when it is on screen. Once a wave
-        has nothing left to send and three or fewer enemies remain, arrows point to them too.
-        <br><br>
-        On easy and normal the map always leaves at least two orbs' width (96px) between any two
-        solid obstacles, so there is room to throw between them and nothing to wedge in. Hard keeps
-        its tight woods.</p>
+    <h3>Throw it, get it back</h3>
+    <p>You have one orb. Left click throws it, and it flies until it runs out of speed, bouncing off
+        walls and enemies on the way. Hold right click to pull it back. It hits just as hard coming home, so a good
+        pull is a second attack. Trees and rocks stop it, going out and coming back.</p>
+    <h3>Catch it</h3>
+    <p>Walk into a moving orb and you catch it. You do not have to wait until it lies still. If you let go of a pull
+        early, the orb keeps the speed it had, which is how you steer it into a crowd.</p>
+    <h3>Clear a wave, take a card</h3>
+    <p>When everything is dead you are dealt three cards and take <b>one</b>. The next wave only starts once you have
+        picked. Now and then you also get a reroll (three new cards) and a banish (never see that card again this run).</p>
+    <h3>Lean into a family</h3>
+    <p>Every card belongs to one of twelve <a href="families.html">families</a>. The more you own of one, the more of it
+        you are offered, and with enough different cards its three <a href="families.html#traits">traits</a> switch on. You pick
+        the family you <a href="families.html#start">start with</a> before the run.</p>
+    <h3>Spend your essence</h3>
+    <p>Kills give essence. After every fifth wave the <a href="builds.html#shop">Essence Shop</a> opens and sells boosts,
+        packs and trades. A legendary bought there comes with a curse, printed on the card. What you do not spend, you keep.</p>
+    <h3>Beat the boss</h3>
+    <p>Every tenth wave brings the <a href="bosses.html">boss</a> of the <a href="maps.html">map</a> you are on. Beat it for the first time and the
+        next map opens.</p>
 
-    <h2 id="upgrades">The upgrade screen</h2>
+    <h2 id="know">Good to know</h2>
+    <h3>Your first run</h3>
+    <p>The first time you play, a short lesson comes before wave one. Hold Enter to skip it. TUTORIAL,
+        under PLAY on the main menu, plays it again.</p>
+    <h3>Use the trees</h3>
+    <p>Shooters only fire when they can see you, and their shots stop at the first tree. They do fly over rocks and
+        stumps. A Siphon's beam breaks as soon as something stands between you. On easy and normal there is always room for
+        two orbs between any two obstacles; on hard the woods are tight.</p>
+    <h3>Arrows at the edge</h3>
+    <p>A big arrow points to your orb when it is off the screen, with how far away it is. A red one points to
+        the boss. When three or fewer enemies are left, arrows point to them too.</p>
+    <h3>When you die</h3>
+    <p>The end screen shows what killed you, who hurt you most, which cards did the most damage and your biggest hit.
+        <b>See Upgrades</b> shows every card you had. Your build gets a name too, like <i>Frost Juggernaut</i>, and each name
+        keeps its own records.</p>
+    <h3>Old runs</h3>
+    <p>Your last 60 runs are under MATCH HISTORY on the main menu. Click one to see its end screen again.</p>
+
+    <h2 id="upgrades">Picking a card</h2>
     <p>
       Clearing a wave opens it. You are dealt three cards and take <b>one</b>.
       <a href="abilities.html">Utility abilities</a> are never in it: you pick one in the
@@ -146,15 +117,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="families.html">families</a> you already own, and a legendary bought in the shop carries a curse.
     </p>
     <p>
-      <b>Rerolls</b> redraw the screen; <b>banishes</b> remove a card from the pool for the rest of
-      the run. Both accumulate on a timer rather than being spent currency: you gain a reroll every
-      <b>2</b> waves and a banish every <b>4</b>,
-      capped at <b>9</b> and <b>9</b>. A bad screen late in a run is
-      therefore a much smaller disaster than a bad screen early, which is the intent — the early
-      screens are where a build is decided.
+      A <b>reroll</b> deals three new cards, and a <b>banish</b> removes a card for the rest of the run. You get a reroll every
+      <b>2</b> waves and a banish every <b>4</b>, and can save up
+      <b>9</b> and <b>9</b>.
     </p>
     <p>
-      Rarity is a draw weight, not a power ranking. A card is offered in proportion to it:
+      A rarer card is not always a stronger one. It just turns up less often:
       <code>common 40</code> · <code>uncommon 28</code> · <code>rare 16</code> · <code>epic 8</code> · <code>legendary 3</code>.
       Cards at their stack cap, cards whose prerequisite you do not own, and cards that conflict
       with something you already took are all removed from the draw rather than offered and
@@ -163,9 +131,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="drops">Staying alive</h2>
     <p>
-      Bodies drop hearts, and the chance depends on how badly you need one — it reads your health
-      <b>fraction</b>, so the field stays clean while you are healthy and starts paying out when
-      you are not.
+      Enemies drop hearts, and the less health you have, the more often they do.
     </p>
     <table>
       <thead><tr><th>When</th><th>Chance</th><th></th></tr></thead>
@@ -205,50 +171,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   <a href="bestiary.html#plaguepriest">Plague Priest</a>'s aura, the Withered curse and Blood
   Price all scale it the same way — and the death recap can count it.</div>
 
-    <h2 id="places">Places</h2>
+    <h2 id="places">Where you play</h2>
     <p>
-      A run happens in one of <b>4</b> places, picked after the difficulty. Each has its own boss, and
-      beating it for the first time opens the next place. Each keeps its own best wave and score.
+      A run happens on one of <b>4</b> <a href="maps.html">maps</a>, picked after the difficulty. Beating a
+      map's boss opens the next.
     </p>
-    <table>
-      <thead><tr><th>Place</th><th>What is different</th><th>Boss</th><th>Opens</th><th>Comes more often</th></tr></thead>
-      <tbody>
-        <tr id="place-forest"><td>MOSSY FOREST</td><td>Old trees, soft ground, and nothing that bites but the horde.</td><td><a href="bosses.html#elderoak">Elder Oak</a></td><td>From the start.</td><td>Everything alike</td></tr>
-        <tr id="place-graveyard"><td>FROZEN GRAVEYARD</td><td>On ice the orb slides further, and so do you. Ice Spirits come instead of Fire Spirits.</td><td><a href="bosses.html#snowbeast">Snow Beast</a></td><td>Beat the Elder Oak to open it.</td><td>Bonecaller, Bulwark, Nosferatu, Siphon, Vampire</td></tr>
-        <tr id="place-ruins"><td>EMBER RUINS</td><td>Pillars throw the orb back faster. Lava burns you and slows the orb.</td><td><a href="bosses.html#dreadsovereign">Dread Sovereign</a></td><td>Beat the Snow Beast to open it.</td><td>Bomber, Bonecaller, Evil Wizard, Fire Spirit, Witchdoctor</td></tr>
-        <tr id="place-dungeon"><td>THE DUNGEON</td><td>Crypts and cells. Mind the iron plates on the floor. Living Candles come instead of Fire Spirits.</td><td><a href="bosses.html#collector">Collector</a></td><td>Beat the Dread Sovereign to open it.</td><td>Brute, Bulwark, Goblin, Plague Priest, Slug</td></tr>
-      </tbody>
-    </table>
-    <p class="tot">
-      Lava takes 6 health every 0.5s you stand in it, whether or not you were just hit, and drags at the orb while it
-      rolls. The Dungeon's spikes come up through every grate at once, every 3.8s, for
-      12; their tips show 0.8s before. Both hurt walking enemies too, but not bosses or
-      anything that floats. On ice, the faster you walk the further you slide. A ruin pillar with a glowing band throws
-      the orb back 35% faster than it hit. The Dungeon has chests about: an
-      orb that hits one breaks it open for essence, at least 10, and more as the waves go on.
-    </p>
-
-    <h2 id="events">Place events</h2>
-    <p>
-      The forest leaves you alone. Every other place has one event of its own, for a whole wave: the first on wave
-      <b>4</b>, then every 4th wave that is not a boss's. Nothing else twists that wave,
-      and it is worth ×1.3 score.
-    </p>
-    <table>
-      <thead><tr><th>Event</th><th>Where</th><th>What happens</th></tr></thead>
-      <tbody>
-        <tr id="event-magma"><td><b>MAGMA RAIN</b></td><td>EMBER RUINS</td><td>The mountain throws a handful of rocks every 3s, 6 at first and more in later
-    waves. Red marks show where they will land 1.5s ahead. One does 14 to you, or
-    25% of its health to an enemy, and leaves a pool that burns for 4s.</td></tr>
-        <tr id="event-dark"><td><b>LIGHTS OUT</b></td><td>THE DUNGEON</td><td>Every torch and candle goes out, comes back for a moment, and goes out again: dark for
-    90% of every 20s. In the dark you see 6.3 m round you, and a little round
-    your orb and every Living Candle.</td></tr>
-        <tr id="event-cold"><td><b>THE COLD</b></td><td>FROZEN GRAVEYARD</td><td>You freeze away from the campfires: slower and slower, up to 40%, and after
-    10s frozen through, which costs 3 health every 0.8s. 5 fires burn at once, each warms
-    6.8 m round it, and each burns down after 20 to 32s and is lit again somewhere else. Arrows point to them,
-    and one that is about to go out counts down its last 5s.</td></tr>
-      </tbody>
-    </table>
 
     <h2 id="runes">Runes and the Ritual Circle</h2>
     <p>
@@ -285,118 +212,36 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </tbody>
     </table>
 
-    <h2 id="skins">The shop: skins</h2>
-    <p>
-      The SHOP sign on the main menu sells looks for Runes, cheapest first: skins for the wizard and skins for the orb. They change how
-      you look, never how strong you are. A plain robe colour is 20 Runes and a plain orb colour 20. The two at the
-      bottom are not for sale: a boss gives them the first time you beat it. Skins are for runs you play alone; in a party
-      everyone picks a colour in the lobby.
-    </p>
-    <h3>Wizard skins</h3>
+    <h2 id="glossary">Words the game uses</h2>
     <table>
-      <thead><tr><th>Skin</th><th></th><th>Runes</th></tr></thead>
       <tbody>
-        <tr><td>Royal</td><td>Deep purple with a golden band.</td><td>60</td></tr>
-        <tr><td>Rival</td><td>The Evil Wizard's red, on the good side.</td><td>60</td></tr>
-        <tr><td>Midnight</td><td>Nearly black, with a cold blue light.</td><td>60</td></tr>
-        <tr><td>Pumpkin</td><td>For the last night of October.</td><td>60</td></tr>
-        <tr><td>Frostbite</td><td>Pale ice and a dark blue band.</td><td>60</td></tr>
-        <tr><td>Toxic</td><td>Swamp green that glows at the hat.</td><td>60</td></tr>
-        <tr><td>Bone</td><td>Old ivory with a blood red band.</td><td>60</td></tr>
-        <tr><td>Candy</td><td>Pink and mint. The orb is mint too.</td><td>60</td></tr>
-        <tr><td>Gentleman</td><td>A top hat, a tailcoat and a monocle.</td><td>100</td></tr>
-        <tr><td>Footballer</td><td>Number 10, fresh out of the tunnel.</td><td>100</td></tr>
-        <tr><td>Basketballer</td><td>Number 7, headband on.</td><td>100</td></tr>
-        <tr><td>Quarterback</td><td>Helmet, pads and number 88.</td><td>100</td></tr>
-        <tr><td>Chef</td><td>The hat, the scarf, the moustache.</td><td>100</td></tr>
-        <tr><td>Pirate</td><td>One good eye and a very good hat.</td><td>100</td></tr>
-        <tr><td>Astronaut</td><td>A long way from the Mossy Forest.</td><td>100</td></tr>
-        <tr><td>Santa</td><td>He knows which goblins were bad.</td><td>100</td></tr>
-        <tr><td>Knight</td><td>Full plate and a very red feather.</td><td>100</td></tr>
-        <tr><td>Cactus</td><td>Do not hug.</td><td>100</td></tr>
-        <tr><td>Pharaoh</td><td>Four thousand years old and still fast.</td><td>100</td></tr>
-        <tr><td>Deep Diver</td><td>Brass helmet, lead boots.</td><td>100</td></tr>
-        <tr><td>The Count</td><td>The cape does most of the work.</td><td>100</td></tr>
-        <tr><td>Patchwork</td><td>Sewn together on a stormy night.</td><td>100</td></tr>
-        <tr><td>Detective</td><td>He already knows who did it.</td><td>100</td></tr>
-        <tr><td>Viking</td><td>He came for the essence.</td><td>100</td></tr>
-        <tr><td>Ninja</td><td>You did not see him.</td><td>100</td></tr>
-        <tr><td>Dragon</td><td>A costume. Probably.</td><td>100</td></tr>
-        <tr><td>Hot Dog</td><td>Extra mustard.</td><td>100</td></tr>
-        <tr><td>Jester</td><td>The bells do not help him sneak.</td><td>100</td></tr>
-        <tr><td>Firefighter</td><td>Finally ready for the Ember Ruins.</td><td>100</td></tr>
-        <tr><td>Spider</td><td>Six more legs than he needs.</td><td>100</td></tr>
-        <tr><td>Hoop Head</td><td>His head is a basketball.</td><td>100</td></tr>
-        <tr><td>Soccer Head</td><td>His head is a soccer ball.</td><td>100</td></tr>
-        <tr><td>Eight Head</td><td>His head is an 8 ball. Ask it something.</td><td>100</td></tr>
-        <tr><td>Tennis Head</td><td>His head is a tennis ball.</td><td>100</td></tr>
-        <tr><td>Moon Head</td><td>His head is the moon.</td><td>100</td></tr>
-        <tr><td>Yeti</td><td>Warm in the Frozen Graveyard.</td><td>Beat the Snow Beast</td></tr>
-      </tbody>
-    </table>
-    <h3>Orb skins</h3>
-    <table>
-      <thead><tr><th>Skin</th><th></th><th>Runes</th></tr></thead>
-      <tbody>
-        <tr><td>Soccer</td><td>Black and white, twelve panels.</td><td>40</td></tr>
-        <tr><td>Basketball</td><td>Good grip, better bounce.</td><td>40</td></tr>
-        <tr><td>Tennis</td><td>New balls, please.</td><td>40</td></tr>
-        <tr><td>Baseball</td><td>Red stitches and all.</td><td>40</td></tr>
-        <tr><td>Volleyball</td><td>Straight off the beach.</td><td>40</td></tr>
-        <tr><td>Bowling</td><td>Strikes only.</td><td>40</td></tr>
-        <tr><td>Beach Ball</td><td>It hurts more than it looks.</td><td>40</td></tr>
-        <tr><td>Golf</td><td>Hole in one hundred.</td><td>40</td></tr>
-        <tr><td>Watermelon</td><td>Surprisingly aerodynamic.</td><td>40</td></tr>
-        <tr><td>Yarn</td><td>The owl keeps looking at it.</td><td>40</td></tr>
-        <tr><td>Peppermint</td><td>Fresh breath, broken bones.</td><td>40</td></tr>
-        <tr><td>Cookie</td><td>One day old. Hard as rock.</td><td>40</td></tr>
-        <tr><td>Scarab</td><td>It rolls by itself, if you believe.</td><td>60</td></tr>
-        <tr><td>Toadstool</td><td>Not for eating.</td><td>60</td></tr>
-        <tr><td>Stitches</td><td>Three balls, or parts of them.</td><td>60</td></tr>
-        <tr><td>Temari</td><td>Wound by hand, one thread at a time.</td><td>60</td></tr>
-        <tr><td>Straw Ball</td><td>Keep it away from the lava.</td><td>60</td></tr>
-        <tr><td>Round Shield</td><td>Throwing it was not the plan.</td><td>60</td></tr>
-        <tr><td>Jester's Ball</td><td>Four bells, no manners.</td><td>60</td></tr>
-        <tr><td>Morningstar</td><td>Every side is the wrong side.</td><td>80</td></tr>
-        <tr><td>Cactus Ball</td><td>The flower is the friendly part.</td><td>80</td></tr>
-        <tr><td>Pumpkin</td><td>Carved, lit and thrown.</td><td>100</td></tr>
-        <tr><td>Bomb</td><td>It does not go off. Probably.</td><td>100</td></tr>
-        <tr><td>Beehive</td><td>They are still in there.</td><td>100</td></tr>
-        <tr><td>Dragon Egg</td><td>It is getting warmer.</td><td>100</td></tr>
-        <tr><td>Web</td><td>Something is moving in it.</td><td>100</td></tr>
-        <tr><td>8 Ball</td><td>Signs point to yes.</td><td>120</td></tr>
-        <tr><td>Disco</td><td>Every fight is a party.</td><td>120</td></tr>
-        <tr><td>Planet</td><td>Handle with care.</td><td>120</td></tr>
-        <tr><td>Moon</td><td>Craters included.</td><td>120</td></tr>
-        <tr><td>Crystal Ball</td><td>It sees a goblin in your future.</td><td>120</td></tr>
-        <tr><td>Sun</td><td>Do not look straight at it.</td><td>120</td></tr>
-        <tr><td>Sea Mine</td><td>Do not touch the red bits.</td><td>120</td></tr>
-        <tr><td>Skull</td><td>Alas. It has opinions.</td><td>120</td></tr>
-        <tr><td>Smiley</td><td>Happy to hit you.</td><td>140</td></tr>
-        <tr><td>Magma</td><td>Still flowing.</td><td>140</td></tr>
-        <tr><td>Storm</td><td>A thundercloud that takes orders.</td><td>140</td></tr>
-        <tr><td>Slime</td><td>It blinks. Try not to think about it.</td><td>140</td></tr>
-        <tr><td>Radar</td><td>Four contacts. Closing.</td><td>140</td></tr>
-        <tr><td>Clock</td><td>Time flies when you throw it.</td><td>140</td></tr>
-        <tr><td>Eyeball</td><td>It saw that.</td><td>160</td></tr>
-        <tr><td>Galaxy</td><td>A hundred billion stars, well shaken.</td><td>160</td></tr>
-        <tr><td>Plasma</td><td>Touch the glass.</td><td>160</td></tr>
-        <tr><td>Fishbowl</td><td>He is fine. He likes the rides.</td><td>180</td></tr>
-        <tr><td>Black Hole</td><td>Everything ends up in it sooner or later.</td><td>180</td></tr>
-        <tr><td>Snow Globe</td><td>Shaken, every time.</td><td>180</td></tr>
-        <tr><td>Snowbeast</td><td>Do not wake it. Do not hit it either.</td><td>Beat the Snow Beast</td></tr>
+        <tr><td>Direct hit</td><td>The orb striking an enemy body, as opposed to an explosion, arc or aura. Most on-hit cards read direct hits only.</td></tr>
+        <tr><td>Recall</td><td>Holding right click to drag the orb back. A returning orb does full damage.</td></tr>
+        <tr><td>Combo</td><td>Consecutive hits inside a time window. Drops to zero if the window lapses (to half, once a streak, with Combo's third trait); several cards scale off it.</td></tr>
+        <tr><td>Elite</td><td>A crowned ordinary enemy with boosted stats and a far better drop.</td></tr>
+        <tr><td>Modifier</td><td>A named rule change applied to a single wave, announced by a banner.</td></tr>
+        <tr><td>Special wave</td><td>A wave built from a hand-picked roster instead of the usual weighted table.</td></tr>
+        <tr><td>Starting family</td><td>Picked on the circle before a run. The run starts with one of that family's weakest cards.</td></tr>
+        <tr><td>Utility</td><td>The F-key ability. Unlocked with Runes and picked in the Ritual Circle before a run; you bring one at a time.</td></tr>
+        <tr><td>Stack cap</td><td>How many times a repeatable card can be taken. At the cap it stops being offered.</td></tr>
+        <tr><td>Banish</td><td>Removing a card from the pool for the rest of the run, rather than rerolling the screen.</td></tr>
+        <tr><td>Cover</td><td>A tree between you and a ranged enemy. Its shots die on the first tree they cross (rocks and stumps they fly over), and it will not fire without a clear line.</td></tr>
+        <tr><td>Family</td><td>One of twelve groups every card belongs to. Owning a family's cards makes its other cards likelier, and your two leading families name the build.</td></tr>
+        <tr><td>Trait</td><td>A family's tiers, I, II and III, switched on by owning 3, 5 and 7 different cards of it (2, 4 and 6 for Kinetic; 3, 4 and 7 for Frost and Void). Never bought or picked; a card given up takes its tier with it. Shown in a column on the right of the screen.</td></tr>
+        <tr><td>Curse</td><td>The downside a legendary bought in the Essence Shop comes with, printed on the card. It lasts the rest of the run.</td></tr>
+        <tr><td>Essence</td><td>The Essence Shop's currency, shown top-right with a purple orb: every kill pays by how strong the enemy was, and the Dungeon's chests hold some. Carried over between shops.</td></tr>
+        <tr><td>Transmute</td><td>Sacrificing random cards you own of one rarity, in the Essence Shop, for a choice of one card a rarity higher.</td></tr>
       </tbody>
     </table>
 
     <h2 id="difficulty">Difficulty</h2>
     <p>
-      Picked first at the start of a run, before the place and the starting family, and locked for its duration — changing the
-      menu mid-run cannot rewrite what you are playing. Records store the difficulty alongside the
-      score, because a HARD score and an EASY score are not the same number.
+      You pick it first, before the map and the family, and it stays for the whole run. Records are kept with the difficulty
+      they were set on.
     </p>
     <div class="rows">
       <div class="row" id="diff-easy" style="--stripe:var(--uncommon)" data-hay="easy easy weaker foes, room to breathe, and a deeper bag of rerolls. for learning the orb.">
-        <div class="r-name" data-anchor><span>EASY</span><span class="r-key">easy</span></div>
+        <div class="r-name" data-anchor><span>EASY</span></div>
         <div class="r-desc"><div>Weaker foes, room to breathe, and a deeper bag of rerolls.</div><div class="tot">For learning the orb.</div></div>
         <div class="r-meta"><div class="per">enemy health <span class="tot">-25%</span></div><div class="per">enemy damage <span class="tot">-30%</span></div><div class="per">enemy speed <span class="tot">-5%</span></div><div class="per">boss health, on top <span class="tot">-40%</span></div><div class="per">scaling rate <span class="tot">-30%</span></div><div class="per">spawn interval <span class="tot">+30%</span></div><div class="per">concurrent cap <span class="tot">-25%</span></div>
           <div class="dep">heals 40% of max health between waves</div>
@@ -405,7 +250,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         </div>
       </div>
       <div class="row" id="diff-medium" style="--stripe:var(--rare)" data-hay="medium medium the ritual as it was written. the intended fight. recommended.">
-        <div class="r-name" data-anchor><span>MEDIUM</span><span class="r-key">medium</span></div>
+        <div class="r-name" data-anchor><span>MEDIUM</span></div>
         <div class="r-desc"><div>The ritual as it was written. The intended fight.</div><div class="tot">Recommended.</div></div>
         <div class="r-meta"><div class="per">enemy health <span class="tot">0%</span></div><div class="per">enemy damage <span class="tot">0%</span></div><div class="per">enemy speed <span class="tot">0%</span></div><div class="per">scaling rate <span class="tot">0%</span></div><div class="per">spawn interval <span class="tot">0%</span></div><div class="per">concurrent cap <span class="tot">0%</span></div>
           <div class="dep">heals 33% of max health between waves</div>
@@ -413,7 +258,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         </div>
       </div>
       <div class="row" id="diff-hard" style="--stripe:var(--warn)" data-hay="hard hard they come faster, hit harder, and the wave's respite is thin. some achievements only unlock here.">
-        <div class="r-name" data-anchor><span>HARD</span><span class="r-key">hard</span></div>
+        <div class="r-name" data-anchor><span>HARD</span></div>
         <div class="r-desc"><div>They come faster, hit harder, and the wave's respite is thin.</div><div class="tot">Some achievements only unlock here.</div></div>
         <div class="r-meta"><div class="per">enemy health <span class="tot">+45%</span></div><div class="per">enemy damage <span class="tot">+15%</span></div><div class="per">enemy speed <span class="tot">+8%</span></div><div class="per">scaling rate <span class="tot">+30%</span></div><div class="per">spawn interval <span class="tot">-22%</span></div><div class="per">concurrent cap <span class="tot">+35%</span></div>
           <div class="dep">heals 33% of max health between waves</div>
@@ -421,7 +266,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         </div>
       </div>
       <div class="row" id="diff-nightmare" style="--stripe:var(--epic)" data-hay="nightmare nightmare deadlier foes, bosses sooner, and the good cards hide. for a build that has to be earned.">
-        <div class="r-name" data-anchor><span>NIGHTMARE</span><span class="r-key">nightmare</span></div>
+        <div class="r-name" data-anchor><span>NIGHTMARE</span></div>
         <div class="r-desc"><div>Deadlier foes, bosses sooner, and the good cards hide.</div><div class="tot">For a build that has to be earned.</div></div>
         <div class="r-meta"><div class="per">enemy health <span class="tot">+90%</span></div><div class="per">enemy damage <span class="tot">+70%</span></div><div class="per">enemy speed <span class="tot">+15%</span></div><div class="per">scaling rate <span class="tot">+60%</span></div><div class="per">spawn interval <span class="tot">-38%</span></div><div class="per">concurrent cap <span class="tot">+60%</span></div>
           <div class="dep">heals 33% of max health between waves</div>
@@ -433,13 +278,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </div>
     </div>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

@@ -2,10 +2,7 @@
 
 **→ [thelepr0s.github.io/ricochet-ritual-wiki](https://thelepr0s.github.io/ricochet-ritual-wiki/)**
 
-A wave-survival game about one orb, thrown and recalled. This repository is the reference for it
-and the generator that builds it: every enemy, all 104 upgrade cards, the twelve utility
-abilities, the four starting classes, wave modifiers, designed waves and all 120 achievements
-including the hidden ones.
+The wiki of Ricochet Ritual, a wave-survival game about one orb, and the generator that builds it.
 
 ```
 docs/     the built site — GitHub Pages serves this. Generated; do not edit.
@@ -19,7 +16,7 @@ where it is — `RR_GAME`, or by default a checkout sitting beside this one.
 
 ```sh
 tools/dump.sh          # 1. read the game's definition tables  -> tools/data.json
-tools/portraits.sh     # 2. render the enemy portraits         -> docs/assets/img/
+tools/pictures.sh      # 2. take every picture                 -> docs/assets/img/
 node tools/build.mjs   # 3. generate the pages                 -> docs/
 node tools/check.mjs   #    links, anchors, coverage, assets
 node tools/runtime.mjs #    search, filtering and the theme toggle actually work
@@ -30,7 +27,8 @@ Steps 1 and 2 need [LÖVE](https://love2d.org/) and the game; steps 3–5 need o
 committed `tools/data.json`, which is why CI can rebuild and check this without the game being
 available to it.
 
-Step 2 is only needed when the game's sprites or recolour values changed.
+Step 2 is only needed when something looks different in the game. It runs the game itself, out of sight, for the maps, the
+events, the bosses and the skins; `tools/pictures.sh enemies` (or `places`, `bosses`, `looks`) takes only those.
 
 | Want to change | Edit |
 | --- | --- |
@@ -66,15 +64,13 @@ quietly blanking a column.
 module. The module is that closure's only upvalue. Which AI drives a type is otherwise unknowable
 from the data, and it is the single most useful fact about an enemy.
 
-### Portraits
+### Pictures
 
-Eleven of the eighteen enemies share art with another one — a Brute, a Toadstool and a Sporeling
-are all the same mushroom sheet. What tells them apart in play is a recolour applied at draw time:
-a hue rotation in YIQ, or a multiply tint for the sprites with no chroma to rotate.
+Enemies and companions are whole walk cycles, laid out as strips the page plays, so nobody is caught in one bad frame. They are
+always shown at a whole number of screen pixels to one of their own: anything else squeezes pixel art. Many enemies share a sheet
+and are told apart by a recolour, so `tools/portraits_main.lua` draws them through the game's own shader.
 
-So `tools/portraits_main.lua` renders each frame through *the same shader*, copied character for
-character out of the game. Copying the sprite files would have produced a bestiary in which a
-third of the roster is the same picture repeated.
+`tools/scenes_main.lua` is the game itself with a different `main.lua`: it walks to a good spot on each map and takes a picture.
 
 ### Checks
 
@@ -93,7 +89,7 @@ and does nothing.
 ## Hosting
 
 GitHub Pages, from `docs/` on the default branch. No build step at deploy time and no
-dependencies — plain HTML, one stylesheet, two scripts and eighteen PNGs, about 400 KB.
+dependencies — plain HTML, one stylesheet, two scripts, a font and the pictures, about 2 MB.
 
 `docs/.nojekyll` is committed because Pages otherwise runs Jekyll over the site, which skips files
 beginning with an underscore and can rewrite things it mistakes for templates.

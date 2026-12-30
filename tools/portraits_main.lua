@@ -1,9 +1,9 @@
 -- tools/portraits_main.lua
 --
--- Cut one frame out of each enemy's walk sheet and write it to
--- docs/assets/img/<Type>.png for the bestiary.
+-- Lay each enemy's (and companion's) whole walk cycle out as a strip and write it to
+-- docs/assets/img/enemies/<Type>.png for the bestiary.
 --
---   tools/portraits.sh     (see README.md)
+--   tools/pictures.sh     (see README.md)
 --
 -- ── Why this is not just a file copy ─────────────────────────────────────────
 -- Eleven of the eighteen enemies share art with another one. A Brute, a
@@ -113,14 +113,6 @@ local function imageFromDisk(absPath)
     return img
 end
 
--- Which frame of the walk cycle reads best as a standing portrait. Frame 1 of
--- a run cycle is usually mid-stride with a leg occluding the body; a frame a
--- third of the way in is a cleaner silhouette.
-local function portraitFrame(frames)
-    if frames <= 1 then return 0 end
-    return math.floor(frames / 3)
-end
-
 -- Trim fully transparent margins, so a 128px frame holding a 40px creature
 -- does not publish as mostly empty space.
 local function tightBounds(data)
@@ -141,68 +133,63 @@ local function tightBounds(data)
     return x0, y0, (x1 - x0 + 1), (y1 - y0 + 1)
 end
 
+-- A whole walk cycle, its frames side by side, trimmed to what they cover together: the page
+-- plays it (wiki.css .sprite), so nobody is caught in one bad frame, and shows it at a whole
+-- number of screen pixels to one of its own.
+local META = {}
+local function strip(path, out, n, w, hue, tint, over)
+    local img, err = imageFromDisk(ROOT .. path)
+    if not img then error(err) end
+    img:setFilter("nearest", "nearest")
+    local sw, sh = img:getDimensions()
+    local canvas = love.graphics.newCanvas(sw, sh)
+    love.graphics.setCanvas(canvas); love.graphics.clear(0, 0, 0, 0)
+    if hue then hueShader:send("hue", hue); love.graphics.setShader(hueShader) end
+    if tint then love.graphics.setColor(tint[1], tint[2], tint[3], 1) end
+    love.graphics.draw(img, 0, 0)
+    love.graphics.setShader(); love.graphics.setColor(1, 1, 1, 1)
+    if over then
+        local o = imageFromDisk(ROOT .. over[1])
+        for i = 0, n - 1 do love.graphics.draw(o, i * w + over[2] - o:getWidth() / 2, over[3] - o:getHeight() / 2) end
+    end
+    love.graphics.setCanvas()
+    local data = canvas:newImageData()
+    local x0, y0, x1, y1 = 1e9, 1e9, -1, -1
+    for i = 0, n - 1 do
+        local one = love.image.newImageData(w, sh); one:paste(data, 0, 0, i * w, 0, w, sh)
+        local bx, by, bw, bh = tightBounds(one)
+        x0, y0, x1, y1 = math.min(x0, bx), math.min(y0, by), math.max(x1, bx + bw), math.max(y1, by + bh)
+    end
+    local W, H = x1 - x0, y1 - y0
+    local sheet = love.image.newImageData(W * n, H)
+    for i = 0, n - 1 do sheet:paste(data, i * W, 0, i * w + x0, y0, W, H) end
+    local fh = assert(io.open(OUT .. out .. ".png", "wb"))
+    fh:write(sheet:encode("png"):getString()); fh:close()
+    META[#META + 1] = string.format('  "%s": { "w": %d, "h": %d, "n": %d }', out, W, H, n)
+    say(string.format("%-26s %3dx%-3d x%d", out, W, H, n))
+end
+
 local function build()
     local EnemyTypes = require("Objects/Entities/Enemies/EnemyTypes")
-    love.filesystem.createDirectory("img")
-
     local keys = {}
     for k in pairs(EnemyTypes) do keys[#keys + 1] = k end
     table.sort(keys)
-
-    local written = 0
     for _, key in ipairs(keys) do
         local e = EnemyTypes[key]
-        local anim = (e.animations and e.animations[1]) or {}
-        local walk = anim.walkAnim
+        local walk = e.animations and e.animations[1] and e.animations[1].walkAnim
         if walk and walk.sprite then
-            local img, err = imageFromDisk(ROOT .. walk.sprite)
-            if not img then error(err) end
-            img:setFilter("nearest", "nearest")
-            local sheetW, sheetH = img:getDimensions()
-            local n  = walk.frames or 1
-            local fw = math.floor(sheetW / n)
-            local fi = portraitFrame(n)
-
-            -- Render the single frame, recoloured exactly as the game would.
-            local canvas = love.graphics.newCanvas(fw, sheetH)
-            love.graphics.setCanvas(canvas)
-            love.graphics.clear(0, 0, 0, 0)
-            love.graphics.setBlendMode("alpha")
-
-            if e.hue then
-                hueShader:send("hue", e.hue)
-                love.graphics.setShader(hueShader)
-            end
-            if e.tint then
-                love.graphics.setColor(e.tint[1], e.tint[2], e.tint[3], 1)
-            else
-                love.graphics.setColor(1, 1, 1, 1)
-            end
-            love.graphics.draw(img,
-                love.graphics.newQuad(fi * fw, 0, fw, sheetH, sheetW, sheetH), 0, 0)
-            love.graphics.setShader()
-            love.graphics.setColor(1, 1, 1, 1)
-            love.graphics.setCanvas()
-
-            local data = canvas:newImageData()
-            local bx, by, bw, bh = tightBounds(data)
-            local trimmed = love.image.newImageData(bw, bh)
-            trimmed:paste(data, 0, 0, bx, by, bw, bh)
-
-            local fileData = trimmed:encode("png")
-            local fh = assert(io.open(OUT .. key .. ".png", "wb"))
-            fh:write(fileData:getString())
-            fh:close()
-            written = written + 1
-            say(string.format("%-16s %3dx%-3d  frame %d/%d  %s%s",
-                key, bw, bh, fi + 1, n,
-                e.hue and string.format("hue %.2f", e.hue) or "",
-                e.tint and "tint" or ""))
-        else
-            say("!! no walk sheet: " .. key)
-        end
+            local img = assert(imageFromDisk(ROOT .. walk.sprite))
+            strip(walk.sprite, "enemies/" .. key, walk.frames or 1, math.floor(img:getWidth() / (walk.frames or 1)), e.hue, e.tint)
+        else say("!! no walk sheet: " .. key) end
     end
-    say(written .. " portraits written to " .. OUT)
+    local P = "Sprites/Pets/"
+    strip(P .. "Owl/owl_fly_4.png", "pets/OwlCompanion", 4, assert(imageFromDisk(ROOT .. P .. "Owl/owl_fly_4.png")):getWidth() / 4)
+    strip(P .. "Demon/demon_walk_4.png", "pets/DemonCompanion", 4, 64)
+    strip(P .. "Angel/angel_fly_6.png", "pets/AngelCompanion", 6, 64, nil, nil, { P .. "Angel/angel_halo.png", 33, 13 })
+    strip(P .. "Goat/goat_walk_10.png", "pets/GoatCompanion", 10, 74)
+    strip(P .. "Spider/spider_walk_10.png", "pets/SpiderCompanion", 10, 76)
+    local fh = assert(io.open(PATHS.wiki .. "tools/pictures.json", "wb"))
+    fh:write("{\n" .. table.concat(META, ",\n") .. "\n}\n"); fh:close()
 end
 
 function love.load()

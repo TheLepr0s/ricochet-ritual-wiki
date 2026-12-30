@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Void · Ricochet Ritual</title>
 <meta name="description" content="Gravity, time, pulses, and stepping through space.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,37 +14,38 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="family-void-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html" aria-current="page"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html" aria-current="page">Families</a><div class="toc"><a href="#start">Starting with Void</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#start">Starting with Void</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/ruins.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Void</h1>
       <p>Gravity, time, pulses, and stepping through space.</p>
@@ -53,27 +54,26 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="start">Starting with Void</h2>
     <p>
-      Pick Void on the circle before a run and the run starts with one of these 4, at random — Void's weakest cards that a fresh run can be dealt.
-      See <a href="families.html#start">choosing a family</a>.
+      Pick Void on the circle before a run and the run starts with one of these 4, at random.
     </p>
     <div class="rows">
       <div class="row" id="start-magneticgrip" style="--stripe:var(--uncommon)" data-hay="magnetic grip magneticgrip invisible tether. orb slowly drifts back toward you when idle. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#magneticgrip" style="color:var(--uncommon)">Magnetic Grip</a><span class="r-key">MagneticGrip</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#magneticgrip" style="color:var(--uncommon)">Magnetic Grip</a></div>
         <div class="r-desc">Invisible tether. Orb slowly drifts back toward you when idle.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-pocket" style="--stripe:var(--uncommon)" data-hay="pocket pocket pocketed. if the orb is within 2 m when you blink, it comes with you. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#pocket" style="color:var(--uncommon)">Pocket</a><span class="r-key">Pocket</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#pocket" style="color:var(--uncommon)">Pocket</a></div>
         <div class="r-desc">Pocketed. If the orb is within 2 m when you blink, it comes with you.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-voiddrag" style="--stripe:var(--uncommon)" data-hay="void drag voiddrag heavy space. blinking slows everything within 2 m of where you left and where you land by 40% for 1.5s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#voiddrag" style="color:var(--uncommon)">Void Drag</a><span class="r-key">VoidDrag</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#voiddrag" style="color:var(--uncommon)">Void Drag</a></div>
         <div class="r-desc">Heavy space. Blinking slows everything within 2 m of where you left and where you land by 40% for 1.5s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-wormhole" style="--stripe:var(--uncommon)" data-hay="wormhole wormhole swap. blink while holding recall to trade places with the orb. once every 6s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#wormhole" style="color:var(--uncommon)">Wormhole</a><span class="r-key">Wormhole</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#wormhole" style="color:var(--uncommon)">Wormhole</a></div>
         <div class="r-desc">Swap. Blink while holding recall to trade places with the orb. Once every 6s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
@@ -91,19 +91,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Void cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Wake</b></div>
+              <div class="tier-name"><b>Wake</b></div>
               <div class="tier-desc">Blinking tugs enemies within 2 m of where you left 1 m inward.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="4 Void cards">4</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Undertow</b></div>
+              <div class="tier-name"><b>Undertow</b></div>
               <div class="tier-desc">An orb at rest slowly pulls enemies within 3 m toward it.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Void cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Collapse Point</b></div>
+              <div class="tier-name"><b>Collapse Point</b></div>
               <div class="tier-desc">Your blink leaves a rift where you started. Blink back to it before it fades and everything within 5 m collapses into it for 200% orb damage.</div>
             </div>
           </li></ol>
@@ -130,79 +130,79 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="rows">
       <div class="row" id="magneticgrip" style="--stripe:var(--uncommon)" data-hay="magnetic grip magneticgrip invisible tether. orb slowly drifts back toward you when idle. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#magneticgrip" style="color:var(--uncommon)">Magnetic Grip</a><span class="r-key">MagneticGrip</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#magneticgrip" style="color:var(--uncommon)">Magnetic Grip</a></div>
         <div class="r-desc">Invisible tether. Orb slowly drifts back toward you when idle.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="pocket" style="--stripe:var(--uncommon)" data-hay="pocket pocket pocketed. if the orb is within 2 m when you blink, it comes with you. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#pocket" style="color:var(--uncommon)">Pocket</a><span class="r-key">Pocket</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#pocket" style="color:var(--uncommon)">Pocket</a></div>
         <div class="r-desc">Pocketed. If the orb is within 2 m when you blink, it comes with you.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="voiddrag" style="--stripe:var(--uncommon)" data-hay="void drag voiddrag heavy space. blinking slows everything within 2 m of where you left and where you land by 40% for 1.5s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#voiddrag" style="color:var(--uncommon)">Void Drag</a><span class="r-key">VoidDrag</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#voiddrag" style="color:var(--uncommon)">Void Drag</a></div>
         <div class="r-desc">Heavy space. Blinking slows everything within 2 m of where you left and where you land by 40% for 1.5s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="wormhole" style="--stripe:var(--uncommon)" data-hay="wormhole wormhole swap. blink while holding recall to trade places with the orb. once every 6s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#wormhole" style="color:var(--uncommon)">Wormhole</a><span class="r-key">Wormhole</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#wormhole" style="color:var(--uncommon)">Wormhole</a></div>
         <div class="r-desc">Swap. Blink while holding recall to trade places with the orb. Once every 6s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="implode" style="--stripe:var(--rare)" data-hay="implode implode collapse. an enemy killed by void damage leaves a rift that pulls everything within 2 m toward it for 1s. rare">
-        <div class="r-name" data-anchor><a href="cards.html#implode" style="color:var(--rare)">Implode</a><span class="r-key">Implode</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#implode" style="color:var(--rare)">Implode</a></div>
         <div class="r-desc">Collapse. An enemy killed by void damage leaves a rift that pulls everything within 2 m toward it for 1s.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="riftstep" style="--stripe:var(--rare)" data-hay="rift step riftstep cut through the veil. enemies you pass through mid-blink take 25 damage. grows with the waves. rare">
-        <div class="r-name" data-anchor><a href="cards.html#riftstep" style="color:var(--rare)">Rift Step</a><span class="r-key">RiftStep</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#riftstep" style="color:var(--rare)">Rift Step</a></div>
         <div class="r-desc">Cut through the veil. Enemies you pass through mid-blink take 25 damage. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="temporalrift" style="--stripe:var(--rare)" data-hay="temporal rift temporalrift time distortion. a fast-moving orb crawls nearby enemies to 30% speed and bleeds them while they are stuck. grows with the waves. rare">
-        <div class="r-name" data-anchor><a href="cards.html#temporalrift" style="color:var(--rare)">Temporal Rift</a><span class="r-key">TemporalRift</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#temporalrift" style="color:var(--rare)">Temporal Rift</a></div>
         <div class="r-desc">Time distortion. A fast-moving orb crawls nearby enemies to 30% speed and bleeds them while they are stuck. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="deathnova" style="--stripe:var(--epic)" data-hay="death nova deathnova soul explosion. each kill bursts into a wide void ring dealing 18 damage. grows with the waves. epic">
-        <div class="r-name" data-anchor><a href="cards.html#deathnova" style="color:var(--epic)">Death Nova</a><span class="r-key">DeathNova</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#deathnova" style="color:var(--epic)">Death Nova</a></div>
         <div class="r-desc">Soul explosion. Each kill bursts into a wide void ring dealing 18 damage. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="eventhorizon" style="--stripe:var(--epic)" data-hay="event horizon eventhorizon nothing escapes. your black hole also drags enemy shots into itself and swallows them. epic">
-        <div class="r-name" data-anchor><a href="cards.html#eventhorizon" style="color:var(--epic)">Event Horizon</a><span class="r-key">EventHorizon</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#eventhorizon" style="color:var(--epic)">Event Horizon</a></div>
         <div class="r-desc">Nothing escapes. Your Black Hole also drags enemy shots into itself and swallows them.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="dep">needs <a href="cards.html#blackholecore" style="color:var(--legendary)">Black Hole</a></div></div>
       </div>
       <div class="row" id="rupture" style="--stripe:var(--epic)" data-hay="rupture rupture torn space. blinking detonates for 30 damage at both the place you left and the place you arrive. grows with the waves. epic">
-        <div class="r-name" data-anchor><a href="cards.html#rupture" style="color:var(--epic)">Rupture</a><span class="r-key">Rupture</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#rupture" style="color:var(--epic)">Rupture</a></div>
         <div class="r-desc">Torn space. Blinking detonates for 30 damage at both the place you left and the place you arrive. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="shadowstep" style="--stripe:var(--epic)" data-hay="shadowstep shadowstep gone again. killing an enemy within 1.5s of blinking refunds the blink. epic">
-        <div class="r-name" data-anchor><a href="cards.html#shadowstep" style="color:var(--epic)">Shadowstep</a><span class="r-key">Shadowstep</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#shadowstep" style="color:var(--epic)">Shadowstep</a></div>
         <div class="r-desc">Gone again. Killing an enemy within 1.5s of blinking refunds the blink.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="voidpulse" style="--stripe:var(--epic)" data-hay="void pulse voidpulse rhythmic void energy. orb releases a damage ring every 1.2s. grows with the waves. epic">
-        <div class="r-name" data-anchor><a href="cards.html#voidpulse" style="color:var(--epic)">Void Pulse</a><span class="r-key">VoidPulse</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#voidpulse" style="color:var(--epic)">Void Pulse</a></div>
         <div class="r-desc">Rhythmic void energy. Orb releases a damage ring every 1.2s. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="voidrange" style="--stripe:var(--epic)" data-hay="void reach voidrange expanding void. pulse ring radius +0.4 m on each release. epic">
-        <div class="r-name" data-anchor><a href="cards.html#voidrange" style="color:var(--epic)">Void Reach</a><span class="r-key">VoidRange</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#voidrange" style="color:var(--epic)">Void Reach</a></div>
         <div class="r-desc">Expanding void. Pulse ring radius +0.4 m on each release.</div>
-        <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="tot">stacks (up to 4)</div><div class="dep">needs <a href="cards.html#voidpulse" style="color:var(--epic)">Void Pulse</a></div></div>
+        <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="tot">up to 4 times</div><div class="dep">needs <a href="cards.html#voidpulse" style="color:var(--epic)">Void Pulse</a></div></div>
       </div>
       <div class="row" id="voidfrequency" style="--stripe:var(--epic)" data-hay="void tempo voidfrequency faster pulsing. void ring fires 0.2s sooner each stack. epic">
-        <div class="r-name" data-anchor><a href="cards.html#voidfrequency" style="color:var(--epic)">Void Tempo</a><span class="r-key">VoidFrequency</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#voidfrequency" style="color:var(--epic)">Void Tempo</a></div>
         <div class="r-desc">Faster pulsing. Void ring fires 0.2s sooner each stack.</div>
-        <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="tot">stacks (up to 3)</div><div class="dep">needs <a href="cards.html#voidpulse" style="color:var(--epic)">Void Pulse</a></div></div>
+        <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="tot">up to 3 times</div><div class="dep">needs <a href="cards.html#voidpulse" style="color:var(--epic)">Void Pulse</a></div></div>
       </div>
       <div class="row" id="blackholecore" style="--stripe:var(--legendary)" data-hay="black hole blackholecore event horizon. the orb drags everything within 3 m into itself and grinds what it catches. each stack widens the pull by 1.1 m. the grind grows with the waves. legendary">
-        <div class="r-name" data-anchor><a href="cards.html#blackholecore" style="color:var(--legendary)">Black Hole</a><span class="r-key">BlackHoleCore</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#blackholecore" style="color:var(--legendary)">Black Hole</a></div>
         <div class="r-desc">Event horizon. The orb drags everything within 3 m into itself and grinds what it catches. Each stack widens the pull by 1.1 m. The grind grows with the waves.</div>
-        <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div><div class="tot">stacks (up to 3)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div><div class="tot">up to 3 times</div></div>
       </div>
     </div>
     <div class="empty" id="page-empty" hidden>Nothing matches the current filters.</div>
@@ -217,13 +217,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="family-arcane.html"><img class="fam-ic" src="assets/img/family/arcane.png" alt="">Arcane →</a>
     </p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

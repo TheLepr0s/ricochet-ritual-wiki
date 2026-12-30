@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storm · Ricochet Ritual</title>
 <meta name="description" content="Lightning that arcs from one body to the next.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,37 +14,38 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="family-storm-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html" aria-current="page"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html" aria-current="page">Families</a><div class="toc"><a href="#start">Starting with Storm</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#start">Starting with Storm</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/ruins.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Storm</h1>
       <p>Lightning that arcs from one body to the next.</p>
@@ -53,22 +54,21 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="start">Starting with Storm</h2>
     <p>
-      Pick Storm on the circle before a run and the run starts with one of these 3, at random — Storm's weakest cards that a fresh run can be dealt.
-      See <a href="families.html#start">choosing a family</a>.
+      Pick Storm on the circle before a run and the run starts with one of these 3, at random.
     </p>
     <div class="rows">
       <div class="row" id="start-arcspark" style="--stripe:var(--uncommon)" data-hay="arc spark arcspark static. every direct hit arcs to the nearest other enemy within 2 m for 25% of the hit. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#arcspark" style="color:var(--uncommon)">Arc Spark</a><span class="r-key">ArcSpark</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#arcspark" style="color:var(--uncommon)">Arc Spark</a></div>
         <div class="r-desc">Static. Every direct hit arcs to the nearest other enemy within 2 m for 25% of the hit.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-capacitor" style="--stripe:var(--uncommon)" data-hay="capacitor capacitor stored spark. each wall bounce stores a charge, up to 3. the orb's next enemy hit chains lightning to one more enemy per charge, for half the hit. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#capacitor" style="color:var(--uncommon)">Capacitor</a><span class="r-key">Capacitor</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#capacitor" style="color:var(--uncommon)">Capacitor</a></div>
         <div class="r-desc">Stored spark. Each wall bounce stores a charge, up to 3. The orb's next enemy hit chains lightning to one more enemy per charge, for half the hit.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-thunderhead" style="--stripe:var(--uncommon)" data-hay="thunderhead thunderhead eye of calm. stand still for 1s and lightning strikes the nearest enemy within 6 m every 1.5s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#thunderhead" style="color:var(--uncommon)">Thunderhead</a><span class="r-key">Thunderhead</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#thunderhead" style="color:var(--uncommon)">Thunderhead</a></div>
         <div class="r-desc">Eye of calm. Stand still for 1s and lightning strikes the nearest enemy within 6 m every 1.5s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
@@ -86,19 +86,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Storm cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Long Arc</b></div>
+              <div class="tier-name"><b>Long Arc</b></div>
               <div class="tier-desc">Every lightning chain jumps 1 m farther.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Storm cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Conductor</b></div>
+              <div class="tier-name"><b>Conductor</b></div>
               <div class="tier-desc">An enemy killed by lightning passes it on: the chain jumps from the body to up to 3 more enemies.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Storm cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Seek the Weak</b></div>
+              <div class="tier-name"><b>Seek the Weak</b></div>
               <div class="tier-desc">Chain Lightning jumps to the lowest-health enemies within 6 m, and kills any it leaves under 10% health.</div>
             </div>
           </li></ol>
@@ -125,77 +125,77 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="rows">
       <div class="row" id="arcspark" style="--stripe:var(--uncommon)" data-hay="arc spark arcspark static. every direct hit arcs to the nearest other enemy within 2 m for 25% of the hit. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#arcspark" style="color:var(--uncommon)">Arc Spark</a><span class="r-key">ArcSpark</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#arcspark" style="color:var(--uncommon)">Arc Spark</a></div>
         <div class="r-desc">Static. Every direct hit arcs to the nearest other enemy within 2 m for 25% of the hit.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="capacitor" style="--stripe:var(--uncommon)" data-hay="capacitor capacitor stored spark. each wall bounce stores a charge, up to 3. the orb's next enemy hit chains lightning to one more enemy per charge, for half the hit. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#capacitor" style="color:var(--uncommon)">Capacitor</a><span class="r-key">Capacitor</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#capacitor" style="color:var(--uncommon)">Capacitor</a></div>
         <div class="r-desc">Stored spark. Each wall bounce stores a charge, up to 3. The orb's next enemy hit chains lightning to one more enemy per charge, for half the hit.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="thunderhead" style="--stripe:var(--uncommon)" data-hay="thunderhead thunderhead eye of calm. stand still for 1s and lightning strikes the nearest enemy within 6 m every 1.5s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#thunderhead" style="color:var(--uncommon)">Thunderhead</a><span class="r-key">Thunderhead</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#thunderhead" style="color:var(--uncommon)">Thunderhead</a></div>
         <div class="r-desc">Eye of calm. Stand still for 1s and lightning strikes the nearest enemy within 6 m every 1.5s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="chainlightning" style="--stripe:var(--rare)" data-hay="chain lightning chainlightning arc discharge. every hit chains lightning to up to 3 nearby foes. take it again: +1 jump, +1.5 m reach and +5 arc damage. arc damage grows with the waves. rare">
-        <div class="r-name" data-anchor><a href="cards.html#chainlightning" style="color:var(--rare)">Chain Lightning</a><span class="r-key">ChainLightning</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#chainlightning" style="color:var(--rare)">Chain Lightning</a></div>
         <div class="r-desc">Arc discharge. Every hit chains lightning to up to 3 nearby foes. Take it again: +1 jump, +1.5 m reach and +5 arc damage. Arc damage grows with the waves.</div>
-        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 5)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">up to 5 times</div></div>
       </div>
       <div class="row" id="lightningreflexes" style="--stripe:var(--rare)" data-hay="lightning reflexes lightningreflexes charged legs. every enemy killed by lightning takes 0.3s off your blink cooldown. rare">
-        <div class="r-name" data-anchor><a href="cards.html#lightningreflexes" style="color:var(--rare)">Lightning Reflexes</a><span class="r-key">LightningReflexes</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#lightningreflexes" style="color:var(--rare)">Lightning Reflexes</a></div>
         <div class="r-desc">Charged legs. Every enemy killed by lightning takes 0.3s off your blink cooldown.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="staticcharge" style="--stripe:var(--rare)" data-hay="static charge staticcharge stored current. each throw banks a charge, up to 5. recalling fires one lightning bolt per charge at enemies near the orb; charges with no enemy to strike are kept. rare">
-        <div class="r-name" data-anchor><a href="cards.html#staticcharge" style="color:var(--rare)">Static Charge</a><span class="r-key">StaticCharge</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#staticcharge" style="color:var(--rare)">Static Charge</a></div>
         <div class="r-desc">Stored current. Each throw banks a charge, up to 5. Recalling fires one lightning bolt per charge at enemies near the orb; charges with no enemy to strike are kept.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="staticfield" style="--stripe:var(--rare)" data-hay="static field staticfield live wire. enemies standing close to you take 6 damage twice a second. grows with the waves. rare">
-        <div class="r-name" data-anchor><a href="cards.html#staticfield" style="color:var(--rare)">Static Field</a><span class="r-key">StaticField</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#staticfield" style="color:var(--rare)">Static Field</a></div>
         <div class="r-desc">Live wire. Enemies standing close to you take 6 damage twice a second. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="superconductor" style="--stripe:var(--rare)" data-hay="superconductor superconductor live current. chain lightning arcs now stun everything they touch for 0.6s. rare">
-        <div class="r-name" data-anchor><a href="cards.html#superconductor" style="color:var(--rare)">Superconductor</a><span class="r-key">Superconductor</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#superconductor" style="color:var(--rare)">Superconductor</a></div>
         <div class="r-desc">Live current. Chain Lightning arcs now stun everything they touch for 0.6s.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="dep">needs <a href="cards.html#chainlightning" style="color:var(--rare)">Chain Lightning</a></div></div>
       </div>
       <div class="row" id="thunderclap" style="--stripe:var(--rare)" data-hay="thunderclap thunderclap sonic impact. wall bounces release a shockwave that stuns nearby enemies for 1.2s. rare">
-        <div class="r-name" data-anchor><a href="cards.html#thunderclap" style="color:var(--rare)">Thunderclap</a><span class="r-key">Thunderclap</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#thunderclap" style="color:var(--rare)">Thunderclap</a></div>
         <div class="r-desc">Sonic impact. Wall bounces release a shockwave that stuns nearby enemies for 1.2s.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="groundedorb" style="--stripe:var(--epic)" data-hay="lightning rod groundedorb grounded. an orb at rest strikes every enemy within 3 m with lightning once a second, for 40% of its damage. epic">
-        <div class="r-name" data-anchor><a href="cards.html#groundedorb" style="color:var(--epic)">Lightning Rod</a><span class="r-key">GroundedOrb</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#groundedorb" style="color:var(--epic)">Lightning Rod</a></div>
         <div class="r-desc">Grounded. An orb at rest strikes every enemy within 3 m with lightning once a second, for 40% of its damage.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="seismicimpact" style="--stripe:var(--epic)" data-hay="seismic impact seismicimpact heavy landing. hits faster than 12 m/s send out a shockwave that deals 60% of the hit to everything nearby. epic">
-        <div class="r-name" data-anchor><a href="cards.html#seismicimpact" style="color:var(--epic)">Seismic Impact</a><span class="r-key">SeismicImpact</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#seismicimpact" style="color:var(--epic)">Seismic Impact</a></div>
         <div class="r-desc">Heavy landing. Hits faster than 12 m/s send out a shockwave that deals 60% of the hit to everything nearby.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="stormfront" style="--stripe:var(--epic)" data-hay="storm front stormfront thunder follows. the orb sheds a lightning bolt every 4 m it travels, striking the nearest enemy. epic">
-        <div class="r-name" data-anchor><a href="cards.html#stormfront" style="color:var(--epic)">Storm Front</a><span class="r-key">StormFront</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#stormfront" style="color:var(--epic)">Storm Front</a></div>
         <div class="r-desc">Thunder follows. The orb sheds a lightning bolt every 4 m it travels, striking the nearest enemy.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="tempestheart" style="--stripe:var(--epic)" data-hay="tempest heart tempestheart eye of the storm. every 4th hit calls lightning down on the target, arcing to 3 more enemies for 80% of the hit. epic">
-        <div class="r-name" data-anchor><a href="cards.html#tempestheart" style="color:var(--epic)">Tempest Heart</a><span class="r-key">TempestHeart</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#tempestheart" style="color:var(--epic)">Tempest Heart</a></div>
         <div class="r-desc">Eye of the storm. Every 4th hit calls lightning down on the target, arcing to 3 more enemies for 80% of the hit.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="tether" style="--stripe:var(--epic)" data-hay="tether tether live wire. while recalling, the cord between you and the orb cuts and slows everything it crosses. grows with the waves. epic">
-        <div class="r-name" data-anchor><a href="cards.html#tether" style="color:var(--epic)">Tether</a><span class="r-key">Tether</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#tether" style="color:var(--epic)">Tether</a></div>
         <div class="r-desc">Live wire. While recalling, the cord between you and the orb cuts and slows everything it crosses. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="stormsurge" style="--stripe:var(--legendary)" data-hay="storm surge stormsurge the sky splits. every enemy chain lightning strikes sends its own chain on to 2 more, three generations deep. each arc deals 25% of the first hit, never less than a normal arc, and strikes no enemy twice. legendary">
-        <div class="r-name" data-anchor><a href="cards.html#stormsurge" style="color:var(--legendary)">Storm Surge</a><span class="r-key">StormSurge</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#stormsurge" style="color:var(--legendary)">Storm Surge</a></div>
         <div class="r-desc">The sky splits. Every enemy Chain Lightning strikes sends its own chain on to 2 more, three generations deep. Each arc deals 25% of the first hit, never less than a normal arc, and strikes no enemy twice.</div>
         <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div><div class="dep">needs <a href="cards.html#chainlightning" style="color:var(--rare)">Chain Lightning</a></div></div>
       </div>
@@ -212,13 +212,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="family-void.html"><img class="fam-ic" src="assets/img/family/void.png" alt="">Void →</a>
     </p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

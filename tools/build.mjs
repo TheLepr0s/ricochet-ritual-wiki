@@ -18,7 +18,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
 const DOCS = join(ROOT, "docs");
 
-const D = JSON.parse(readFileSync(join(HERE, "data.json"), "utf8"));
+const D = JSON.parse(readFileSync(join(HERE, "data.json"), "utf8").replaceAll(" -- ", " – "));
+// The walk cycles tools/pictures.sh laid out: { w, h, n } of each.
+const PIC = JSON.parse(readFileSync(join(HERE, "pictures.json"), "utf8"));
 
 /* ── Helpers ─────────────────────────────────────────────────────────── */
 const esc = (s) =>
@@ -37,6 +39,16 @@ const pct = (v, base = 1) => {
   return (n > 0 ? "+" : "") + n + "%";
 };
 
+// A walk cycle, playing (wiki.css .sprite), at `s` screen pixels to one of its own: always a
+// whole number, or pixel art comes out squeezed.
+function sprite(name, label, s = 1) {
+  const p = PIC[name];
+  return `<span class="sprite" role="img" aria-label="${esc(label)}" style="--w:${p.w};--h:${p.h};--n:${p.n};--s:${s};background-image:url(assets/img/${name}.png)"></span>`;
+}
+const enemyName = spaced;
+// How big the game draws one, to the nearest whole pixel.
+const size = (e) => Math.max(1, Math.round(e.scale));
+
 const RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary"];
 const NAME_BY_KEY = Object.fromEntries(D.upgrades.map((u) => [u.k, u.n]));
 
@@ -51,7 +63,7 @@ const PET_LINE = {
   DemonCompanion: (s, c) =>
     `${s.damage} claw damage at wave 1 every ${s.attack_cooldown}s, on enemies within ${metres(c.CHASE_RANGE)} m of you; every swipe rakes everything within ${metres(c.CLEAVE_RADIUS)} m of its target for ${share(c.CLEAVE_MULT)} and curses it: ×${s.curse_mult} damage taken for ${s.curse_duration}s.`,
   AngelCompanion: (s, c) =>
-    `A halo thrown every ${s.cooldown}s at whoever is on the screen, worn for ${s.halo_duration}s. Each calls down a beam of ${s.damage} at wave 1 as it goes on and again every ${s.beat}s, and a haloed enemy hits you ${share(1 - s.humble)} softer.`,
+    `A halo sent every ${s.cooldown}s at whoever is on the screen, worn for ${s.halo_duration}s. Each calls down a beam of ${s.damage} at wave 1 as it goes on and again every ${s.beat}s, and a haloed enemy hits you ${share(1 - s.humble)} softer.`,
   SpiderCompanion: (s, c) =>
     `A bite of ${s.damage} at wave 1 every ${s.cooldown}s, on enemies within ${metres(c.CHASE)} m of you. A bitten enemy keeps ${share(s.slow_mult)} of its speed for ${s.slow}s, a boss ${share(c.BOSS_SLOW)}. It is as fast as you are.`,
   GoatCompanion: (s, c) =>
@@ -79,65 +91,67 @@ const idx = (n, section, page, anchor, key, extra) =>
 /* ── Page shell ──────────────────────────────────────────────────────── */
 // `nav`: the sidebar entry to mark as current, when the page is not in the
 // sidebar itself (a family's page marks Families).
-function page({ file, title, lead, toc = [], body, wide = false, nav: navFile, head = "" }) {
-  const nav = C.NAV.map(
-    (n) =>
-      `<a href="${n.file}"${n.file === (navFile || file) ? ' aria-current="page"' : ""}><em>${n.icon}</em>${esc(n.label)}</a>`
-  ).join("\n        ");
-
+function page({ file, title, lead, toc = [], body, nav: navFile, head = "", banner }) {
+  const current = navFile || file;
   const tocHtml = toc.length
-    ? `<div class="side-head">On this page</div>
-        <div class="toc">${toc.map((t) => `<a href="#${t.id}">${esc(t.label)}</a>`).join("")}</div>`
+    ? `<div class="toc">${toc.map((t) => `<a href="#${t.id}">${esc(t.label)}</a>`).join("")}</div>`
     : "";
+  let group = "";
+  const nav = C.NAV.map((n) => {
+    const label = n.group === group ? "" : `<div class="nav-group">${esc((group = n.group))}</div>`;
+    const here = n.file === current;
+    return `${label}<a href="${n.file}"${here ? ' aria-current="page"' : ""}>${esc(n.label)}</a>${here ? tocHtml : ""}`;
+  }).join("\n      ");
+  const home = file === "index.html";
 
   return `<!DOCTYPE html>
 <html lang="en" data-page="${slug(file)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · ${esc(C.SITE.title)}</title>
-<meta name="description" content="${esc(lead)}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<title>${home ? "Ricochet Ritual wiki" : `${esc(title)} · ${esc(C.SITE.title)}`}</title>
+<meta name="description" content="${esc(lead.replace(/<[^>]+>/g, ""))}">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">${head}
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
 try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
 </script>
 </head>
-<body data-page="${slug(file)}">
+<body data-page="${slug(file)}"${home ? ' class="front"' : ""}>
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>${esc(C.SITE.title)}</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html"${home ? ' aria-current="page"' : ""}>${esc(C.SITE.title)}</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        ${nav}
+      ${nav}
     </nav>
-    ${tocHtml}
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/${banner || C.BANNER[file] || C.BANNER[current]}.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>${esc(title)}</h1>
       <p>${lead}</p>
     </div>
 ${body}
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="${C.SITE.repo}">${esc(C.SITE.repoLabel || "This site on GitHub")}</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="${C.SITE.repo}">${esc(C.SITE.repoLabel || "This site on GitHub")}</a>.
     </footer>
+    </div>
   </main>
 </div>
 
@@ -164,72 +178,122 @@ const EMPTY = `<div class="empty" id="page-empty" hidden>Nothing matches the cur
    Home
    ═══════════════════════════════════════════════════════════════════ */
 function homePage() {
-  const counts = [
-    [D.enemies.length, "enemies"],
-    [D.upgrades.length, "cards"],
-    [D.abilities.length, "abilities"],
-    [D.modifiers.length, "modifiers"],
-    [D.compositions.length, "special waves"],
-    [D.achievements.length, "achievements"],
-    [D.consts.bossRotation.length, "bosses"],
-  ];
+  const groups = [...new Set(C.NAV.map((n) => n.group))];
+  const lineup = D.enemies.filter((e) => !e.x.is_boss).sort((a, b) => a.unlock - b.unlock || a.k.localeCompare(b.k)).slice(0, 12);
+  const body = `    <h2 id="maps">Four places to die in</h2>
+    ${mapTiles()}
 
-  const tiles = C.NAV.filter((n) => n.file !== "index.html")
-    .map((n) => {
-      const blurb = {
-        "guide.html": "Controls, the run loop, and what the orb actually does.",
-        "coop.html": `Up to ${D.coop.max} wizards: party links, how a party scales the waves, and the revive shrines.`,
-        "bestiary.html": "Every enemy, what drives it, and when it starts appearing.",
-        "bosses.html": "Every place's boss, attack by attack.",
-        "families.html": "The twelve families: the one you start with, their traits, and every card in each.",
-        "builds.html": "Build names, curses, and the Essence Shop.",
-        "cards.html": `All ${D.upgrades.length} upgrade cards, with stack caps, prerequisites and exclusions.`,
-        "abilities.html": "The twelve F-key abilities, and how they measured against each other.",
-        "waves.html": "Difficulty, modifiers, special waves, elites and the boss rotation.",
-        "achievements.html": `All ${D.achievements.length}, including the hidden ones.`,
-        "systems.html": "Damage, drops, score and sound — how the machinery fits together.",
-      }[n.file];
-      return `<a class="tile" href="${n.file}"><b>${n.icon} ${esc(n.label)}</b><span>${esc(blurb)}</span></a>`;
-    })
-    .join("\n      ");
-
-  const loop = C.LOOP.map((l) => `<h3>${esc(l.h)}</h3>\n    <p>${l.p}</p>`).join("\n    ");
-
-  const body = `    <div class="counts">
-      ${counts.map(([n, l]) => `<div class="count"><b>${n}</b><span>${esc(l)}</span></div>`).join("\n      ")}
+    <h2 id="contents">What is in here</h2>
+    <div class="contents">
+      ${groups.map((g) => `<section><h3>${esc(g)}</h3><dl>${C.NAV.filter((n) => n.group === g)
+        .map((n) => `<dt><a href="${n.file}">${esc(n.label)}</a></dt><dd>${esc(n.d)}</dd>`).join("")}</dl></section>`).join("\n      ")}
     </div>
 
-    <div class="tiles">
-      ${tiles}
+    <h2 id="what">How a run goes</h2>
+    ${C.LOOP.map((l) => `<h3>${esc(l.h)}</h3>\n    <p>${l.p}</p>`).join("\n    ")}
+
+    <h2 id="horde">Who you will meet first</h2>
+    <div class="lineup">
+      ${lineup.map(lineupLink).join("\n      ")}
     </div>
-
-    <h2 id="what">What the game is</h2>
-    ${loop}
-
-    <div class="note">
-      <b>This wiki is generated, not written.</b> Every stat, cost, cooldown, weight, cap and
-      prerequisite on these pages is dumped out of the game's own definition tables by a script in
-      the repository. The prose around them is hand-written; the numbers never are. If a number
-      here is wrong, the game is wrong.
-    </div>
-
-    <h2 id="glossary">Glossary</h2>
-    <table>
-      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-      <tbody>
-        ${C.GLOSSARY.map((g) => `<tr><td>${esc(g.t)}</td><td>${esc(g.d)}</td></tr>`).join("\n        ")}
-      </tbody>
-    </table>`;
-
+    <p><a href="bestiary.html">All ${D.enemies.length} enemies and bosses</a></p>`;
   return page({
     file: "index.html",
     title: "Ricochet Ritual",
-    lead: esc(C.SITE.tagline) + " You get one orb. Everything else is a consequence of that.",
-    toc: [
-      { id: "what", label: "What the game is" },
-      { id: "glossary", label: "Glossary" },
-    ],
+    lead: "You are a wizard with one orb. Throw it at the horde, pull it back through them, and see how many waves you last.",
     body,
+  });
+}
+const lineupLink = (e) => `<a href="bestiary.html#${slug(e.k)}">${sprite("enemies/" + e.k, enemyName(e.k), size(e))}${esc(enemyName(e.k))}</a>`;
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Maps
+   ═══════════════════════════════════════════════════════════════════ */
+const placeName = (q) => q.n.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+function mapTiles() {
+  return `<div class="maps">
+      ${D.places.map((q) => `<a href="maps.html#place-${slug(q.id)}"><img src="assets/img/maps/${q.id}.png" width="1200" height="640" alt="${esc(placeName(q))}" loading="lazy"><b>${esc(placeName(q))}</b><span>${esc(q.d)}</span></a>`).join("\n      ")}
+    </div>`;
+}
+function mapsPage() {
+  const G = D.consts.ground;
+  // What each has that the others do not.
+  const DANGER = {
+    forest: "Nothing on the ground hurts you here. There are plenty of trees, which stop enemy shots, and your orb.",
+    graveyard: "On ice you slide, and the faster you walk the further. The orb slides further too.",
+    ruins: `Lava takes ${G.lavaHurt} health every ${G.lavaEvery} seconds you stand in it, and drags at the orb while it rolls. A pillar with a glowing band throws the orb back ${Math.round((G.bounce - 1) * 100)}% faster than it hit.`,
+    dungeon: `Spikes come up through every iron grate at once, every ${+G.spikeBeat.toFixed(1)} seconds, for ${G.spikeHurt} damage. Their tips show ${G.spikeWarn} seconds before. Some rooms have a chest: hit it with the orb and it breaks open for at least ${D.consts.chest.least} essence.`,
+  };
+  const sections = D.places.map((q) => {
+    idx(placeName(q), "Maps", "maps.html", `place-${slug(q.id)}`, q.id, q.d);
+    const v = D.events.find((x) => x.place === q.id);
+    if (v) idx(v.n, "Map event", "maps.html", `event-${slug(v.id)}`, v.id, v.d);
+    const swaps = Object.entries(q.swap || {}).map(([a, b]) => `<a href="bestiary.html#${slug(b)}">${esc(spaced(b))}s</a> come instead of ${esc(spaced(a))}s`);
+    const more = (q.favor || []).map((k) => (q.swap || {})[k] || k).map((k) => `<a href="bestiary.html#${slug(k)}">${esc(spaced(k))}</a>`);
+    return `    <h2 id="place-${slug(q.id)}">${esc(placeName(q))}</h2>
+    <figure><img src="assets/img/maps/${q.id}.png" width="1200" height="640" alt="A fight in ${esc(placeName(q))}" loading="lazy"></figure>
+    <p>${esc(q.d)}</p>
+    <table>
+      <tbody>
+        <tr><td>How to open it</td><td>${esc(q.opens || "Open from the start.")}</td></tr>
+        <tr><td>The ground</td><td>${DANGER[q.id]}</td></tr>
+        <tr><td>Boss</td><td><a href="bosses.html#${slug(q.boss)}">${esc(spaced(q.boss))}</a></td></tr>
+        <tr><td>Enemies</td><td>${[swaps.join(". "), more.length ? `More often here: ${more.join(", ")}` : swaps.length ? "" : "Everything, equally often"].filter(Boolean).join(". ")}.</td></tr>
+        <tr><td>Event</td><td>${v ? `<a href="#event-${slug(v.id)}">${esc(placeName(v))}</a>` : "None. The forest leaves you alone."}</td></tr>
+      </tbody>
+    </table>${v ? `
+    <h3 id="event-${slug(v.id)}">Event: ${esc(placeName(v))}</h3>
+    <p>${C.PLACE_EVENT[v.id](v)}</p>
+    <figure><img src="assets/img/maps/event-${v.id}.png" width="1200" height="640" alt="${esc(placeName(v))}" loading="lazy"></figure>` : ""}`;
+  }).join("\n\n");
+  const body = `    <p>
+      You pick a map after the difficulty. Beating a map's boss for the first time opens the next one, and every map
+      keeps its own best wave and score. No two runs are laid out the same.
+    </p>
+    <p>
+      Every map but the forest has one event. It fills a whole wave: the first on wave ${D.consts.eventEvery}, then every
+      ${D.consts.eventEvery}th wave that is not a boss's. An event wave is worth ×${D.events[0].score} score. Lava and spikes hurt
+      walking enemies too, but not bosses or anything that floats.
+    </p>
+
+${sections}`;
+  return page({
+    file: "maps.html", title: "Maps",
+    lead: "Four places, each with its own ground, its own boss and its own way of getting you killed.",
+    toc: D.places.map((q) => ({ id: `place-${slug(q.id)}`, label: placeName(q) })), body,
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Skins
+   ═══════════════════════════════════════════════════════════════════ */
+function skinsPage() {
+  const price = (s) => s.beat ? `Beat the ${esc(spaced(s.beat))}` : `${s.cost} Runes`;
+  for (const [w, list] of [["Wizard skin", D.skins.wizard], ["Orb skin", D.skins.orb]])
+    for (const s of list) idx(s.n, w, "skins.html", `${w === "Orb skin" ? "orb" : "skin"}-${slug(s.id)}`, s.id, s.d);
+  const wizards = D.skins.wizard.map((s) => `<div class="look" id="skin-${slug(s.id)}"><div class="stage"><img src="assets/img/skins/${s.id}.png" width="128" height="184" alt="" loading="lazy"></div><b>${esc(s.n)}</b>${esc(s.d)} <span class="cost">${price(s)}</span></div>`).join("\n      ");
+  const orbs = D.skins.orb.map((s) => {
+    const file = readFileSync(join(DOCS, "assets", "img", "orbs", s.id + ".png"));
+    const n = file.readUInt32BE(16) / 40;                    // a PNG's width is at byte 16; a frame is 40 across
+    return `<div class="look orb" id="orb-${slug(s.id)}"><div class="stage"><span class="sprite" style="--w:40;--h:40;--n:${n};--s:2;background-image:url(assets/img/orbs/${s.id}.png)"></span></div><b>${esc(s.n)}</b>${esc(s.d)} <span class="cost">${price(s)}</span></div>`;
+  }).join("\n      ");
+  const body = `    <p>
+      The SHOP sign on the main menu sells these for Runes, which every finished run pays. A skin only changes how you look. You
+      wear them when you play alone; in co-op everyone picks a colour in the lobby.
+    </p>
+    <h2 id="wizards">Wizards</h2>
+    <p>A plain robe colour costs ${D.skins.robe} Runes. Some skins bring an orb of their own, unless you pick another.</p>
+    <div class="looks">
+      ${wizards}
+    </div>
+    <h2 id="orbs">Orbs</h2>
+    <p>A plain orb colour costs ${D.skins.dye} Runes. The Skull talks to you, and the Snowbeast gets angry when you hit it.</p>
+    <div class="looks">
+      ${orbs}
+    </div>`;
+  return page({
+    file: "skins.html", title: "Skins", lead: `${D.skins.wizard.length} wizards and ${D.skins.orb.length} orbs. Two of them a boss has to give you.`,
+    toc: [{ id: "wizards", label: "Wizards" }, { id: "orbs", label: "Orbs" }], body,
   });
 }
 
@@ -262,7 +326,7 @@ function guidePage() {
       return `<div class="row" id="diff-${slug(d.id)}" style="--stripe:var(--${
         d.id === "easy" ? "uncommon" : d.id === "hard" ? "warn" : d.id === "nightmare" ? "epic" : "rare"
       })" data-hay="${hay(d.id, d.n, d.d, d.tag)}">
-        <div class="r-name" data-anchor><span>${esc(d.n)}</span><span class="r-key">${esc(d.id)}</span></div>
+        <div class="r-name" data-anchor><span>${esc(d.n)}</span></div>
         <div class="r-desc"><div>${esc(d.d)}</div><div class="tot">${esc(d.tag)}</div></div>
         <div class="r-meta">${cells}
           <div class="dep">heals ${Math.round(d.healFrac * 100)}%${
@@ -280,9 +344,6 @@ function guidePage() {
     })
     .join("\n      ");
 
-  for (const q of D.places) idx(q.n, "Place", "guide.html", `place-${slug(q.id)}`, q.id, q.d);
-  for (const v of D.events) idx(v.n, "Place event", "guide.html", `event-${slug(v.id)}`, v.id, v.d);
-  idx("Skins", "System", "guide.html", "skins", "skins shop wizard orb looks", "Every wizard and orb skin and what it costs.");
   idx("Runes and the Ritual Circle", "System", "guide.html", "runes", "runes", "What a finished run pays, and what it buys.");
   for (const d of D.difficulties) idx(d.n, "Difficulty", "guide.html", `diff-${slug(d.id)}`, d.id, d.d);
 
@@ -297,7 +358,10 @@ function guidePage() {
     <h2 id="loop">The run</h2>
     ${C.LOOP.map((l) => `<h3>${esc(l.h)}</h3>\n    <p>${l.p}</p>`).join("\n    ")}
 
-    <h2 id="upgrades">The upgrade screen</h2>
+    <h2 id="know">Good to know</h2>
+    ${C.GOOD_TO_KNOW.map((l) => `<h3>${esc(l.h)}</h3>\n    <p>${l.p}</p>`).join("\n    ")}
+
+    <h2 id="upgrades">Picking a card</h2>
     <p>
       Clearing a wave opens it. You are dealt three cards and take <b>one</b>.
       <a href="abilities.html">Utility abilities</a> are never in it: you pick one in the
@@ -307,15 +371,12 @@ function guidePage() {
       <a href="families.html">families</a> you already own, and a legendary bought in the shop carries a curse.
     </p>
     <p>
-      <b>Rerolls</b> redraw the screen; <b>banishes</b> remove a card from the pool for the rest of
-      the run. Both accumulate on a timer rather than being spent currency: you gain a reroll every
-      <b>${u.REROLL_EVERY_WAVES}</b> waves and a banish every <b>${u.BANISH_EVERY_WAVES}</b>,
-      capped at <b>${u.REROLL_CAP}</b> and <b>${u.BANISH_CAP}</b>. A bad screen late in a run is
-      therefore a much smaller disaster than a bad screen early, which is the intent — the early
-      screens are where a build is decided.
+      A <b>reroll</b> deals three new cards, and a <b>banish</b> removes a card for the rest of the run. You get a reroll every
+      <b>${u.REROLL_EVERY_WAVES}</b> waves and a banish every <b>${u.BANISH_EVERY_WAVES}</b>, and can save up
+      <b>${u.REROLL_CAP}</b> and <b>${u.BANISH_CAP}</b>.
     </p>
     <p>
-      Rarity is a draw weight, not a power ranking. A card is offered in proportion to it:
+      A rarer card is not always a stronger one. It just turns up less often:
       ${RARITY_ORDER.map((r) => `<code>${r} ${D.consts.rarityWeight[r]}</code>`).join(" · ")}.
       Cards at their stack cap, cards whose prerequisite you do not own, and cards that conflict
       with something you already took are all removed from the draw rather than offered and
@@ -324,9 +385,7 @@ function guidePage() {
 
     <h2 id="drops">Staying alive</h2>
     <p>
-      Bodies drop hearts, and the chance depends on how badly you need one — it reads your health
-      <b>fraction</b>, so the field stays clean while you are healthy and starts paying out when
-      you are not.
+      Enemies drop hearts, and the less health you have, the more often they do.
     </p>
     <table>
       <thead><tr><th>When</th><th>Chance</th><th></th></tr></thead>
@@ -344,38 +403,11 @@ function guidePage() {
     </p>
     <div class="note">${C.DROP_NOTE}</div>
 
-    <h2 id="places">Places</h2>
+    <h2 id="places">Where you play</h2>
     <p>
-      A run happens in one of <b>${D.places.length}</b> places, picked after the difficulty. Each has its own boss, and
-      beating it for the first time opens the next place. Each keeps its own best wave and score.
+      A run happens on one of <b>${D.places.length}</b> <a href="maps.html">maps</a>, picked after the difficulty. Beating a
+      map's boss opens the next.
     </p>
-    <table>
-      <thead><tr><th>Place</th><th>What is different</th><th>Boss</th><th>Opens</th><th>Comes more often</th></tr></thead>
-      <tbody>
-        ${D.places.map((q) => `<tr id="place-${slug(q.id)}"><td>${esc(q.n)}</td><td>${esc(q.d)}${Object.entries(q.swap || {}).map(([a, b]) => ` ${esc(spaced(b))}s come instead of ${esc(spaced(a))}s.`).join("")}</td><td><a href="bosses.html#${slug(q.boss)}">${esc(spaced(q.boss))}</a></td><td>${esc(q.opens || "From the start.")}</td><td>${esc((q.favor || []).map((k) => spaced((q.swap || {})[k] || k)).join(", ") || "Everything alike")}</td></tr>`).join("\n        ")}
-      </tbody>
-    </table>
-    <p class="tot">
-      Lava takes ${D.consts.ground.lavaHurt} health every ${D.consts.ground.lavaEvery}s you stand in it, whether or not you were just hit, and drags at the orb while it
-      rolls. The Dungeon's spikes come up through every grate at once, every ${+D.consts.ground.spikeBeat.toFixed(1)}s, for
-      ${D.consts.ground.spikeHurt}; their tips show ${D.consts.ground.spikeWarn}s before. Both hurt walking enemies too, but not bosses or
-      anything that floats. On ice, the faster you walk the further you slide. A ruin pillar with a glowing band throws
-      the orb back ${Math.round((D.consts.ground.bounce - 1) * 100)}% faster than it hit. The Dungeon has chests about: an
-      orb that hits one breaks it open for essence, at least ${D.consts.chest.least}, and more as the waves go on.
-    </p>
-
-    <h2 id="events">Place events</h2>
-    <p>
-      The forest leaves you alone. Every other place has one event of its own, for a whole wave: the first on wave
-      <b>${D.consts.eventEvery}</b>, then every ${D.consts.eventEvery}th wave that is not a boss's. Nothing else twists that wave,
-      and it is worth ×${D.events[0].score} score.
-    </p>
-    <table>
-      <thead><tr><th>Event</th><th>Where</th><th>What happens</th></tr></thead>
-      <tbody>
-        ${D.events.map((v) => `<tr id="event-${slug(v.id)}"><td><b>${esc(v.n)}</b></td><td>${esc(D.places.find((q) => q.id === v.place).n)}</td><td>${C.PLACE_EVENT[v.id](v)}</td></tr>`).join("\n        ")}
-      </tbody>
-    </table>
 
     <h2 id="runes">Runes and the Ritual Circle</h2>
     <p>
@@ -398,26 +430,17 @@ function guidePage() {
       </tbody>
     </table>
 
-    <h2 id="skins">The shop: skins</h2>
-    <p>
-      The SHOP sign on the main menu sells looks for Runes, cheapest first: skins for the wizard and skins for the orb. They change how
-      you look, never how strong you are. A plain robe colour is ${D.skins.robe} Runes and a plain orb colour ${D.skins.dye}. The two at the
-      bottom are not for sale: a boss gives them the first time you beat it. Skins are for runs you play alone; in a party
-      everyone picks a colour in the lobby.
-    </p>
-    ${["wizard", "orb"].map((w) => `<h3>${w === "wizard" ? "Wizard skins" : "Orb skins"}</h3>
+    <h2 id="glossary">Words the game uses</h2>
     <table>
-      <thead><tr><th>Skin</th><th></th><th>Runes</th></tr></thead>
       <tbody>
-        ${D.skins[w].map((s) => `<tr><td>${esc(s.n)}</td><td>${esc(s.d)}</td><td>${s.beat ? `Beat the ${esc(spaced(s.beat))}` : s.cost}</td></tr>`).join("\n        ")}
+        ${C.GLOSSARY.map((g) => `<tr><td>${esc(g.t)}</td><td>${esc(g.d)}</td></tr>`).join("\n        ")}
       </tbody>
-    </table>`).join("\n    ")}
+    </table>
 
     <h2 id="difficulty">Difficulty</h2>
     <p>
-      Picked first at the start of a run, before the place and the starting family, and locked for its duration — changing the
-      menu mid-run cannot rewrite what you are playing. Records store the difficulty alongside the
-      score, because a HARD score and an EASY score are not the same number.
+      You pick it first, before the map and the family, and it stays for the whole run. Records are kept with the difficulty
+      they were set on.
     </p>
     <div class="rows">
       ${diffs}
@@ -426,16 +449,16 @@ function guidePage() {
   return page({
     file: "guide.html",
     title: "How to play",
-    lead: "One orb, thrown and recalled. Everything below follows from that.",
+    lead: "Throw the orb, pull it back, stay alive. The rest is detail, and it is all here.",
     toc: [
       { id: "controls", label: "Controls" },
       { id: "loop", label: "The run" },
-      { id: "upgrades", label: "The upgrade screen" },
+      { id: "know", label: "Good to know" },
+      { id: "upgrades", label: "Picking a card" },
       { id: "drops", label: "Staying alive" },
-      { id: "places", label: "Places" },
-      { id: "events", label: "Place events" },
+      { id: "places", label: "Where you play" },
       { id: "runes", label: "Runes" },
-      { id: "skins", label: "The shop: skins" },
+      { id: "glossary", label: "Words the game uses" },
       { id: "difficulty", label: "Difficulty" },
     ],
     body,
@@ -449,77 +472,43 @@ function bestiaryPage() {
   const ordinary = D.enemies.filter((e) => !e.x.is_boss).sort((a, b) => (a.unlock ?? 99) - (b.unlock ?? 99) || a.k.localeCompare(b.k));
   const bosses = D.enemies.filter((e) => e.x.is_boss);
 
-  // Which types share a sheet, so a recoloured variant can say so.
-  const bySheet = {};
-  for (const e of D.enemies) {
-    if (!e.sheet) continue;
-    (bySheet[e.sheet] ||= []).push(e.k);
-  }
-
   function beast(e) {
-    const ai = C.AI[e.ai] || { label: e.ai || "—", tone: "common", p: "" };
-    const stats = [];
-    stats.push(`<span class="stat">HP <b>${e.hp}</b></span>`);
-    if (e.ess) stats.push(`<span class="stat">essence <b>${e.ess[0]}–${e.ess[1]}</b></span>`);
-    stats.push(`<span class="stat">speed <b>${e.spd}</b></span>`);
-    if (e.dmg) stats.push(`<span class="stat">damage <b>${e.dmg}</b></span>`);
-    if (e.range) stats.push(`<span class="stat">range <b>${e.range}</b></span>`);
-    if (e.br) stats.push(`<span class="stat">blast <b>${e.br}</b> for <b>${e.bd}</b></span>`);
-    if (e.proj) stats.push(`<span class="stat">fires <b>${esc(e.proj)}</b></span>`);
-    if (e.unlock) stats.push(`<span class="stat">from wave <b>${e.unlock}</b></span>`);
-    if (e.weight) stats.push(`<span class="stat">weight <b>${e.weight}</b></span>`);
-    if (e.cap) stats.push(`<span class="stat">max <b>${e.cap}</b> alive</span>`);
-    stats.push(`<span class="stat">hitbox <b>${e.rx}×${e.ry}</b></span>`);
-
-    // A shared sheet means one of these is the original and the rest are
-    // recolours of it, so each side says which it is.
-    const isRecolour = !!(e.hue || e.tint);
-    const shares = (bySheet[e.sheet] || []).filter((k) => k !== e.k);
-    const how = e.tint ? "a colour tint" : "a hue rotation";
-    const shareLine = !shares.length
-      ? ""
-      : isRecolour
-      ? `<p class="tot">A recolour of ${shares
-          .filter((k) => !ENEMY_BY_KEY[k].hue && !ENEMY_BY_KEY[k].tint)
-          .map((k) => `<a href="#${slug(k)}">${esc(k)}</a>`)
-          .join(", ") || "the shared sheet"}'s art, told apart by ${how}.</p>`
-      : `<p class="tot">The original art. ${shares
-          .map((k) => `<a href="#${slug(k)}">${esc(k)}</a>`)
-          .join(", ")} ${shares.length > 1 ? "are recolours" : "is a recolour"} of it.</p>`;
-
-    const extra = C.ENEMY_EXTRA[e.k] ? `<p class="tot">${C.ENEMY_EXTRA[e.k]}</p>` : "";
-    const bossLink = e.x.is_boss ? ` <a href="bosses.html#${slug(e.k)}" class="tot">full fight →</a>` : "";
-
-    return `<div class="beast" id="${slug(e.k)}" style="--stripe:var(--${ai.tone})"
-        data-hay="${hay(e.k, ai.label, C.ENEMY_NOTE[e.k], e.proj, "wave " + e.unlock)}"
-        data-boss="${e.x.is_boss ? 1 : 0}" data-ranged="${e.range >= 200 ? 1 : 0}"
-        data-variant="${isRecolour ? 1 : 0}">
-        <div class="portrait"><img src="assets/img/${esc(e.k)}.png" alt="${esc(e.k)}" loading="lazy" width="82"></div>
-        <div class="beast-body">
-          <div class="beast-head" data-anchor>
-            <h3>${esc(e.x.boss_name || e.k)}</h3>
-            <span class="badge">${esc(ai.label)}</span>
-            ${e.x.boss_name ? `<span class="badge plain">${esc(e.k)}</span>` : ""}
-            ${bossLink}
-          </div>
-          <p>${esc(C.ENEMY_NOTE[e.k] || "")}</p>
-          <div class="statline">${stats.join("")}</div>
-          ${shareLine}${extra}
+    const ai = C.AI[e.ai] || { label: "", tone: "common", p: "" };
+    const facts = [["Health", e.hp]];
+    if (e.dmg) facts.push(["Damage", e.dmg]);
+    if (e.bd) facts.push(["Blast", `${e.bd}, ${metres(e.br)} m around it`]);
+    facts.push(["Speed", `${metres(e.spd)} m/s`]);
+    if (e.range >= 200) facts.push(["Reach", `${metres(e.range)} m`]);
+    if (e.unlock) facts.push(["First seen", `wave ${e.unlock}`]);
+    if (e.ess) facts.push(["Essence", `${e.ess[0]} to ${e.ess[1]}`]);
+    if (e.cap) facts.push(["At once", `${e.cap} at most`]);
+    const p = PIC["enemies/" + e.k];
+    const extra = C.ENEMY_EXTRA[e.k] ? `<p>${C.ENEMY_EXTRA[e.k]}</p>` : "";
+    const wide = p.w > 160;
+    return `<div class="beast" id="${slug(e.k)}"${wide ? ' style="grid-template-columns:276px 1fr"' : ""}
+        data-hay="${hay(e.k, enemyName(e.k), ai.label, C.ENEMY_NOTE[e.k], "wave " + e.unlock)}"
+        data-boss="${e.x.is_boss ? 1 : 0}" data-ranged="${e.range >= 200 ? 1 : 0}">
+        <div class="portrait">${sprite("enemies/" + e.k, enemyName(e.k), p.w * 2 <= 160 ? 2 : 1)}</div>
+        <div>
+          <h3 data-anchor><span>${esc(enemyName(e.k))}</span></h3>
+          <p class="kind">${ai.label === enemyName(e.k) || e.x.is_boss ? "" : esc(ai.label)}${e.x.is_boss ? `<a href="bosses.html#${slug(e.k)}">The whole fight</a>` : ""}</p>
+          <p>${esc(C.ENEMY_NOTE[e.k] || "")}</p>${extra}
+          <div class="facts">${facts.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
         </div>
       </div>`;
   }
 
   for (const e of D.enemies) {
-    idx(e.x.boss_name || e.k, "Bestiary", "bestiary.html", slug(e.k), e.k, C.ENEMY_NOTE[e.k]);
+    idx(e.x.boss_name || enemyName(e.k), "Enemies", "bestiary.html", slug(e.k), e.k, C.ENEMY_NOTE[e.k]);
   }
 
   const aiUsed = [...new Set(D.enemies.map((e) => e.ai))].filter((a) => C.AI[a]);
   const aiRows = aiUsed
     .map((a) => {
       const c = C.AI[a];
-      const members = D.enemies.filter((e) => e.ai === a).map((e) => `<a href="#${slug(e.k)}">${esc(e.k)}</a>`);
+      const members = D.enemies.filter((e) => e.ai === a).map((e) => `<a href="#${slug(e.k)}">${esc(enemyName(e.k))}</a>`);
       return `<div class="row" id="ai-${slug(a)}" style="--stripe:var(--${c.tone})" data-hay="${hay(a, c.label, c.p)}">
-        <div class="r-name" data-anchor><span>${esc(c.label)}</span><span class="r-key">${esc(a)}</span></div>
+        <div class="r-name" data-anchor><span>${esc(c.label)}</span></div>
         <div class="r-desc">${c.p}</div>
         <div class="r-meta"><div class="per">${members.join(", ")}</div></div>
       </div>`;
@@ -536,32 +525,26 @@ function bestiaryPage() {
   const body = `    ${toolbar("Filter enemies…", [
       { attr: "boss", label: "bosses" },
       { attr: "ranged", label: "ranged" },
-      { attr: "variant", label: "recolours" },
     ])}
 
-    <h2 id="roster">The roster</h2>
-    <p>
-      Ordered by the wave they start appearing on. <b>Weight</b> is how often a type is drawn once
-      it has unlocked, relative to everything else eligible — the behaviour enemies are deliberately
-      rare, because a wave that is half Frogs is not six times as interesting as a wave with one
-      in it.
-    </p>
+    <div class="lineup">
+      ${ordinary.map(lineupLink).join("\n      ")}
+    </div>
+
+    <h2 id="roster">One by one</h2>
+    <p>In the order they start showing up. The numbers are for wave 1 on normal; everything gets tougher as the waves go on.</p>
     <div class="rows">
       ${ordinary.map(beast).join("\n      ")}
     </div>
 
     <h2 id="bosses">Bosses</h2>
-    <p>Exempt from wave modifiers' health multipliers, and never elite. <a href="bosses.html">The fights in full →</a></p>
+    <p><a href="bosses.html">Every attack of theirs</a> has a page of its own.</p>
     <div class="rows">
       ${bosses.map(beast).join("\n      ")}
     </div>
 
-    <h2 id="behaviour">Behaviour classes</h2>
-    <p>
-      What actually drives each type. Several enemies share a class and differ only in their stat
-      block — a Nosferatu is a Vampire with different numbers — and that is the cheap half of the
-      roster. The rest have their own code.
-    </p>
+    <h2 id="behaviour">How each kind fights</h2>
+    <p>Some enemies share the same way of fighting and only differ in their numbers.</p>
     <div class="rows">
       ${aiRows}
     </div>
@@ -569,12 +552,12 @@ function bestiaryPage() {
 
   return page({
     file: "bestiary.html",
-    title: "Bestiary",
-    lead: `All ${D.enemies.length} enemy types, with the AI that drives each one. Portraits are rendered through the game's own recolour shader, so a variant looks here exactly as it does in play.`,
+    title: "Enemies",
+    lead: `${ordinary.length} kinds of enemy and ${bosses.length} bosses, standing here about as big as they are next to each other.`,
     toc: [
-      { id: "roster", label: "The roster" },
+      { id: "roster", label: "One by one" },
       { id: "bosses", label: "Bosses" },
-      { id: "behaviour", label: "Behaviour classes" },
+      { id: "behaviour", label: "How each kind fights" },
     ],
     body,
   });
@@ -594,26 +577,12 @@ function bossesPage() {
       const b = C.BOSSES[key];
       if (!e || !b) return "";
       idx(e.x.boss_name || key, "Bosses", "bosses.html", slug(key), key, b.lead);
-      const stats = [
-        `<span class="stat">base HP <b>${e.hp}</b></span>`,
-        e.ess ? `<span class="stat">essence <b>${e.ess[0]}–${e.ess[1]}</b></span>` : "",
-        `<span class="stat">speed <b>${e.spd}</b></span>`,
-        `<span class="stat">contact <b>${e.dmg}</b></span>`,
-        `<span class="stat">hitbox <b>${e.rx}×${e.ry}</b></span>`,
-        `<span class="stat">scale <b>×${e.scale}</b></span>`,
-      ].join("");
-      return `    <h2 id="${slug(key)}">${esc(e.x.boss_name || key)}</h2>
-    <div class="beast" style="--stripe:var(--legendary)">
-      <div class="portrait"><img src="assets/img/${esc(key)}.png" alt="${esc(key)}" loading="lazy" width="82"></div>
-      <div class="beast-body">
-        <div class="beast-head">
-          <h3>${esc(b.sub)}</h3>
-          <span class="badge">${esc((C.AI[e.ai] || {}).label || "Boss")}</span>
-        </div>
-        <p>${b.lead}</p>
-        <div class="statline">${stats}</div>
-      </div>
-    </div>
+      const place = D.places.find((q) => q.boss === key);
+      return `    <h2 id="${slug(key)}">${esc(spaced(key))}</h2>${place ? `
+    <figure><img src="assets/img/maps/boss-${key}.png" width="1200" height="640" alt="${esc(spaced(key))} in ${esc(placeName(place))}" loading="lazy"><figcaption>In <a href="maps.html#place-${slug(place.id)}">${esc(placeName(place))}</a></figcaption></figure>` : ""}
+    <h3>${esc(b.sub)}</h3>
+    <p>${b.lead}</p>
+    <div class="facts"><div><span>Health at first</span><b>${e.hp}</b></div><div><span>Damage on touch</span><b>${e.dmg}</b></div><div><span>Speed</span><b>${metres(e.spd)} m/s</b></div>${e.ess ? `<div><span>Essence</span><b>${e.ess[0]} to ${e.ess[1]}</b></div>` : ""}</div>
     <table>
       <thead><tr><th>Move</th><th>What it does</th></tr></thead>
       <tbody>
@@ -628,17 +597,18 @@ function bossesPage() {
 
     <h2 id="rotation">Who comes where</h2>
     <p>
-      A boss arrives every tenth wave, and which one depends on the place:
+      A boss comes every tenth wave. Which one depends on the map:
     </p>
+    <div class="lineup stone">
+      ${rot.map((k) => `<a href="#${slug(k)}">${sprite("enemies/" + k, spaced(k), size(ENEMY_BY_KEY[k]))}${esc(spaced(k))}</a>`).join("\n      ")}
+    </div>
     <table>
-      <thead><tr><th>Place</th><th>Boss</th><th></th></tr></thead>
+      <thead><tr><th>Map</th><th>Boss</th><th></th></tr></thead>
       <tbody>
         ${rot
           .map((k, i) => {
             const e = ENEMY_BY_KEY[k];
-            return `<tr><td>${esc(D.places[i].n)}</td><td><a href="#${slug(
-              k
-            )}">${esc(e?.x.boss_name || k)}</a></td><td>${esc(C.ENEMY_NOTE[k] || "")}</td></tr>`;
+            return `<tr><td>${esc(placeName(D.places[i]))}</td><td><a href="#${slug(k)}">${esc(spaced(k))}</a></td><td>${esc(C.ENEMY_NOTE[k] || "")}</td></tr>`;
           })
           .join("\n        ")}
       </tbody>
@@ -649,9 +619,9 @@ ${sections}`;
   return page({
     file: "bosses.html",
     title: "Bosses",
-    lead: "One boss for each place, equally strong, and each asking something different of you.",
+    lead: "One for each map, every tenth wave. They are equally strong, and each fights in its own way.",
     toc: [{ id: "rotation", label: "Who comes where" }].concat(
-      all.map((k) => ({ id: slug(k), label: ENEMY_BY_KEY[k]?.x.boss_name || k }))
+      all.map((k) => ({ id: slug(k), label: spaced(k) }))
     ),
     body,
   });
@@ -665,32 +635,18 @@ ${sections}`;
 function scalingPara() {
   const s = D.consts.scaling || {};
   const p = (x) => `+${Math.round(x * 1000) / 10}%`;
-  const capWave = Math.round((s.SPEED_RAMP_MAX - 1) / s.SPEED_SCALE + 1);
   return `<p>
-      <b>How enemies scale.</b> Each wave adds <b>${p(s.HEALTH_SCALE)}</b> health and
-      <b>${p(s.DAMAGE_SCALE)}</b> damage to every spawn, of its wave-1 figures. Speed starts
-      <b>${p(s.SPEED_BASE - 1)}</b> above an enemy's listed speed and adds
-      <b>${p(s.SPEED_SCALE)}</b> a wave, stopping at <b>×${s.SPEED_RAMP_MAX}</b> of the ramp
-      (wave ${capWave} on medium). The difficulty's scaling rate stretches all three ramps, and
-      a wave's event multiplies on top: Blood Moon, Frenzy and The Hunt are the fast ones.
+      <b>Enemies grow.</b> Each wave adds <b>${p(s.HEALTH_SCALE)}</b> health and <b>${p(s.DAMAGE_SCALE)}</b> damage of what they had on
+      wave 1, and a little speed (<b>${p(s.SPEED_SCALE)}</b>, up to ×${s.SPEED_RAMP_MAX}). Harder difficulties speed all of that up.
     </p>
     <p>
-      <b>Your orb grows too.</b> Its damage adds <b>${p(s.ORB_DAMAGE_SCALE)}</b> of its base a
-      wave (×${(1 + 9 * s.ORB_DAMAGE_SCALE).toFixed(2)} at wave 10,
-      ×${(1 + 19 * s.ORB_DAMAGE_SCALE).toFixed(2)} at wave 20) on every difficulty, and so does
-      everything that deals a share of it, such as Static Charge, Storm Front or Reckoning.
-      Cards still have to carry the rest of the climb.
+      <b>So does your orb.</b> Its damage grows by <b>${p(s.ORB_DAMAGE_SCALE)}</b> a wave: ×${(1 + 9 * s.ORB_DAMAGE_SCALE).toFixed(1)} on wave 10,
+      ×${(1 + 19 * s.ORB_DAMAGE_SCALE).toFixed(1)} on wave 20. Your cards have to do the rest.
     </p>
     <p>
-      <b>Bosses compound.</b> Every boss carries ×${s.BOSS_HEALTH_MULT} health and
-      ×${s.BOSS_DAMAGE_MULT} damage, and the Nth boss of a run (wave ${s.BOSS_EVERY}×N) also gets
-      ×${s.BOSS_HEALTH_GROWTH}<sup>N</sup> health and ×${s.BOSS_DAMAGE_GROWTH}<sup>N</sup>
-      damage on top of the ramp, so each boss keeps pace with a build that grows a card a wave.
-      A boss wave sends only ${Math.round(s.BOSS_WAVE_COUNT * 100)}% of its normal count as an
-      escort, and no more than ${s.BOSS_WAVE_ALIVE} enemies are alive at once, the boss included.
-      No boss summons help.
-      Bosses keep a gentler speed ramp (${p(s.BOSS_SPEED_SCALE)} a wave) so they can
-      always be outrun.
+      <b>Bosses grow faster.</b> Each has ×${s.BOSS_HEALTH_MULT} health and ×${s.BOSS_DAMAGE_MULT} damage, and the Nth of a run also gets
+      ×${s.BOSS_HEALTH_GROWTH}<sup>N</sup> health and ×${s.BOSS_DAMAGE_GROWTH}<sup>N</sup> damage. Fewer enemies come with one:
+      ${Math.round(s.BOSS_WAVE_COUNT * 100)}% of a normal wave, and never more than ${s.BOSS_WAVE_ALIVE} alive at once.
     </p>`;
 }
 
@@ -740,7 +696,7 @@ function traitPanel(f, onPage, index = true) {
       return `<li class="tier ${METAL[i]}${cap ? " cap" : ""}">
             <span class="hex" title="${t.at} ${esc(f.n)} cards">${t.at}</span>
             <div class="tier-body">
-              <div class="tier-name">${cap ? `<span class="cap-tag">Capstone</span>` : `<span class="tier-num">${ROMAN[i]}</span>`}<b>${esc(t.n)}</b></div>
+              <div class="tier-name"><b>${esc(t.n)}</b></div>
               <div class="tier-desc">${esc(t.d)}</div>
             </div>
           </li>`;
@@ -870,7 +826,7 @@ function familiesPage() {
       idx(f.n + " family", "Families", famPage(f.id), "top", f.id, f.d);
       const cards = famCards(f);
       return `<div class="row" id="fam-${slug(f.id)}" style="--stripe:${rgb(f.col)}" data-hay="${hay(f.id, f.n, f.d, f.adj, f.noun, cards.map((u) => u.n).join(" "))}">
-        <div class="r-name" data-anchor><a href="${famPage(f.id)}" style="color:${rgb(f.col)}">${famIcon(f.id, true)}${esc(f.n)}</a><span class="r-key">${cards.length} cards</span></div>
+        <div class="r-name" data-anchor><a href="${famPage(f.id)}" style="color:${rgb(f.col)}">${famIcon(f.id, true)}${esc(f.n)}</a><div class="tot">${cards.length} cards</div></div>
         <div class="r-desc"><div>${esc(f.d)}</div>${
           f.start && f.start.length ? `<div class="tot">Starts a run with ${starterLinks(f)}</div>` : ""
         }${
@@ -880,7 +836,7 @@ function familiesPage() {
                 .join(" · ")}</div>`
             : ""
         }</div>
-        <div class="r-meta"><div class="per"><a href="${famPage(f.id)}">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>`;
     })
     .join("\n      ");
@@ -893,14 +849,9 @@ function familiesPage() {
 
     <h2 id="families">The twelve families</h2>
     <p>
-      Every card belongs to exactly one family. Each card you own in a family multiplies the draw
-      weight of that family's other cards by <b>+${Math.round((fc.PULL || 0) * 100)}%</b>, up to
-      <b>${fc.CAP}</b> cards' worth (×${(1 + (fc.PULL || 0) * (fc.CAP || 0)).toFixed(1)} at most).
-      The family you started the run with is pulled up another +${Math.round(fc.HOME * 100)}%, and so is any family you
-      own <b>${fc.SET}</b> cards of, by +${Math.round(fc.SET_PULL * 100)}%.
-      Rarity, the difficulty's odds and family all multiply together, so a family you lean into
-      still keeps its legendaries rare. Your two leading families also
-      <a href="builds.html#names">name the build</a>.
+      The more cards you own of a family, the more often you are dealt its others: <b>+${Math.round((fc.PULL || 0) * 100)}%</b> for each,
+      up to <b>${fc.CAP}</b> cards. The family you started with gets another +${Math.round(fc.HOME * 100)}%, and so does any family you own
+      <b>${fc.SET}</b> cards of (+${Math.round(fc.SET_PULL * 100)}%). Your two biggest families also <a href="builds.html#names">name your build</a>.
     </p>
     ${toolbar("Filter families, traits or cards…")}
     <div class="rows">
@@ -909,13 +860,10 @@ function familiesPage() {
 
     <h2 id="traits">Traits</h2>
     <p>
-      Hold ${traitSteps()} different cards of one family and its three tiers switch on — a second
-      copy of a card does not count: <span class="metal-bronze">bronze</span>,
-      <span class="metal-silver">silver</span>, and the <span class="metal-gold">gold capstone</span>.
-      They are never bought or picked: they follow your cards, and a card given up (Transmute, the
-      Collector) takes its tier with it. In a run, the column on the right of the screen shows every
-      family you hold and how far it is to the next tier, and hovering a row shows all three. A card
-      that would complete a tier says so above it on the card screen.
+      Own ${traitSteps()} different cards of one family and its three traits switch on: <span class="metal-bronze">bronze</span>,
+      <span class="metal-silver">silver</span> and <span class="metal-gold">gold</span>. A second copy of the same card does not count, and if you
+      lose a card you can lose its trait. The column on the right of the screen shows how far you are, and a card that would complete a
+      trait says so.
     </p>
     <div class="traits">
       ${panels}
@@ -925,7 +873,7 @@ function familiesPage() {
   return page({
     file: "families.html",
     title: "Families",
-    lead: `Twelve families. You pick one to start a run with, every card belongs to one, and holding enough of one switches its traits on.`,
+    lead: "Every card belongs to one of twelve families. Collect enough of one and it gives you something extra.",
     toc: [
       { id: "start", label: "Choosing a family" },
       { id: "families", label: "The twelve families" },
@@ -952,11 +900,11 @@ function familyPage(f) {
 
   const cardRow = (u) => {
     const meta = [`<div class="per" style="color:var(--${u.r})">${esc(u.r)}</div>`];
-    if (u.s) meta.push(`<div class="tot">stacks${u.cap ? ` (up to ${u.cap})` : ""}</div>`);
+    if (u.s) meta.push(`<div class="tot">${u.cap ? `up to ${u.cap} times` : "as often as you like"}</div>`);
     if (u.req) meta.push(`<div class="dep">needs ${cardLink(u.req)}</div>`);
     return `<div class="row" id="${slug(u.k)}" style="--stripe:var(--${u.r})" data-hay="${hay(u.n, u.k, u.d, u.r)}">
-        <div class="r-name" data-anchor><a href="cards.html#${slug(u.k)}" style="color:var(--${u.r})">${esc(u.n)}</a><span class="r-key">${esc(u.k)}</span></div>
-        <div class="r-desc">${esc(u.d)}</div>
+        <div class="r-name" data-anchor><a href="cards.html#${slug(u.k)}" style="color:var(--${u.r})">${esc(u.n)}</a></div>
+        <div class="r-desc">${PIC["pets/" + u.k] ? `<div class="with-pet">${sprite("pets/" + u.k, u.n)}<div>${esc(u.d)}</div></div>` : esc(u.d)}</div>
         <div class="r-meta">${meta.join("")}</div>
       </div>`;
   };
@@ -976,8 +924,7 @@ function familyPage(f) {
     <p>
       Pick ${esc(f.n)} on the circle before a run and the run starts with ${
         starters.length > 1 ? `one of these ${starters.length}, at random` : "this card"
-      } — ${esc(f.n)}'s weakest card${starters.length > 1 ? "s" : ""} that a fresh run can be dealt.
-      See <a href="families.html#start">choosing a family</a>.
+      }.
     </p>
     <div class="rows">
       ${starters.map(cardRow).join("\n      ").replace(/id="([^"]+)"/g, 'id="start-$1"')}
@@ -1066,18 +1013,13 @@ function cardsPage() {
         const meta = [];
         if (u.s) {
           meta.push(
-            `<div class="per">stackable${u.cap ? ` · <b>cap ${u.cap}</b>` : " · <b>no cap</b>"}</div>`
+            `<div class="per">${u.cap ? `up to ${u.cap} times` : "as often as you like"}</div>`
           );
         }
         if (u.sr && u.sr !== r) {
           meta.push(
-            `<div class="per">further stacks drawn as <b style="color:var(--${u.sr})">${esc(u.sr)}</b></div>`
+            `<div class="per">the next ones are <b style="color:var(--${u.sr})">${esc(u.sr)}</b></div>`
           );
-        }
-        if (u.val != null && u.v) {
-          meta.push(`<div class="tot"><code>${esc(u.v)}</code> ${u.t === "ADD" ? "+" : "="}${u.val}</div>`);
-        } else if (u.v) {
-          meta.push(`<div class="tot"><code>${esc(u.v)}</code></div>`);
         }
         if (u.req) {
           meta.push(
@@ -1094,7 +1036,7 @@ function cardsPage() {
         const fam = FAMILY_BY_ID[u.fam];
         if (fam) {
           meta.unshift(
-            `<div class="per">family <a href="${famPage(fam.id)}">${famIcon(fam.id)}<b style="color:${rgb(fam.col)}">${esc(fam.n)}</b></a></div>`
+            `<div class="per"><a href="${famPage(fam.id)}">${famIcon(fam.id)}<b style="color:${rgb(fam.col)}">${esc(fam.n)}</b></a></div>`
           );
         }
         const note = C.CARD_NOTE[u.k];
@@ -1104,13 +1046,13 @@ function cardsPage() {
           data-stackable="${u.s ? 1 : 0}" data-req="${u.req ? 1 : 0}" data-con="${u.con ? 1 : 0}"
           data-grp-rarity="${r}" data-gord-rarity="${ri}" data-ord-rarity="${ui}"
           data-grp-family="${esc(u.fam || "none")}" data-gord-family="${FAM_ORDER[u.fam] ?? 99}" data-ord-family="${famRank[u.k] ?? 999}">
-          <div class="r-name" data-anchor><span>${esc(u.n)}</span><span class="r-key">${esc(u.k)}</span></div>
-          <div class="r-desc">${esc(u.d)}${pet}${note ? `<div class="tot">${esc(note)}</div>` : ""}</div>
+          <div class="r-name" data-anchor><span>${esc(u.n)}</span></div>
+          <div class="r-desc">${pet ? `<div class="with-pet">${sprite("pets/" + u.k, u.n)}<div>${esc(u.d)}</div></div>` : esc(u.d)}${pet}${note ? `<div class="tot">${esc(note)}</div>` : ""}</div>
           <div class="r-meta">${meta.join("")}</div>
         </div>`;
       })
       .join("\n      ");
-    return `<div class="group-label" id="${slug(r)}" data-mode="rarity" data-grp="${r}" data-gord="${ri}">${r} <span style="opacity:.6">· ${list.length} cards · draw weight ${D.consts.rarityWeight[r]}</span></div>
+    return `<div class="group-label" id="${slug(r)}" data-mode="rarity" data-grp="${r}" data-gord="${ri}">${r} <span style="opacity:.6">${list.length} cards</span></div>
       ${rows}`;
   }).join("\n      ");
 
@@ -1119,7 +1061,7 @@ function cardsPage() {
     .map((fam, i) => {
       const n = D.upgrades.filter((u) => u.fam === fam.id).length;
       if (!n) return "";
-      return `<div class="group-label" id="group-${slug(fam.id)}" data-mode="family" data-grp="${esc(fam.id)}" data-gord="${i}" hidden>${famIcon(fam.id)}<span style="color:${rgb(fam.col)}">${esc(fam.n)}</span> <span style="opacity:.6">· ${n} cards · ${esc(fam.d)}</span></div>`;
+      return `<div class="group-label" id="group-${slug(fam.id)}" data-mode="family" data-grp="${esc(fam.id)}" data-gord="${i}" hidden>${famIcon(fam.id)}<span style="color:${rgb(fam.col)}">${esc(fam.n)}</span> <span style="opacity:.6">${n} cards. ${esc(fam.d)}</span></div>`;
     })
     .join("\n      ");
 
@@ -1140,23 +1082,10 @@ function cardsPage() {
     .join("\n        ");
   const unfamilied = D.upgrades.filter((u) => !FAMILY_BY_ID[u.fam]);
 
-  const stackable = D.upgrades.filter((u) => u.s).length;
-  const capped = D.upgrades.filter((u) => u.cap).length;
-  const gated = D.upgrades.filter((u) => u.req).length;
-  const exclusive = D.upgrades.filter((u) => u.con).length;
-
-  const body = `    <div class="counts">
-      <div class="count"><b>${D.upgrades.length}</b><span>cards</span></div>
-      <div class="count"><b>${stackable}</b><span>stackable</span></div>
-      <div class="count"><b>${capped}</b><span>with a cap</span></div>
-      <div class="count"><b>${gated}</b><span>need a prereq</span></div>
-      <div class="count"><b>${exclusive}</b><span>mutually exclusive</span></div>
-    </div>
-
-    ${toolbar("Filter cards by name, effect or stat key…", [
-      { attr: "stackable", label: "stackable" },
-      { attr: "req", label: "has prereq" },
-      { attr: "con", label: "exclusive" },
+  const body = `    ${toolbar("Find a card by name or what it does", [
+      { attr: "stackable", label: "can be taken again" },
+      { attr: "req", label: "needs another card" },
+      { attr: "con", label: "rules another out" },
     ])}
     <div class="groupbar" role="group" aria-label="Group the cards by">
       <span class="gb-label">Group by</span>
@@ -1164,13 +1093,10 @@ function cardsPage() {
       <button type="button" class="chip" id="group-family" data-group="family" aria-pressed="false">family</button>
     </div>
 
-    <div class="note">
-      <b>Rarity is a draw weight, not a power ranking.</b> A legendary is not strictly better than a
-      rare — it is rarer, which usually means it changes how a build works rather than how big its
-      numbers are. Cards are removed from the draw entirely when they cannot help you: at their
-      stack cap, missing a prerequisite, or conflicting with something you already own. Being
-      offered a card that does nothing is worse than being offered nothing.
-    </div>
+    <p>
+      You are never offered a card that would do nothing for you: one you cannot take again, one that needs a card you do not
+      have, or one that does not go with something you already own.
+    </p>
 
     <div class="rows" id="card-list">
       ${groups}
@@ -1199,11 +1125,11 @@ function cardsPage() {
 
   return page({
     file: "cards.html",
-    title: "Upgrade cards",
-    lead: `All ${D.upgrades.length} of them, grouped by rarity or, with the switch above the list, by family — and listed by family again at the end. Stack caps, prerequisites and exclusions are read out of the upgrade manager rather than transcribed.`,
+    title: "Cards",
+    lead: `All ${D.upgrades.length} upgrade cards. After every wave you are dealt three and take one.`,
     toc: [
-      ...RARITY_ORDER.filter((r) => byRarity[r]).map((r) => ({ id: slug(r), label: r })),
-      { id: "families", label: "by family" },
+      ...RARITY_ORDER.filter((r) => byRarity[r]).map((r) => ({ id: slug(r), label: r[0].toUpperCase() + r.slice(1) })),
+      { id: "families", label: "By family" },
     ],
     body,
   });
@@ -1216,16 +1142,7 @@ function buildsPage() {
   const fams = D.families || [];
   const shop = D.consts.shop || {};
 
-  // ── Build names: every pairing ──
-  const nameHead = fams.map((f) => `<th style="color:${rgb(f.col)}">${esc(f.noun)}</th>`).join("");
-  const nameRows = fams
-    .map(
-      (a) =>
-        `<tr><td style="color:${rgb(a.col)}"><b>${esc(a.adj)}</b></td>${fams
-          .map((b) => (a.id === b.id ? `<td class="tot">${esc(a.adj)} Adept</td>` : `<td>${esc(a.adj)} ${esc(b.noun)}</td>`))
-          .join("")}</tr>`
-    )
-    .join("\n        ");
+  const nameRows = fams.map((f) => `<tr><td><a href="${famPage(f.id)}">${famIcon(f.id)}${esc(f.n)}</a></td><td>${esc(f.adj)}</td><td>${esc(f.noun)}</td></tr>`).join("\n        ");
 
   // ── Curses ──
   const curseRows = (D.curses || [])
@@ -1237,10 +1154,12 @@ function buildsPage() {
 
   // ── Shop prices, visit by visit ──
   const priceRows = (shop.waves || [])
-    .map(
-      (w) =>
-        `<tr><td>after wave <b>${w.wave}</b></td><td>${Math.max(1, Math.floor(shop.restockUnits * w.unit + 0.5))}</td></tr>`
-    )
+    .map((w) => {
+      const prices = [...(shop.boostUnits || []), shop.packUnits, shop.recombUnits, shop.restockUnits];
+      return `<tr><td><b>${w.wave}</b></td>${prices
+        .map((u) => `<td>${Math.max(1, Math.floor(u * w.unit + 0.5))}</td>`)
+        .join("")}</tr>`;
+    })
     .join("\n        ");
   const transRows = (shop.transmute || [])
     .map(
@@ -1252,16 +1171,50 @@ function buildsPage() {
   idx("Essence Shop", "Builds", "builds.html", "shop", "shop", C.SHOP_NOTE.replace(/<[^>]+>/g, ""));
   idx("Transmute", "Builds", "builds.html", "transmute", "transmute", C.TRANSMUTE_NOTE.replace(/<[^>]+>/g, ""));
 
-  const body = `    <div class="note">${C.BUILDS_NOTE}</div>
+  const body = `    <p>${C.BUILDS_NOTE}</p>
 
-    <h2 id="names">Build names</h2>
-    <p>${C.BUILD_NAME_NOTE}</p>
+    <h2 id="shop">The Essence Shop</h2>
+    <p>${C.SHOP_NOTE}</p>
+    <p>
+      A weak enemy gives <b>0–2</b> essence and a Brute <b>3–6</b>; what each one gives is on the
+      <a href="bestiary.html">Enemies</a> page. An elite gives about ${ess.eliteRolls} times as much, and a boss
+      <b>${(ess.boss || []).join("–")}</b>.
+    </p>
+
+    <h3 id="family-items">What it sells</h3>
+    <p>${C.FAMILY_SHOP_NOTE}</p>
+    <ul>
+      <li><b>A boost</b> makes one family stronger for the rest of the run. Every family has three, listed on
+        <a href="families.html#families">its own page</a>, and you can buy each of them once.</li>
+      <li><b>A pack</b> shows three cards of that family and you keep <b>one</b>. A legendary in it comes with a
+        <a href="#curses">curse</a>.</li>
+      <li><b>The Recombobulator</b> ${C.RECOMB_NOTE}</li>
+      <li><b>Transmute</b> trades cards you own for a rarer one. See <a href="#transmute">below</a>.</li>
+      <li><b>Reroll</b> puts new things on the shelf. It costs more each time in the same visit.</li>
+    </ul>
+    <p>Prices go up with the waves, and so does what you earn.${D.difficulties.filter((d) => d.priceMult).map((d) => ` On <b>${esc(d.n)}</b> everything costs ${Math.round((1 - d.priceMult) * 100)}% less.`).join("")}</p>
     <div class="scroll"><table>
-      <thead><tr><th>leading ↓ / runner-up →</th>${nameHead}</tr></thead>
+      <thead><tr><th>After wave</th>${(shop.boostUnits || []).map((_, i) => `<th>Boost ${ROMAN[i]}</th>`).join("")}<th>Pack</th><th>Recombobulator</th><th>First reroll</th></tr></thead>
       <tbody>
-        ${nameRows}
+        ${priceRows}
       </tbody>
     </table></div>
+
+    <h3 id="essence-cards">Cards about essence</h3>
+    <ul>${D.upgrades
+      .filter((u) => ["DeepPockets", "BountyHunter", "Jackpot", "TipJar", "Interest", "BloodMoney",
+                      "EssenceNova", "Spendthrift", "DragonsHoard"].includes(u.k))
+      .map((u) => `<li><a href="cards.html#${slug(u.k)}" style="color:var(--${u.r})"><b>${esc(u.n)}</b></a>: ${esc(u.d)}</li>`)
+      .join("\n      ")}</ul>
+    <p>${C.ESSENCE_POWER_NOTE(ess.cards || {})}</p>
+
+    <h3 id="transmute">Transmute</h3>
+    <p>${C.TRANSMUTE_NOTE}</p>
+    <table>
+      <tbody>
+        ${transRows}
+      </tbody>
+    </table>
 
     <h2 id="curses">Curses</h2>
     <p>${C.CURSE_NOTE}</p>
@@ -1272,87 +1225,24 @@ function buildsPage() {
       </tbody>
     </table>
 
-    <h2 id="shop">The Essence Shop</h2>
-    <p>${C.SHOP_NOTE}</p>
-    <p>
-      Essence: a kill pays by how strong the enemy was — a range rolled on each kill, from
-      <b>0–2</b> for a Mushroom to <b>3–6</b> for a Brute (every enemy's is in the
-      <a href="bestiary.html">bestiary</a>) — an elite rolls its range <b>${ess.eliteRolls}</b> times,
-      and a boss pays <b>${(ess.boss || []).join("–")}</b>. Small purple motes fly from the body to the
-      counter in the top-right as it is paid (the same counter stays lit over the shop). The Taxed
-      curse pays 70% of it, and nine <a href="#essence-cards">cards</a> deal in it. The shop is a
-      <a href="#family-items">row for each of your two biggest families</a> — a boost and a
-      pack — then Transmute, then Reroll and Leave. Packs are its only cards, and they turn over like
-      a wave's hand does.
-      A price is a number of <b>units</b> — a pack <code>${shop.packUnits}</code> — times the
-      size of the wave you just cleared: income is kills and the kill count grows with the wave, so
-      one curve keeps a visit worth about the same at wave 5 and at wave 40. A reroll costs
-      <code>${shop.restockUnits}</code> units, and <code>${shop.restockStep}</code> more each time in
-      the same visit.${D.difficulties.filter((d) => d.priceMult).map((d) => ` On <b>${esc(d.n)}</b> every price is ×${d.priceMult}.`).join("")}
-    </p>
+    <h2 id="names">Build names</h2>
+    <p>${C.BUILD_NAME_NOTE}</p>
     <table>
-      <thead><tr><th>Visit</th><th>Reroll</th></tr></thead>
+      <thead><tr><th>Family</th><th>As your biggest</th><th>As your second</th></tr></thead>
       <tbody>
-        ${priceRows}
-      </tbody>
-    </table>
-
-    <h3 id="essence-cards">Essence cards</h3>
-    <p>${D.upgrades
-      .filter((u) => ["DeepPockets", "BountyHunter", "Jackpot", "TipJar", "Interest", "BloodMoney",
-                      "EssenceNova", "Spendthrift", "DragonsHoard"].includes(u.k))
-      .map((u) => `<a href="cards.html#${slug(u.k)}" style="color:var(--${u.r})">${esc(u.n)}</a> — ${esc(u.d)}`)
-      .join("<br>")}</p>
-    <p>${C.ESSENCE_POWER_NOTE(ess.cards || {})}</p>
-
-    <h3 id="family-items">Family items</h3>
-    <p>${C.FAMILY_SHOP_NOTE}</p>
-    <ul>
-      <li><b>One boost</b> — one of the family's own three (listed on each
-        <a href="families.html#families">family's page</a>), drawn at random from those you do not own yet; a reroll draws again.
-        Each is bought once. They cost <code>${(shop.boostUnits || []).join(" / ")}</code> units by
-        their place, I to III.</li>
-      <li><b>A pack</b> — three cards of that family you can still take, and you keep <b>one</b>
-        (a legendary among them comes cursed). One a visit per family; a reroll puts it back.
-        <code>${shop.packUnits}</code> units.</li>
-      <li><b>The Recombobulator</b>, on ${Math.round((shop.recombChance || 0) * 100)}% of visits (and
-        of rerolls), standing in place of <b>one</b> panel's boost — ${C.RECOMB_NOTE}
-        <code>${shop.recombUnits}</code> units.</li>
-    </ul>
-    <table>
-      <thead><tr><th>Visit</th>${(shop.boostUnits || []).map((_, i) => `<th>Boost ${ROMAN[i]}</th>`).join("")}<th>Pack</th><th>Recombobulator</th></tr></thead>
-      <tbody>
-        ${(shop.waves || [])
-          .map(
-            (w) =>
-              `<tr><td>after wave <b>${w.wave}</b></td>${(shop.boostUnits || [])
-                .map((u) => `<td>${Math.max(1, Math.floor(u * w.unit + 0.5))}</td>`)
-                .join("")}<td>${Math.max(1, Math.floor(shop.packUnits * w.unit + 0.5))}</td><td>${Math.max(
-                1,
-                Math.floor(shop.recombUnits * w.unit + 0.5)
-              )}</td></tr>`
-          )
-          .join("\n        ")}
-      </tbody>
-    </table>
-
-    <h3 id="transmute">Transmute</h3>
-    <p>${C.TRANSMUTE_NOTE}</p>
-    <table>
-      <tbody>
-        ${transRows}
+        ${nameRows}
       </tbody>
     </table>`;
 
   return page({
     file: "builds.html",
-    title: "Builds & shop",
-    lead: `Build names, ${(D.curses || []).length} curses and the Essence Shop: how a run turns into a build rather than a pile.`,
+    title: "Shop and curses",
+    lead: "What the Essence Shop sells, what a curse does to you, and how builds get their names.",
     toc: [
-      { id: "names", label: "Build names" },
-      { id: "curses", label: "Curses" },
       { id: "shop", label: "The Essence Shop" },
       { id: "transmute", label: "Transmute" },
+      { id: "curses", label: "Curses" },
+      { id: "names", label: "Build names" },
     ],
     body,
   });
@@ -1370,15 +1260,14 @@ function abilitiesPage() {
       const meta = [`<div class="per">${a.cd}s cooldown</div>`];
       meta.push(`<div class="tot">${a.dur ? `${a.dur}s active` : "instant"}</div>`);
       if (m) {
-        meta.push(`<div class="per"><b>${m.kills}</b> kills/cast</div>`);
-        meta.push(`<div class="tot">${m.per} per second of cooldown</div>`);
+        meta.push(`<div class="per">about ${m.kills} kills a cast</div>`);
         if (m.note) meta.push(`<div class="dep">${esc(m.note)}</div>`);
       } else {
-        meta.push(`<div class="dep">no damage — judged behaviourally</div>`);
+        meta.push(`<div class="dep">does no damage</div>`);
       }
       return `<div class="row" id="${slug(a.id)}" style="--stripe:var(--legendary)"
         data-hay="${hay(a.id, a.n, a.d)}" data-damaging="${m ? 1 : 0}">
-        <div class="r-name" data-anchor><span>${esc(a.n)}</span><span class="r-key">${esc(a.id)}</span></div>
+        <div class="r-name" data-anchor><span>${esc(a.n)}</span></div>
         <div class="r-desc">${esc(a.d)}</div>
         <div class="r-meta">${meta.join("")}</div>
       </div>`;
@@ -1389,12 +1278,9 @@ function abilitiesPage() {
   const body = `    ${toolbar("Filter abilities…", [{ attr: "damaging", label: "damaging" }])}
 
     <p>
-      Bound to <code>F</code>. You carry exactly one, and they are sold <b>only in the
-      <a href="builds.html#shop">Essence Shop</a></b>: every visit has one on the shelf, on a card of
-      its own (cut corners, lit in the ability's colour, the cooldown in its footer) so it is never
-      taken for an upgrade, and a reroll deals a different one. Buying one replaces what you had.
-      Pressing F drains the ability's bar over the effect's duration, and the cooldown starts once
-      the effect has ended.
+      You can bring one. Abilities are unlocked with Runes (${D.runes.ability} each) and picked in the
+      <a href="guide.html#runes">Ritual Circle</a> before the run. Press <code>F</code> to cast it. The cooldown starts once the
+      effect is over.
     </p>
 
     <div class="rows">
@@ -1422,8 +1308,8 @@ function abilitiesPage() {
 
   return page({
     file: "abilities.html",
-    title: "Utility abilities",
-    lead: "Twelve buttons on a long cooldown. Five of them do damage, and those five were measured against each other rather than tuned by eye.",
+    title: "Abilities",
+    lead: "One big spell on a long cooldown. Pick it before the run and save it for when it goes wrong.",
     toc: [{ id: "balance", label: "How these were balanced" }],
     body,
   });
@@ -1444,7 +1330,7 @@ function wavesPage() {
         })
         .join("");
       return `<div class="row" id="${slug(m.id)}" style="--stripe:var(--epic)" data-hay="${hay(m.id, m.n, m.d)}">
-        <div class="r-name" data-anchor><span>${esc(m.n)}</span><span class="r-key">${esc(m.id)}</span></div>
+        <div class="r-name" data-anchor><span>${esc(m.n)}</span></div>
         <div class="r-desc">${esc(m.d)}</div>
         <div class="r-meta">${fields}</div>
       </div>`;
@@ -1455,11 +1341,11 @@ function wavesPage() {
     .map((c) => {
       idx(c.n, "Special waves", "waves.html", slug(c.id), c.id, c.d);
       const pool = c.pool
-        .map((p) => `<a href="bestiary.html#${slug(p.k)}">${esc(p.k)}</a> <span class="tot">${p.w}</span>`)
-        .join(" · ");
+        .map((p) => `<a href="bestiary.html#${slug(p.k)}">${esc(spaced(p.k))}</a>`)
+        .join(", ");
       return `<div class="row" id="${slug(c.id)}" style="--stripe:var(--epic)"
         data-hay="${hay(c.id, c.n, c.d, c.pool.map((p) => p.k).join(" "))}">
-        <div class="r-name" data-anchor><span>${esc(c.n)}</span><span class="r-key">${esc(c.id)}</span></div>
+        <div class="r-name" data-anchor><span>${esc(c.n)}</span></div>
         <div class="r-desc">
           <div>${esc(c.d)}</div>
           <div class="tot"><b>Answer:</b> ${esc(C.COMP_ANSWER[c.id] || "")}</div>
@@ -1492,41 +1378,30 @@ function wavesPage() {
     .map(
       ([w, list]) =>
         `<tr><td>Wave ${w}</td><td>${list
-          .map((e) => `<a href="bestiary.html#${slug(e.k)}">${esc(e.k)}</a> <span class="tot">(weight ${e.weight})</span>`)
+          .map((e) => `<a href="bestiary.html#${slug(e.k)}">${esc(spaced(e.k))}</a>`)
           .join(", ")}</td></tr>`
     )
     .join("\n        ");
 
   const body = `    ${toolbar("Filter modifiers and special waves…")}
 
-    <h2 id="shape">The shape of a wave</h2>
+    <h2 id="shape">How a wave works</h2>
     <p>
-      Enemies spawn over time rather than all at once, against a cap on how many can be alive
-      together. Both the count and the cap ramp with the wave number and are scaled by the
-      difficulty, but the cap never goes above 150, however late the wave or big the party:
-      past it a wave gets longer rather than denser. Clearing the field ends the wave and
-      opens the upgrade screen.
+      Enemies keep coming from just off the screen until the wave has sent them all, with a limit on how many are alive at once.
+      Later waves and higher difficulties send more. Kill everything and the wave is over. One that falls far behind is brought back
+      near you, and when three or fewer are left, arrows point to them.
     </p>
     <p>
-      They arrive from just outside the camera's view — the real view, which stops at the map's
-      edge, so nothing pops in on screen when you fight near a border. One left far out of sight
-      for a few seconds is brought back to just off screen, ahead of where you are heading; a boss
-      never is. Once the wave has nothing left to send and three or fewer remain, arrows at the
-      screen edge point to them.
-    </p>
-    <p>
-      A wave can also carry <b>one</b> event: a modifier, a designed roster, or the
-      <a href="guide.html#events">place's own</a>. Never more than one — two
-      banners at once is two things to read and no time to read either.
+      A wave can have <b>one</b> twist: a modifier, a special wave, or the <a href="maps.html">map's own event</a>. Never two at once.
     </p>
     ${scalingPara()}
 
     <h2 id="unlocks">When each enemy appears</h2>
     <p>
-      New types stagger in rather than arriving together.
+      Once a kind has shown up, it can come in any wave after that.
     </p>
     <table>
-      <thead><tr><th>From</th><th>Joins the pool</th></tr></thead>
+      <thead><tr><th>From</th><th>You can meet</th></tr></thead>
       <tbody>
         ${ladderRows}
       </tbody>
@@ -1555,7 +1430,7 @@ function wavesPage() {
     <h2 id="bossrot">Boss waves</h2>
     <p>
       Every tenth wave, and always the place's own: ${rot
-        .map((k, i) => `<b>${esc(D.places[i].n)}</b> has the <a href="bosses.html#${slug(k)}">${esc(spaced(k))}</a>`)
+        .map((k, i) => `<b>${esc(placeName(D.places[i]))}</b> has the <a href="bosses.html#${slug(k)}">${esc(spaced(k))}</a>`)
         .join(", ")}.
     </p>
     ${EMPTY}`;
@@ -1563,9 +1438,9 @@ function wavesPage() {
   return page({
     file: "waves.html",
     title: "Waves",
-    lead: "How a wave is built, what can be done to it, and when each enemy joins the pool.",
+    lead: "When each enemy shows up, how they grow, and the twists a wave can have.",
     toc: [
-      { id: "shape", label: "The shape of a wave" },
+      { id: "shape", label: "How a wave works" },
       { id: "unlocks", label: "When each enemy appears" },
       { id: "modifiers", label: "Wave modifiers" },
       { id: "compositions", label: "Special waves" },
@@ -1584,17 +1459,16 @@ function achievementsPage() {
     .map((a) => {
       idx(a.n, "Achievements", "achievements.html", slug(a.id), a.id, a.d);
       const meta = [];
-      if (a.t > 1) meta.push(`<div class="per">target <b>${a.t.toLocaleString("en")}</b></div>`);
+      if (a.t > 1) meta.push(`<div class="per">${a.t.toLocaleString("en")}</div>`);
       meta.push(`<div class="tot">${a.scope === "run" ? "single run" : "lifetime"}</div>`);
       if (a.md) meta.push(`<div class="dep flag"><b>HARD only</b></div>`);
       if (a.h) meta.push(`<div class="dep">hidden until earned</div>`);
-      meta.push(`<div class="tot"><code>${esc(a.stat)}</code></div>`);
       return `<div class="row" id="${slug(a.id)}" style="--stripe:var(--${
         a.md ? "warn" : a.h ? "epic" : a.scope === "run" ? "rare" : "uncommon"
       })"
         data-hay="${hay(a.id, a.n, a.d, a.stat)}"
         data-hidden="${a.h ? 1 : 0}" data-run="${a.scope === "run" ? 1 : 0}" data-hard="${a.md ? 1 : 0}">
-        <div class="r-name" data-anchor><span>${esc(a.n)}</span><span class="r-key">${esc(a.id)}</span></div>
+        <div class="r-name" data-anchor><span>${esc(a.n)}</span></div>
         <div class="r-desc">${esc(a.d)}</div>
         <div class="r-meta">${meta.join("")}</div>
       </div>`;
@@ -1602,36 +1476,18 @@ function achievementsPage() {
     .join("\n      ");
 
   const hidden = D.achievements.filter((a) => a.h).length;
-  const hard = D.achievements.filter((a) => a.md).length;
-  const bestiary = D.achievements.find((a) => a.id === "ACH_BESTIARY");
   const perRun = D.achievements.filter((a) => a.scope === "run").length;
 
-  const body = `    <div class="counts">
-      <div class="count"><b>${D.achievements.length}</b><span>total</span></div>
-      <div class="count"><b>${perRun}</b><span>single run</span></div>
-      <div class="count"><b>${D.achievements.length - perRun}</b><span>lifetime</span></div>
-      <div class="count"><b>${hard}</b><span>HARD only</span></div>
-      <div class="count"><b>${hidden}</b><span>hidden</span></div>
-    </div>
-
-    ${toolbar("Filter achievements…", [
+  const body = `    ${toolbar("Filter achievements…", [
       { attr: "run", label: "single run" },
       { attr: "hard", label: "HARD only" },
       { attr: "hidden", label: "hidden" },
     ])}
 
-    <div class="note">
-      <b>Hidden ones are listed here anyway.</b> A wiki that omits them is a wiki you stop trusting
-      the moment you find one it did not mention. They are hidden <em>in the game</em>, which is
-      where the surprise belongs.
-      <br><br>
-      Every one is backed by a counter with a stable id, so progress survives a rename and nothing
-      is ever revoked once earned — a reconcile pass grants retroactively but never takes back.
-      <br><br>
-      <b>Full Bestiary</b> counts ${bestiary ? bestiary.t : "every"} lines: one for every ordinary
-      enemy type, the Witchdoctor and the Bonecaller separately, and neither boss — they have
-      achievements of their own.
-    </div>
+    <p>
+      ${perRun} of them have to be done in a single run; the rest add up over all of them. ${hidden} are hidden in the game until you
+      earn them, and are listed here anyway, so stop reading if you want the surprise. What you have earned is never taken back.
+    </p>
 
     <div class="rows">
       ${rows}
@@ -1641,7 +1497,7 @@ function achievementsPage() {
   return page({
     file: "achievements.html",
     title: "Achievements",
-    lead: `All ${D.achievements.length}, hidden ones included, with the counter behind each.`,
+    lead: `All ${D.achievements.length}, the hidden ones too.`,
     body,
   });
 }
@@ -1653,23 +1509,18 @@ function systemsPage() {
   const combat = C.COMBAT.map((c) => `<h3 id="${slug(c.h)}">${esc(c.h)}</h3>\n    <p>${c.p}</p>`).join("\n    ");
   for (const c of C.COMBAT) idx(c.h, "Systems", "systems.html", slug(c.h), "", c.p.replace(/<[^>]+>/g, ""));
 
-  const tiers = C.KILL_TIERS.map(
-    (k) => `<tr><td>${esc(k.name)}</td><td><code>×${k.at}</code></td><td>${
-      k.t === 1 ? "where every combo starts — nothing is promoted into it" : "promotes here: a banner, and the next rung of the streak"
-    }</td></tr>`
-  ).join("\n        ");
+  const tiers = C.KILL_TIERS.map((k) => `<tr><td>${esc(k.name)}</td><td>${k.at} ${k.at === 1 ? "hit" : "hits"}</td></tr>`).join("\n        ");
 
   const body = `    <h2 id="combat">Combat</h2>
     ${combat}
 
-    <h2 id="combo">The combo ladder</h2>
+    <h2 id="combo">Combo</h2>
     <p>
-      Consecutive hits inside a window. Several cards scale off it, and the audio tracks it — every
-      kill fires a confirm pitched to your current tier, so the sound of a run climbing is
-      information rather than decoration.
+      Every hit with the orb adds to your combo, and it runs out if you do not hit anything for a while. Several cards get stronger
+      with it.
     </p>
     <table>
-      <thead><tr><th>Tier</th><th>At</th><th></th></tr></thead>
+      <thead><tr><th>Step</th><th>From</th></tr></thead>
       <tbody>
         ${tiers}
       </tbody>
@@ -1679,40 +1530,17 @@ function systemsPage() {
     <p>${C.SCORE}</p>
 
     <h2 id="sound">Sound</h2>
-    <div class="note">${C.AUDIO_NOTE}</div>
-
-    <h2 id="tooling">How this wiki is built</h2>
-    <p>
-      Two commands, run from this site's own repository against a checkout of the game.
-      <code>tools/dump_main.lua</code> runs under LÖVE, loads the game's own modules, and writes
-      every definition table to JSON — including the ones that are
-      <em>file-local</em> and therefore invisible to an ordinary dumper. Those are recovered
-      through <code>debug.getupvalue</code>, which is how unlock waves, spawn weights, stack caps
-      and prerequisites reach this site without anyone retyping them.
-    </p>
-    <p>
-      <code>tools/build.mjs</code> then renders <code>docs/</code> from that JSON plus the
-      hand-written prose in <code>content.mjs</code>. The split is the point: if a fact could have
-      been derived and was typed instead, it is a bug waiting to drift.
-    </p>
-    <p>
-      Enemy portraits are not copied out of the sprite folder. ${D.enemies.length - new Set(D.enemies.map((e) => e.sheet)).size}
-      of the ${D.enemies.length} types borrow another one's art, so <code>tools/portraits_main.lua</code> renders each frame through
-      the same recolour shader the game uses at draw time — a hue rotation in YIQ, or a multiply
-      tint for the sprites with no chroma to rotate. Copying the PNGs would produce a bestiary in
-      which a third of the roster is the same picture repeated.
-    </p>`;
+    <p>${C.AUDIO_NOTE}</p>`;
 
   return page({
     file: "systems.html",
-    title: "Systems",
-    lead: "The machinery underneath: how damage resolves, how score is earned, how the audio tracks a run, and how these pages are generated.",
+    title: "The fine print",
+    lead: "How damage, score and sound are worked out, for those who want to know.",
     toc: [
       { id: "combat", label: "Combat" },
-      { id: "combo", label: "The combo ladder" },
+      { id: "combo", label: "Combo" },
       { id: "score", label: "Score" },
       { id: "sound", label: "Sound" },
-      { id: "tooling", label: "How this wiki is built" },
     ],
     body,
   });
@@ -1867,6 +1695,8 @@ function joinPage() {
 
 const PAGES = {
   "index.html": homePage,
+  "maps.html": mapsPage,
+  "skins.html": skinsPage,
   "guide.html": guidePage,
   "coop.html": coopPage,
   "join.html": joinPage,
@@ -1897,7 +1727,7 @@ writeFileSync(
   "utf8"
 );
 
-for (const f of ["wiki.css", "wiki.js"]) {
+for (const f of ["wiki.css", "wiki.js", "boldpixels.woff2"]) {
   copyFileSync(join(HERE, "src", f), join(DOCS, "assets", f));
 }
 
@@ -1906,17 +1736,7 @@ for (const f of ["wiki.css", "wiki.js"]) {
 // plain static site; .nojekyll turns all of that off.
 writeFileSync(join(DOCS, ".nojekyll"), "", "utf8");
 
-const imgs = readdirSync(join(DOCS, "assets", "img")).filter((f) => f.endsWith(".png"));
 console.log(
-  `${Object.keys(PAGES).length} pages · ${INDEX.length} search entries · ${imgs.length} portraits · ${
-    D.upgrades.length
-  } cards, ${D.enemies.length} enemies, ${D.achievements.length} achievements`
+  `${Object.keys(PAGES).length} pages, ${INDEX.length} search entries, ${D.upgrades.length} cards, ${D.enemies.length} enemies, ${D.achievements.length} achievements`
 );
 
-// A portrait referenced by the bestiary but never generated is a broken image
-// on a published page, which is exactly the kind of thing nobody notices.
-const missing = D.enemies.filter((e) => !imgs.includes(e.k + ".png")).map((e) => e.k);
-if (missing.length) {
-  console.error("MISSING PORTRAITS: " + missing.join(", "));
-  process.exitCode = 1;
-}

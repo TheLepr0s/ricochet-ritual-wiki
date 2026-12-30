@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blood · Ricochet Ritual</title>
 <meta name="description" content="Kills, bleeding, and power drawn from your own wounds.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,37 +14,38 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="family-blood-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html" aria-current="page"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html" aria-current="page">Families</a><div class="toc"><a href="#start">Starting with Blood</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#start">Starting with Blood</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/ruins.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Blood</h1>
       <p>Kills, bleeding, and power drawn from your own wounds.</p>
@@ -53,12 +54,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="start">Starting with Blood</h2>
     <p>
-      Pick Blood on the circle before a run and the run starts with this card — Blood's weakest card that a fresh run can be dealt.
-      See <a href="families.html#start">choosing a family</a>.
+      Pick Blood on the circle before a run and the run starts with this card.
     </p>
     <div class="rows">
       <div class="row" id="start-bleed" style="--stripe:var(--uncommon)" data-hay="open wound bleed cuts that linger. direct hits apply a bleed dealing 5 damage per second for 3s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#bleed" style="color:var(--uncommon)">Open Wound</a><span class="r-key">Bleed</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#bleed" style="color:var(--uncommon)">Open Wound</a></div>
         <div class="r-desc">Cuts that linger. Direct hits apply a bleed dealing 5 damage per second for 3s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
@@ -76,19 +76,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Blood cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Contagion</b></div>
+              <div class="tier-name"><b>Contagion</b></div>
               <div class="tier-desc">Enemies that die bleeding spread their bleed to the 4 nearest within 2 m.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Blood cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Tap the Vein</b></div>
+              <div class="tier-name"><b>Tap the Vein</b></div>
               <div class="tier-desc">An orb hit on a bleeding enemy deals its remaining bleed twice over at once, then bleeds the 2 nearest enemies within 4 m.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Blood cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Bloodbath</b></div>
+              <div class="tier-name"><b>Bloodbath</b></div>
               <div class="tier-desc">Every bleed deals double damage, and any damage, not only a direct orb hit, starts a bleed on an enemy that is not already bleeding.</div>
             </div>
           </li></ol>
@@ -115,83 +115,83 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="rows">
       <div class="row" id="bloodrush" style="--stripe:var(--uncommon)" data-hay="bloodrush bloodrush hunter's high. each kill boosts your movement speed by 120 for 2 seconds. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#bloodrush" style="color:var(--uncommon)">Bloodrush</a><span class="r-key">Bloodrush</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#bloodrush" style="color:var(--uncommon)">Bloodrush</a></div>
         <div class="r-desc">Hunter's high. Each kill boosts your movement speed by 120 for 2 seconds.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="lifesteal" style="--stripe:var(--uncommon)" data-hay="life steal lifesteal vampiric orb. every enemy the orb kills restores 2 hp. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#lifesteal" style="color:var(--uncommon)">Life Steal</a><span class="r-key">LifeSteal</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#lifesteal" style="color:var(--uncommon)">Life Steal</a></div>
         <div class="r-desc">Vampiric orb. Every enemy the orb kills restores 2 HP.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="bleed" style="--stripe:var(--uncommon)" data-hay="open wound bleed cuts that linger. direct hits apply a bleed dealing 5 damage per second for 3s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#bleed" style="color:var(--uncommon)">Open Wound</a><span class="r-key">Bleed</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#bleed" style="color:var(--uncommon)">Open Wound</a></div>
         <div class="r-desc">Cuts that linger. Direct hits apply a bleed dealing 5 damage per second for 3s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="vampiricaura" style="--stripe:var(--uncommon)" data-hay="vampiric aura vampiricaura close feeding. anything that dies near you gives back 2 hp. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#vampiricaura" style="color:var(--uncommon)">Vampiric Aura</a><span class="r-key">VampiricAura</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#vampiricaura" style="color:var(--uncommon)">Vampiric Aura</a></div>
         <div class="r-desc">Close feeding. Anything that dies near you gives back 2 HP.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="adrenaline" style="--stripe:var(--rare)" data-hay="adrenaline adrenaline cornered animal. orb damage climbs as your health falls, up to +80% at death's door. rare">
-        <div class="r-name" data-anchor><a href="cards.html#adrenaline" style="color:var(--rare)">Adrenaline</a><span class="r-key">Adrenaline</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#adrenaline" style="color:var(--rare)">Adrenaline</a></div>
         <div class="r-desc">Cornered animal. Orb damage climbs as your health falls, up to +80% at death's door.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="berserkercore" style="--stripe:var(--rare)" data-hay="berserker core berserkercore blood frenzy. each kill adds speed &amp; damage. stacks up to 8, lost on hit. rare">
-        <div class="r-name" data-anchor><a href="cards.html#berserkercore" style="color:var(--rare)">Berserker Core</a><span class="r-key">BerserkerCore</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#berserkercore" style="color:var(--rare)">Berserker Core</a></div>
         <div class="r-desc">Blood frenzy. Each kill adds speed &amp; damage. Stacks up to 8, lost on hit.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="bloodfeast" style="--stripe:var(--rare)" data-hay="blood feast bloodfeast trade up. killing anything within 3s of being hurt restores 4 hp. rare">
-        <div class="r-name" data-anchor><a href="cards.html#bloodfeast" style="color:var(--rare)">Blood Feast</a><span class="r-key">BloodFeast</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#bloodfeast" style="color:var(--rare)">Blood Feast</a></div>
         <div class="r-desc">Trade up. Killing anything within 3s of being hurt restores 4 HP.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="bloodmoney" style="--stripe:var(--rare)" data-hay="blood money bloodmoney paid in red. kills drop double essence while you are below half health. rare">
-        <div class="r-name" data-anchor><a href="cards.html#bloodmoney" style="color:var(--rare)">Blood Money</a><span class="r-key">BloodMoney</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#bloodmoney" style="color:var(--rare)">Blood Money</a></div>
         <div class="r-desc">Paid in red. Kills drop double essence while you are below half health.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="hemorrhage" style="--stripe:var(--rare)" data-hay="hemorrhage hemorrhage deep cuts. each bleed stack on an enemy makes it take 2% more damage from everything, up to 10 stacks. rare">
-        <div class="r-name" data-anchor><a href="cards.html#hemorrhage" style="color:var(--rare)">Hemorrhage</a><span class="r-key">Hemorrhage</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#hemorrhage" style="color:var(--rare)">Hemorrhage</a></div>
         <div class="r-desc">Deep cuts. Each bleed stack on an enemy makes it take 2% more damage from everything, up to 10 stacks.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="dep">needs <a href="cards.html#bleed" style="color:var(--uncommon)">Open Wound</a></div></div>
       </div>
       <div class="row" id="soulharvest" style="--stripe:var(--rare)" data-hay="soul harvest soulharvest reaping. every 8th enemy that dies leaves a soul that restores 6 hp. rare">
-        <div class="r-name" data-anchor><a href="cards.html#soulharvest" style="color:var(--rare)">Soul Harvest</a><span class="r-key">SoulHarvest</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#soulharvest" style="color:var(--rare)">Soul Harvest</a></div>
         <div class="r-desc">Reaping. Every 8th enemy that dies leaves a soul that restores 6 HP.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="bloodpact" style="--stripe:var(--epic)" data-hay="blood pact bloodpact signed in blood. orb damage +50%, but you no longer heal between waves. epic">
-        <div class="r-name" data-anchor><a href="cards.html#bloodpact" style="color:var(--epic)">Blood Pact</a><span class="r-key">BloodPact</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#bloodpact" style="color:var(--epic)">Blood Pact</a></div>
         <div class="r-desc">Signed in blood. Orb damage +50%, but you no longer heal between waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="bloodprice" style="--stripe:var(--epic)" data-hay="blood price bloodprice paid in full. orb damage +1% for every 1% of health you are missing, but all healing is halved. epic">
-        <div class="r-name" data-anchor><a href="cards.html#bloodprice" style="color:var(--epic)">Blood Price</a><span class="r-key">BloodPrice</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#bloodprice" style="color:var(--epic)">Blood Price</a></div>
         <div class="r-desc">Paid in full. Orb damage +1% for every 1% of health you are missing, but all healing is halved.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="quickening" style="--stripe:var(--epic)" data-hay="quickening quickening blood in the air. each kill makes you faster, stacking up to 10. every hit you take costs 4 stacks. epic">
-        <div class="r-name" data-anchor><a href="cards.html#quickening" style="color:var(--epic)">Quickening</a><span class="r-key">Quickening</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#quickening" style="color:var(--epic)">Quickening</a></div>
         <div class="r-desc">Blood in the air. Each kill makes you faster, stacking up to 10. Every hit you take costs 4 stacks.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="rampage" style="--stripe:var(--epic)" data-hay="rampage rampage feeding frenzy. each kill makes the orb 5% bigger and 4% stronger, up to 10. shrinks back between kills. epic">
-        <div class="r-name" data-anchor><a href="cards.html#rampage" style="color:var(--epic)">Rampage</a><span class="r-key">Rampage</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#rampage" style="color:var(--epic)">Rampage</a></div>
         <div class="r-desc">Feeding frenzy. Each kill makes the orb 5% bigger and 4% stronger, up to 10. Shrinks back between kills.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="vampireorb" style="--stripe:var(--epic)" data-hay="vampire orb vampireorb insatiable hunger. life steal heals +1 extra hp per kill per stack. epic">
-        <div class="r-name" data-anchor><a href="cards.html#vampireorb" style="color:var(--epic)">Vampire Orb</a><span class="r-key">VampireOrb</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#vampireorb" style="color:var(--epic)">Vampire Orb</a></div>
         <div class="r-desc">Insatiable hunger. Life Steal heals +1 extra HP per kill per stack.</div>
-        <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="tot">stacks (up to 2)</div><div class="dep">needs <a href="cards.html#lifesteal" style="color:var(--uncommon)">Life Steal</a></div></div>
+        <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div><div class="tot">up to 2 times</div><div class="dep">needs <a href="cards.html#lifesteal" style="color:var(--uncommon)">Life Steal</a></div></div>
       </div>
-      <div class="row" id="exsanguinate" style="--stripe:var(--legendary)" data-hay="exsanguinate exsanguinate drain them. bleed stacks bleed separately -- each deals its own tick, up to 5 at once -- and every direct hit adds a stack. legendary">
-        <div class="r-name" data-anchor><a href="cards.html#exsanguinate" style="color:var(--legendary)">Exsanguinate</a><span class="r-key">Exsanguinate</span></div>
-        <div class="r-desc">Drain them. Bleed stacks bleed separately -- each deals its own tick, up to 5 at once -- and every direct hit adds a stack.</div>
+      <div class="row" id="exsanguinate" style="--stripe:var(--legendary)" data-hay="exsanguinate exsanguinate drain them. bleed stacks bleed separately – each deals its own tick, up to 5 at once – and every direct hit adds a stack. legendary">
+        <div class="r-name" data-anchor><a href="cards.html#exsanguinate" style="color:var(--legendary)">Exsanguinate</a></div>
+        <div class="r-desc">Drain them. Bleed stacks bleed separately – each deals its own tick, up to 5 at once – and every direct hit adds a stack.</div>
         <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div><div class="dep">needs <a href="cards.html#bleed" style="color:var(--uncommon)">Open Wound</a></div></div>
       </div>
     </div>
@@ -207,13 +207,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="family-beast.html"><img class="fam-ic" src="assets/img/family/beast.png" alt="">Beast →</a>
     </p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bosses · Ricochet Ritual</title>
-<meta name="description" content="One boss for each place, equally strong, and each asking something different of you.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<meta name="description" content="One for each map, every tenth wave. They are equally strong, and each fights in its own way.">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,87 +14,77 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="bosses-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html" aria-current="page"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html" aria-current="page">Bosses</a><div class="toc"><a href="#rotation">Who comes where</a><a href="#elderoak">Elder Oak</a><a href="#snowbeast">Snow Beast</a><a href="#dreadsovereign">Dread Sovereign</a><a href="#collector">Collector</a><a href="#palerevenant">Pale Revenant</a></div>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html">Families</a>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#rotation">Who comes where</a><a href="#elderoak">ELDER OAK</a><a href="#snowbeast">SNOW BEAST</a><a href="#dreadsovereign">DREAD SOVEREIGN</a><a href="#collector">THE COLLECTOR</a><a href="#palerevenant">PALE REVENANT</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/boss-DreadSovereign.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Bosses</h1>
-      <p>One boss for each place, equally strong, and each asking something different of you.</p>
+      <p>One for each map, every tenth wave. They are equally strong, and each fights in its own way.</p>
     </div>
-    <div class="note"><b>Every place has its own boss</b>, and it comes on every boss wave there. All
-  four have the same health and damage, so what sets them apart is how they fight. They pay the
-  same on death too: a large flat heal on the spot, plus one extra card banked for the
-  next time the upgrade screen opens — banked rather than granted, because that screen is not
-  showing mid-wave. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
+    <div class="note">All four have the same health and damage; what sets them apart is how they fight. A dead boss heals you a lot on
+  the spot and adds one extra card to your next pick. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
   <br><br>
-  <b>Bosses shrug off most knockback</b>, applied where every push in the game goes through. A boss is also never pulled back
-  toward you as a straggler, and no boss counts toward Full Bestiary — they have achievements of
-  their own.
+  Only a few enemies come with a boss: there are never more than five alive at once, the boss included. Bosses can hardly be pushed
+  around, but they are slow enough that you can always outrun them.
   <br><br>
-  <b>A boss wave is the boss's fight.</b> Only a small escort comes with it, and no more than
-  five enemies are alive at once, the boss included. No boss summons help.
-  <br><br>
-  <b>Every boss is tougher than the last.</b> Every boss carries ×1.3 health and ×1.15 damage,
-  and the Nth boss of a run also gets ×1.75<sup>N</sup> health and ×1.15<sup>N</sup> damage on
-  top of the ordinary wave ramp — see
-  <a href="waves.html#shape">how enemies scale</a>. Their speed stays on a gentler ramp than
-  everything else, so they can always be outrun.</div>
+  Each boss of a run is tougher than the last. Every one has ×1.3 health and ×1.15 damage, and the Nth also gets
+  ×1.75<sup>N</sup> health and ×1.15<sup>N</sup> damage, on top of <a href="waves.html#shape">how all enemies grow</a>.</div>
 
     <h2 id="rotation">Who comes where</h2>
     <p>
-      A boss arrives every tenth wave, and which one depends on the place:
+      A boss comes every tenth wave. Which one depends on the map:
     </p>
+    <div class="lineup stone">
+      <a href="#elderoak"><span class="sprite" role="img" aria-label="Elder Oak" style="--w:246;--h:216;--n:10;--s:1;background-image:url(assets/img/enemies/ElderOak.png)"></span>Elder Oak</a>
+      <a href="#snowbeast"><span class="sprite" role="img" aria-label="Snow Beast" style="--w:198;--h:178;--n:10;--s:1;background-image:url(assets/img/enemies/SnowBeast.png)"></span>Snow Beast</a>
+      <a href="#dreadsovereign"><span class="sprite" role="img" aria-label="Dread Sovereign" style="--w:77;--h:91;--n:10;--s:2;background-image:url(assets/img/enemies/DreadSovereign.png)"></span>Dread Sovereign</a>
+      <a href="#collector"><span class="sprite" role="img" aria-label="Collector" style="--w:46;--h:98;--n:12;--s:2;background-image:url(assets/img/enemies/Collector.png)"></span>Collector</a>
+    </div>
     <table>
-      <thead><tr><th>Place</th><th>Boss</th><th></th></tr></thead>
+      <thead><tr><th>Map</th><th>Boss</th><th></th></tr></thead>
       <tbody>
-        <tr><td>MOSSY FOREST</td><td><a href="#elderoak">ELDER OAK</a></td><td>The Mossy Forest's boss. Slow, and everything it does is told well ahead, but the ground itself fights for it.</td></tr>
-        <tr><td>FROZEN GRAVEYARD</td><td><a href="#snowbeast">SNOW BEAST</a></td><td>The Frozen Graveyard's boss. Every attack is shown first, and each asks you to leave a different shape.</td></tr>
-        <tr><td>EMBER RUINS</td><td><a href="#dreadsovereign">DREAD SOVEREIGN</a></td><td>The Ember Ruins' boss, a siege engine. It walks, and the fight is read from a distance.</td></tr>
-        <tr><td>THE DUNGEON</td><td><a href="#collector">THE COLLECTOR</a></td><td>The Dungeon's boss, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives.</td></tr>
+        <tr><td>Mossy Forest</td><td><a href="#elderoak">Elder Oak</a></td><td>The Mossy Forest's boss. Slow, and it warns you well ahead, but the ground itself fights for it.</td></tr>
+        <tr><td>Frozen Graveyard</td><td><a href="#snowbeast">Snow Beast</a></td><td>The Frozen Graveyard's boss. Every attack is shown first, and each one covers a different shape.</td></tr>
+        <tr><td>Ember Ruins</td><td><a href="#dreadsovereign">Dread Sovereign</a></td><td>The Ember Ruins' boss. It walks slowly and fights from far away.</td></tr>
+        <tr><td>The Dungeon</td><td><a href="#collector">Collector</a></td><td>The Dungeon's boss. It takes your three best cards and keeps them until it dies.</td></tr>
       </tbody>
     </table>
 
-    <h2 id="elderoak">ELDER OAK</h2>
-    <div class="beast" style="--stripe:var(--legendary)">
-      <div class="portrait"><img src="assets/img/ElderOak.png" alt="ElderOak" loading="lazy" width="82"></div>
-      <div class="beast-body">
-        <div class="beast-head">
-          <h3>The Mossy Forest's boss</h3>
-          <span class="badge">Boss</span>
-        </div>
-        <p>A tree that has had enough, and the first boss most players meet. It is slow and everything
+    <h2 id="elderoak">Elder Oak</h2>
+    <figure><img src="assets/img/maps/boss-ElderOak.png" width="1200" height="640" alt="Elder Oak in Mossy Forest" loading="lazy"><figcaption>In <a href="maps.html#place-forest">Mossy Forest</a></figcaption></figure>
+    <h3>The Mossy Forest's boss</h3>
+    <p>A tree that has had enough, and the first boss most players meet. It is slow and everything
            it does is told well ahead, but the ground is on its side.</p>
-        <div class="statline"><span class="stat">base HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>58</b></span><span class="stat">contact <b>20</b></span><span class="stat">hitbox <b>62×70</b></span><span class="stat">scale <b>×1</b></span></div>
-      </div>
-    </div>
+    <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>1.2 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
     <table>
       <thead><tr><th>Move</th><th>What it does</th></tr></thead>
       <tbody>
@@ -113,19 +103,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </table>
     <p>Beating it for the first time opens the Frozen Graveyard.</p>
 
-    <h2 id="snowbeast">SNOW BEAST</h2>
-    <div class="beast" style="--stripe:var(--legendary)">
-      <div class="portrait"><img src="assets/img/SnowBeast.png" alt="SnowBeast" loading="lazy" width="82"></div>
-      <div class="beast-body">
-        <div class="beast-head">
-          <h3>The Frozen Graveyard's boss</h3>
-          <span class="badge">Boss</span>
-        </div>
-        <p>Everything he does lands somewhere you were shown first, and each attack asks you to leave
+    <h2 id="snowbeast">Snow Beast</h2>
+    <figure><img src="assets/img/maps/boss-SnowBeast.png" width="1200" height="640" alt="Snow Beast in Frozen Graveyard" loading="lazy"><figcaption>In <a href="maps.html#place-graveyard">Frozen Graveyard</a></figcaption></figure>
+    <h3>The Frozen Graveyard's boss</h3>
+    <p>Everything he does lands somewhere you were shown first, and each attack asks you to leave
            a different shape.</p>
-        <div class="statline"><span class="stat">base HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>74</b></span><span class="stat">contact <b>20</b></span><span class="stat">hitbox <b>66×68</b></span><span class="stat">scale <b>×1</b></span></div>
-      </div>
-    </div>
+    <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>1.5 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
     <table>
       <thead><tr><th>Move</th><th>What it does</th></tr></thead>
       <tbody>
@@ -143,20 +126,13 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p>Beating him for the first time opens the Ember Ruins, and gives you the <b>Yeti</b> skin and
             the <b>Snowbeast</b> orb, which are not for sale.</p>
 
-    <h2 id="dreadsovereign">DREAD SOVEREIGN</h2>
-    <div class="beast" style="--stripe:var(--legendary)">
-      <div class="portrait"><img src="assets/img/DreadSovereign.png" alt="DreadSovereign" loading="lazy" width="82"></div>
-      <div class="beast-body">
-        <div class="beast-head">
-          <h3>The Ember Ruins' boss</h3>
-          <span class="badge">Boss</span>
-        </div>
-        <p>A siege engine. It moves at a walking pace and the whole fight is read from a
+    <h2 id="dreadsovereign">Dread Sovereign</h2>
+    <figure><img src="assets/img/maps/boss-DreadSovereign.png" width="1200" height="640" alt="Dread Sovereign in Ember Ruins" loading="lazy"><figcaption>In <a href="maps.html#place-ruins">Ember Ruins</a></figcaption></figure>
+    <h3>The Ember Ruins' boss</h3>
+    <p>A siege engine. It moves at a walking pace and the whole fight is read from a
            distance — every attack announces itself long before it lands, and every one of them
            is survivable by moving.</p>
-        <div class="statline"><span class="stat">base HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>42</b></span><span class="stat">contact <b>20</b></span><span class="stat">hitbox <b>74×66</b></span><span class="stat">scale <b>×2.4</b></span></div>
-      </div>
-    </div>
+    <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
     <table>
       <thead><tr><th>Move</th><th>What it does</th></tr></thead>
       <tbody>
@@ -192,21 +168,14 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
             length is added to it, so it never does two things at once. Beating it for the first time
             opens the Dungeon.</p>
 
-    <h2 id="collector">THE COLLECTOR</h2>
-    <div class="beast" style="--stripe:var(--legendary)">
-      <div class="portrait"><img src="assets/img/Collector.png" alt="Collector" loading="lazy" width="82"></div>
-      <div class="beast-body">
-        <div class="beast-head">
-          <h3>The Dungeon's boss</h3>
-          <span class="badge">Boss</span>
-        </div>
-        <p>The one that tests your build rather than your footwork. It arrives and <b>takes your
+    <h2 id="collector">Collector</h2>
+    <figure><img src="assets/img/maps/boss-Collector.png" width="1200" height="640" alt="Collector in The Dungeon" loading="lazy"><figcaption>In <a href="maps.html#place-dungeon">The Dungeon</a></figcaption></figure>
+    <h3>The Dungeon's boss</h3>
+    <p>The one that tests your build rather than your footwork. It arrives and <b>takes your
            three best cards</b> — highest rarity first, then whichever has done the most damage
            this run — and holds them, circling its head and named under its health bar, until it
            dies. Then every one comes back.</p>
-        <div class="statline"><span class="stat">base HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>70</b></span><span class="stat">contact <b>20</b></span><span class="stat">hitbox <b>70×66</b></span><span class="stat">scale <b>×1.9</b></span></div>
-      </div>
-    </div>
+    <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>1.4 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
     <table>
       <thead><tr><th>Move</th><th>What it does</th></tr></thead>
       <tbody>
@@ -221,18 +190,18 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
                             wears a padlock, the health bar names them in their rarity colours,
                             and your <b>[U] upgrade list</b> keeps them, dimmed and chained, marked
                             <em>held by the Collector</em>, until it dies.</td></tr>
-        <tr><td>Coin fan</td><td>Aimed fans of gold coins — 5, 7 then 9 wide, two or three rounds, each
-                           round shifted half a gap. Unlike the Sovereign's patterns these die on
+        <tr><td>Coin fan</td><td>Aimed fans of gold coins — 4, 5 then 6 wide, two or three rounds, each
+                           round shifted half a gap. There is room to stand between two coins. Unlike the Sovereign's patterns these die on
                            whatever they hit: cover is a real answer here.</td></tr>
-        <tr><td>Snatch</td><td>A grab lane locked on you, drawn for 0.7s. Still inside it when it closes
+        <tr><td>Snatch</td><td>A grab lane locked on you, drawn for 0.8s. Still inside it when it closes
                          and you are hit and yanked across the floor to its feet. Measured from the
                          same point and at the same width the lane is drawn.</td></tr>
         <tr><td>Vault</td><td>Three, four then five chests thrown at marked spots around you, one always on
                         you. They break open where they land and the coins fly out.</td></tr>
         <tr><td>Bags</td><td>Money bags lobbed at you, smaller and quicker than the chests, that burst the
                        same way.</td></tr>
-        <tr><td>Spill</td><td>Phase two onwards. It empties a purse at you: a stream of coins that sweeps from
-                        side to side. Walk with it.</td></tr>
+        <tr><td>Spill</td><td>Phase two onwards. It empties a purse at you: handfuls of coins, thrown from side to
+                        side. Step through between two of them.</td></tr>
         <tr><td>Hoard</td><td>If you are within 200px when its next attack comes up, a ring of coins
                         outward instead. It does not want you near.</td></tr>
         <tr><td>Blink</td><td>It steps away to somewhere at range and clear of scenery, and the next
@@ -243,20 +212,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p>It keeps its distance and strafes, like a merchant behind a counter: the other bosses
             come to you, so this one makes you do the chasing.</p>
 
-    <h2 id="palerevenant">PALE REVENANT</h2>
-    <div class="beast" style="--stripe:var(--legendary)">
-      <div class="portrait"><img src="assets/img/PaleRevenant.png" alt="PaleRevenant" loading="lazy" width="82"></div>
-      <div class="beast-body">
-        <div class="beast-head">
-          <h3>No place's boss</h3>
-          <span class="badge">Boss</span>
-        </div>
-        <p>Only the F3 developer menu brings this one. The opposite of the Sovereign: nearly three times the Sovereign's
+    <h2 id="palerevenant">Pale Revenant</h2>
+    <h3>No place's boss</h3>
+    <p>Only the F3 developer menu brings this one. The opposite of the Sovereign: nearly three times the Sovereign's
            speed, not one projectile, and every move a commitment you beat by moving rather than
            by standing somewhere clever.</p>
-        <div class="statline"><span class="stat">base HP <b>2000</b></span><span class="stat">essence <b>30–45</b></span><span class="stat">speed <b>120</b></span><span class="stat">contact <b>20</b></span><span class="stat">hitbox <b>58×58</b></span><span class="stat">scale <b>×2.1</b></span></div>
-      </div>
-    </div>
+    <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>2.4 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
     <table>
       <thead><tr><th>Move</th><th>What it does</th></tr></thead>
       <tbody>
@@ -291,13 +252,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
             has to stay an answer, or the fight stops being about reading it and becomes a
             question about whether blink is up.</p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

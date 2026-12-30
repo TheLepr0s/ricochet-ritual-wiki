@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frost · Ricochet Ritual</title>
 <meta name="description" content="Chills, freezes, and what shatters afterwards.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,37 +14,38 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="family-frost-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html" aria-current="page"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html" aria-current="page">Families</a><div class="toc"><a href="#start">Starting with Frost</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#start">Starting with Frost</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/ruins.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Frost</h1>
       <p>Chills, freezes, and what shatters afterwards.</p>
@@ -53,27 +54,26 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="start">Starting with Frost</h2>
     <p>
-      Pick Frost on the circle before a run and the run starts with one of these 4, at random — Frost's weakest cards that a fresh run can be dealt.
-      See <a href="families.html#start">choosing a family</a>.
+      Pick Frost on the circle before a run and the run starts with one of these 4, at random.
     </p>
     <div class="rows">
       <div class="row" id="start-coldreturn" style="--stripe:var(--uncommon)" data-hay="cold return coldreturn chill wind. a recalled orb chills everything within 1.5 m of its path home for 2s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#coldreturn" style="color:var(--uncommon)">Cold Return</a><span class="r-key">ColdReturn</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#coldreturn" style="color:var(--uncommon)">Cold Return</a></div>
         <div class="r-desc">Chill wind. A recalled orb chills everything within 1.5 m of its path home for 2s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-freezingshot" style="--stripe:var(--uncommon)" data-hay="freezing shot freezingshot chill to the bone. hit an enemy twice in 3s to freeze them solid for 2s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#freezingshot" style="color:var(--uncommon)">Freezing Shot</a><span class="r-key">FreezingShot</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#freezingshot" style="color:var(--uncommon)">Freezing Shot</a></div>
         <div class="r-desc">Chill to the bone. Hit an enemy twice in 3s to freeze them solid for 2s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-frozencourt" style="--stripe:var(--uncommon)" data-hay="frozen court frozencourt icy wake. orb trail slows enemies by 65% while they stand in it. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#frozencourt" style="color:var(--uncommon)">Frozen Court</a><span class="r-key">FrozenCourt</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#frozencourt" style="color:var(--uncommon)">Frozen Court</a></div>
         <div class="r-desc">Icy wake. Orb trail slows enemies by 65% while they stand in it.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-hoarfrost" style="--stripe:var(--uncommon)" data-hay="hoarfrost hoarfrost cold touch. every direct hit slows the enemy by 40% for 1.5 seconds. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#hoarfrost" style="color:var(--uncommon)">Hoarfrost</a><span class="r-key">Hoarfrost</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#hoarfrost" style="color:var(--uncommon)">Hoarfrost</a></div>
         <div class="r-desc">Cold touch. Every direct hit slows the enemy by 40% for 1.5 seconds.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
@@ -91,19 +91,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Frost cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Lingering Cold</b></div>
+              <div class="tier-name"><b>Lingering Cold</b></div>
               <div class="tier-desc">Your chills last 2s longer.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="4 Frost cards">4</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Ice Rink</b></div>
+              <div class="tier-name"><b>Ice Rink</b></div>
               <div class="tier-desc">The orb loses no speed bouncing off frozen enemies.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Frost cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Frostbite</b></div>
+              <div class="tier-name"><b>Frostbite</b></div>
               <div class="tier-desc">A frozen enemy that dies bursts into an ice nova that freezes everything near it, so it chains through a frozen crowd.</div>
             </div>
           </li></ol>
@@ -130,77 +130,77 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="rows">
       <div class="row" id="coldreturn" style="--stripe:var(--uncommon)" data-hay="cold return coldreturn chill wind. a recalled orb chills everything within 1.5 m of its path home for 2s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#coldreturn" style="color:var(--uncommon)">Cold Return</a><span class="r-key">ColdReturn</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#coldreturn" style="color:var(--uncommon)">Cold Return</a></div>
         <div class="r-desc">Chill wind. A recalled orb chills everything within 1.5 m of its path home for 2s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="coldsnap" style="--stripe:var(--uncommon)" data-hay="cold snap coldsnap numbing chill. chilled and frozen enemies deal 25% less damage to you. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#coldsnap" style="color:var(--uncommon)">Cold Snap</a><span class="r-key">ColdSnap</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#coldsnap" style="color:var(--uncommon)">Cold Snap</a></div>
         <div class="r-desc">Numbing chill. Chilled and frozen enemies deal 25% less damage to you.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="freezingshot" style="--stripe:var(--uncommon)" data-hay="freezing shot freezingshot chill to the bone. hit an enemy twice in 3s to freeze them solid for 2s. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#freezingshot" style="color:var(--uncommon)">Freezing Shot</a><span class="r-key">FreezingShot</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#freezingshot" style="color:var(--uncommon)">Freezing Shot</a></div>
         <div class="r-desc">Chill to the bone. Hit an enemy twice in 3s to freeze them solid for 2s.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="frozencourt" style="--stripe:var(--uncommon)" data-hay="frozen court frozencourt icy wake. orb trail slows enemies by 65% while they stand in it. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#frozencourt" style="color:var(--uncommon)">Frozen Court</a><span class="r-key">FrozenCourt</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#frozencourt" style="color:var(--uncommon)">Frozen Court</a></div>
         <div class="r-desc">Icy wake. Orb trail slows enemies by 65% while they stand in it.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="hoarfrost" style="--stripe:var(--uncommon)" data-hay="hoarfrost hoarfrost cold touch. every direct hit slows the enemy by 40% for 1.5 seconds. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#hoarfrost" style="color:var(--uncommon)">Hoarfrost</a><span class="r-key">Hoarfrost</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#hoarfrost" style="color:var(--uncommon)">Hoarfrost</a></div>
         <div class="r-desc">Cold touch. Every direct hit slows the enemy by 40% for 1.5 seconds.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="coldfront" style="--stripe:var(--rare)" data-hay="cold front coldfront frosted walls. every wall bounce leaves a 1.5 m patch of frost for 3s that chills whatever crosses it. rare">
-        <div class="r-name" data-anchor><a href="cards.html#coldfront" style="color:var(--rare)">Cold Front</a><span class="r-key">ColdFront</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#coldfront" style="color:var(--rare)">Cold Front</a></div>
         <div class="r-desc">Frosted walls. Every wall bounce leaves a 1.5 m patch of frost for 3s that chills whatever crosses it.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="deepfreeze" style="--stripe:var(--rare)" data-hay="deep freeze deepfreeze colder still. every freeze you cause lasts 0.5s longer, per stack. rare">
-        <div class="r-name" data-anchor><a href="cards.html#deepfreeze" style="color:var(--rare)">Deep Freeze</a><span class="r-key">DeepFreeze</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#deepfreeze" style="color:var(--rare)">Deep Freeze</a></div>
         <div class="r-desc">Colder still. Every freeze you cause lasts 0.5s longer, per stack.</div>
-        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 3)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">up to 3 times</div></div>
       </div>
       <div class="row" id="frostbite" style="--stripe:var(--rare)" data-hay="frostbite frostbite cold shatter. a frozen enemy that dies bursts into an ice nova, damaging and chilling the rest. grows with the waves. rare">
-        <div class="r-name" data-anchor><a href="cards.html#frostbite" style="color:var(--rare)">Frostbite</a><span class="r-key">Frostbite</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#frostbite" style="color:var(--rare)">Frostbite</a></div>
         <div class="r-desc">Cold shatter. A frozen enemy that dies bursts into an ice nova, damaging and chilling the rest. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="dep">needs <a href="cards.html#freezingshot" style="color:var(--uncommon)">Freezing Shot</a></div></div>
       </div>
       <div class="row" id="leechfield" style="--stripe:var(--rare)" data-hay="leech field leechfield draining chill. enemies standing in your frost trail slowly heal you for 0.5 hp/s. rare">
-        <div class="r-name" data-anchor><a href="cards.html#leechfield" style="color:var(--rare)">Leech Field</a><span class="r-key">LeechField</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#leechfield" style="color:var(--rare)">Leech Field</a></div>
         <div class="r-desc">Draining chill. Enemies standing in your frost trail slowly heal you for 0.5 HP/s.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="dep">needs <a href="cards.html#frozencourt" style="color:var(--uncommon)">Frozen Court</a></div></div>
       </div>
       <div class="row" id="permafrost" style="--stripe:var(--rare)" data-hay="permafrost permafrost spreading cold. a frozen enemy chills every enemy that touches it. rare">
-        <div class="r-name" data-anchor><a href="cards.html#permafrost" style="color:var(--rare)">Permafrost</a><span class="r-key">Permafrost</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#permafrost" style="color:var(--rare)">Permafrost</a></div>
         <div class="r-desc">Spreading cold. A frozen enemy chills every enemy that touches it.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="shatter" style="--stripe:var(--rare)" data-hay="shatter shatter break the ice. hitting a frozen enemy deals 30% more damage. rare">
-        <div class="r-name" data-anchor><a href="cards.html#shatter" style="color:var(--rare)">Shatter</a><span class="r-key">Shatter</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#shatter" style="color:var(--rare)">Shatter</a></div>
         <div class="r-desc">Break the ice. Hitting a frozen enemy deals 30% more damage.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="dep">needs <a href="cards.html#freezingshot" style="color:var(--uncommon)">Freezing Shot</a></div></div>
       </div>
       <div class="row" id="absolutezero" style="--stripe:var(--epic)" data-hay="absolute zero absolutezero flash freeze. every 15th hit you land freezes every enemy within 3 m of the orb for 1.5 seconds. epic">
-        <div class="r-name" data-anchor><a href="cards.html#absolutezero" style="color:var(--epic)">Absolute Zero</a><span class="r-key">AbsoluteZero</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#absolutezero" style="color:var(--epic)">Absolute Zero</a></div>
         <div class="r-desc">Flash freeze. Every 15th hit you land freezes every enemy within 3 m of the orb for 1.5 seconds.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="iceage" style="--stripe:var(--epic)" data-hay="ice age iceage long winter. the orb chills everything within 1.5 m of its path, and an enemy kept chilled for 3s straight freezes for 1.5s. epic">
-        <div class="r-name" data-anchor><a href="cards.html#iceage" style="color:var(--epic)">Ice Age</a><span class="r-key">IceAge</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#iceage" style="color:var(--epic)">Ice Age</a></div>
         <div class="r-desc">Long winter. The orb chills everything within 1.5 m of its path, and an enemy kept chilled for 3s straight freezes for 1.5s.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="whiteout" style="--stripe:var(--epic)" data-hay="whiteout whiteout blizzard. every 10th enemy you freeze chills every enemy within 14 m for 2s. epic">
-        <div class="r-name" data-anchor><a href="cards.html#whiteout" style="color:var(--epic)">Whiteout</a><span class="r-key">Whiteout</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#whiteout" style="color:var(--epic)">Whiteout</a></div>
         <div class="r-desc">Blizzard. Every 10th enemy you freeze chills every enemy within 14 m for 2s.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="coldstorage" style="--stripe:var(--legendary)" data-hay="cold storage coldstorage frozen debt. your freezes last 1.5s longer, and a frozen enemy banks every point of damage it takes. when the freeze breaks, it takes twice the bank at once. bosses bank half. legendary">
-        <div class="r-name" data-anchor><a href="cards.html#coldstorage" style="color:var(--legendary)">Cold Storage</a><span class="r-key">ColdStorage</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#coldstorage" style="color:var(--legendary)">Cold Storage</a></div>
         <div class="r-desc">Frozen debt. Your freezes last 1.5s longer, and a frozen enemy banks every point of damage it takes. When the freeze breaks, it takes twice the bank at once. Bosses bank half.</div>
         <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div></div>
       </div>
@@ -217,13 +217,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="family-storm.html"><img class="fam-ic" src="assets/img/family/storm.png" alt="">Storm →</a>
     </p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

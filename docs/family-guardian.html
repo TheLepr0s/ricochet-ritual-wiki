@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guardian · Ricochet Ritual</title>
 <meta name="description" content="Health, armour, shields and retaliation.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,37 +14,38 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="family-guardian-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html" aria-current="page"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html" aria-current="page">Families</a><div class="toc"><a href="#start">Starting with Guardian</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#start">Starting with Guardian</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/ruins.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Guardian</h1>
       <p>Health, armour, shields and retaliation.</p>
@@ -53,14 +54,13 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="start">Starting with Guardian</h2>
     <p>
-      Pick Guardian on the circle before a run and the run starts with this card — Guardian's weakest card that a fresh run can be dealt.
-      See <a href="families.html#start">choosing a family</a>.
+      Pick Guardian on the circle before a run and the run starts with this card.
     </p>
     <div class="rows">
       <div class="row" id="start-wizardhealth" style="--stripe:var(--common)" data-hay="vitality wizardhealth fortify your body. max hp +10, healed immediately. common">
-        <div class="r-name" data-anchor><a href="cards.html#wizardhealth" style="color:var(--common)">Vitality</a><span class="r-key">WizardHealth</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#wizardhealth" style="color:var(--common)">Vitality</a></div>
         <div class="r-desc">Fortify your body. Max HP +10, healed immediately.</div>
-        <div class="r-meta"><div class="per" style="color:var(--common)">common</div><div class="tot">stacks (up to 10)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--common)">common</div><div class="tot">up to 10 times</div></div>
       </div>
     </div>
 
@@ -76,19 +76,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Guardian cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Small Shield</b></div>
+              <div class="tier-name"><b>Small Shield</b></div>
               <div class="tier-desc">A 15-point shield that comes back after 4s without being hit.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Guardian cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Bulwark</b></div>
+              <div class="tier-name"><b>Bulwark</b></div>
               <div class="tier-desc">A hit your Ward or Spinning Guard stops stuns the attacker for 0.5s.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Guardian cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Reckoning</b></div>
+              <div class="tier-name"><b>Reckoning</b></div>
               <div class="tier-desc">Taking damage sets off a 4 m nova for 200% orb damage that stuns for 1s. Once every 5s.</div>
             </div>
           </li></ol>
@@ -115,82 +115,82 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="rows">
       <div class="row" id="wizardhealth" style="--stripe:var(--common)" data-hay="vitality wizardhealth fortify your body. max hp +10, healed immediately. common">
-        <div class="r-name" data-anchor><a href="cards.html#wizardhealth" style="color:var(--common)">Vitality</a><span class="r-key">WizardHealth</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#wizardhealth" style="color:var(--common)">Vitality</a></div>
         <div class="r-desc">Fortify your body. Max HP +10, healed immediately.</div>
-        <div class="r-meta"><div class="per" style="color:var(--common)">common</div><div class="tot">stacks (up to 10)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--common)">common</div><div class="tot">up to 10 times</div></div>
       </div>
       <div class="row" id="ironskin" style="--stripe:var(--uncommon)" data-hay="iron skin ironskin hardened body. after being hit you are safe for 0.25s longer. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#ironskin" style="color:var(--uncommon)">Iron Skin</a><span class="r-key">IronSkin</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#ironskin" style="color:var(--uncommon)">Iron Skin</a></div>
         <div class="r-desc">Hardened body. After being hit you are safe for 0.25s longer.</div>
-        <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div><div class="tot">stacks (up to 3)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div><div class="tot">up to 3 times</div></div>
       </div>
       <div class="row" id="safehands" style="--stripe:var(--uncommon)" data-hay="safe hands safehands practised hands. catching the orb makes you invulnerable for 0.6 seconds. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#safehands" style="color:var(--uncommon)">Safe Hands</a><span class="r-key">SafeHands</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#safehands" style="color:var(--uncommon)">Safe Hands</a></div>
         <div class="r-desc">Practised hands. Catching the orb makes you invulnerable for 0.6 seconds.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="aegis" style="--stripe:var(--rare)" data-hay="aegis aegis guarded. your orb swats enemy projectiles out of the air, even at a standstill. rare">
-        <div class="r-name" data-anchor><a href="cards.html#aegis" style="color:var(--rare)">Aegis</a><span class="r-key">Aegis</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#aegis" style="color:var(--rare)">Aegis</a></div>
         <div class="r-desc">Guarded. Your orb swats enemy projectiles out of the air, even at a standstill.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="kineticplating" style="--stripe:var(--rare)" data-hay="kinetic plating kineticplating force into armour. every 8 orb hits you land build 8 points of shield. rare">
-        <div class="r-name" data-anchor><a href="cards.html#kineticplating" style="color:var(--rare)">Kinetic Plating</a><span class="r-key">KineticPlating</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#kineticplating" style="color:var(--rare)">Kinetic Plating</a></div>
         <div class="r-desc">Force into armour. Every 8 orb hits you land build 8 points of shield.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="overflow" style="--stripe:var(--rare)" data-hay="overflow overflow nothing wasted. half of any healing above full hp becomes a shield instead of vanishing. rare">
-        <div class="r-name" data-anchor><a href="cards.html#overflow" style="color:var(--rare)">Overflow</a><span class="r-key">Overflow</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#overflow" style="color:var(--rare)">Overflow</a></div>
         <div class="r-desc">Nothing wasted. Half of any healing above full HP becomes a shield instead of vanishing.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="regrowth" style="--stripe:var(--rare)" data-hay="regrowth regrowth slow mending. recover 1 hp every 2.5 seconds, always, even mid-fight. rare">
-        <div class="r-name" data-anchor><a href="cards.html#regrowth" style="color:var(--rare)">Regrowth</a><span class="r-key">Regrowth</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#regrowth" style="color:var(--rare)">Regrowth</a></div>
         <div class="r-desc">Slow mending. Recover 1 HP every 2.5 seconds, always, even mid-fight.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="retribution" style="--stripe:var(--rare)" data-hay="retribution retribution pain returned. each hit you take stores a charge (up to 3); your next throw deals +40% per charge to the first enemy it hits. rare">
-        <div class="r-name" data-anchor><a href="cards.html#retribution" style="color:var(--rare)">Retribution</a><span class="r-key">Retribution</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#retribution" style="color:var(--rare)">Retribution</a></div>
         <div class="r-desc">Pain returned. Each hit you take stores a charge (up to 3); your next throw deals +40% per charge to the first enemy it hits.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="secondheart" style="--stripe:var(--rare)" data-hay="second heart secondheart a second heart, beating out of time. max hp +40, healed immediately. rare">
-        <div class="r-name" data-anchor><a href="cards.html#secondheart" style="color:var(--rare)">Second Heart</a><span class="r-key">SecondHeart</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#secondheart" style="color:var(--rare)">Second Heart</a></div>
         <div class="r-desc">A second heart, beating out of time. Max HP +40, healed immediately.</div>
-        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">stacks (up to 3)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div><div class="tot">up to 3 times</div></div>
       </div>
       <div class="row" id="thornmail" style="--stripe:var(--rare)" data-hay="thornmail thornmail spite. anything that lands a hit on you takes 22 damage and is thrown off. grows with the waves. rare">
-        <div class="r-name" data-anchor><a href="cards.html#thornmail" style="color:var(--rare)">Thornmail</a><span class="r-key">Thornmail</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#thornmail" style="color:var(--rare)">Thornmail</a></div>
         <div class="r-desc">Spite. Anything that lands a hit on you takes 22 damage and is thrown off. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="bastion" style="--stripe:var(--epic)" data-hay="bastion bastion hold the line. after standing still for half a second, you take 40% less damage until you move. epic">
-        <div class="r-name" data-anchor><a href="cards.html#bastion" style="color:var(--epic)">Bastion</a><span class="r-key">Bastion</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#bastion" style="color:var(--epic)">Bastion</a></div>
         <div class="r-desc">Hold the line. After standing still for half a second, you take 40% less damage until you move.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="laststand" style="--stripe:var(--epic)" data-hay="last stand laststand cornered. below 30% health you take 35% less damage and deal 30% more. epic">
-        <div class="r-name" data-anchor><a href="cards.html#laststand" style="color:var(--epic)">Last Stand</a><span class="r-key">LastStand</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#laststand" style="color:var(--epic)">Last Stand</a></div>
         <div class="r-desc">Cornered. Below 30% health you take 35% less damage and deal 30% more.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="rampart" style="--stripe:var(--epic)" data-hay="rampart rampart shield bash. every 8 seconds, your next throw also sends out a shockwave that hurls nearby enemies back and stuns them for 1 second. epic">
-        <div class="r-name" data-anchor><a href="cards.html#rampart" style="color:var(--epic)">Rampart</a><span class="r-key">Rampart</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#rampart" style="color:var(--epic)">Rampart</a></div>
         <div class="r-desc">Shield bash. Every 8 seconds, your next throw also sends out a shockwave that hurls nearby enemies back and stuns them for 1 second.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="stoneskin" style="--stripe:var(--epic)" data-hay="stoneskin stoneskin skin like the old rocks. all damage you take is reduced by 20%. epic">
-        <div class="r-name" data-anchor><a href="cards.html#stoneskin" style="color:var(--epic)">Stoneskin</a><span class="r-key">Stoneskin</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#stoneskin" style="color:var(--epic)">Stoneskin</a></div>
         <div class="r-desc">Skin like the old rocks. All damage you take is reduced by 20%.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="ward" style="--stripe:var(--epic)" data-hay="ward ward a shell of old magic. absorbs one hit completely, then rebuilds itself over 25 seconds. epic">
-        <div class="r-name" data-anchor><a href="cards.html#ward" style="color:var(--epic)">Ward</a><span class="r-key">Ward</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#ward" style="color:var(--epic)">Ward</a></div>
         <div class="r-desc">A shell of old magic. Absorbs one hit completely, then rebuilds itself over 25 seconds.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="secondwind" style="--stripe:var(--legendary)" data-hay="second wind secondwind refuse to fall. a killing blow instead puts you back on 30 hp, untouchable for 3 seconds, and blasts the field. recharges every 3 waves. the blast grows with the waves. legendary">
-        <div class="r-name" data-anchor><a href="cards.html#secondwind" style="color:var(--legendary)">Second Wind</a><span class="r-key">SecondWind</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#secondwind" style="color:var(--legendary)">Second Wind</a></div>
         <div class="r-desc">Refuse to fall. A killing blow instead puts you back on 30 HP, untouchable for 3 seconds, and blasts the field. Recharges every 3 waves. The blast grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div></div>
       </div>
@@ -207,13 +207,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="family-combo.html"><img class="fam-ic" src="assets/img/family/combo.png" alt="">Combo →</a>
     </p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Combo · Ricochet Ritual</title>
 <meta name="description" content="Cards that feed on, or pay out, the combo meter.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,37 +14,38 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="family-combo-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html" aria-current="page"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html" aria-current="page">Families</a><div class="toc"><a href="#start">Starting with Combo</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#start">Starting with Combo</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/ruins.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Combo</h1>
       <p>Cards that feed on, or pay out, the combo meter.</p>
@@ -53,32 +54,31 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="start">Starting with Combo</h2>
     <p>
-      Pick Combo on the circle before a run and the run starts with one of these 5, at random — Combo's weakest cards that a fresh run can be dealt.
-      See <a href="families.html#start">choosing a family</a>.
+      Pick Combo on the circle before a run and the run starts with one of these 5, at random.
     </p>
     <div class="rows">
       <div class="row" id="start-backhand" style="--stripe:var(--uncommon)" data-hay="backhand backhand no wind-up. slap the orb back as it comes at you, or swing within a second of catching it, and it leaves +60% faster and +35% harder. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#backhand" style="color:var(--uncommon)">Backhand</a><span class="r-key">Backhand</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#backhand" style="color:var(--uncommon)">Backhand</a></div>
         <div class="r-desc">No wind-up. Slap the orb back as it comes at you, or swing within a second of catching it, and it leaves +60% faster and +35% harder.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-headstart" style="--stripe:var(--uncommon)" data-hay="head start headstart never from zero. when your combo drops, it falls to 5% of what it was instead of to nothing. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#headstart" style="color:var(--uncommon)">Head Start</a><span class="r-key">HeadStart</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#headstart" style="color:var(--uncommon)">Head Start</a></div>
         <div class="r-desc">Never from zero. When your combo drops, it falls to 5% of what it was instead of to nothing.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-metronome" style="--stripe:var(--uncommon)" data-hay="metronome metronome keep the beat. you get 1.6s longer to land the next hit before the combo drops. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#metronome" style="color:var(--uncommon)">Metronome</a><span class="r-key">Metronome</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#metronome" style="color:var(--uncommon)">Metronome</a></div>
         <div class="r-desc">Keep the beat. You get 1.6s longer to land the next hit before the combo drops.</div>
-        <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div><div class="tot">stacks (up to 5)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div><div class="tot">up to 5 times</div></div>
       </div>
       <div class="row" id="start-showboat" style="--stripe:var(--uncommon)" data-hay="showboat showboat play to the crowd. the orb flies 5% faster for every combo tier you reach. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#showboat" style="color:var(--uncommon)">Showboat</a><span class="r-key">Showboat</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#showboat" style="color:var(--uncommon)">Showboat</a></div>
         <div class="r-desc">Play to the crowd. The orb flies 5% faster for every combo tier you reach.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-tipjar" style="--stripe:var(--uncommon)" data-hay="tip jar tipjar the crowd pays up. every combo tier you reach pays 2 essence for each tier you are on. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#tipjar" style="color:var(--uncommon)">Tip Jar</a><span class="r-key">TipJar</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#tipjar" style="color:var(--uncommon)">Tip Jar</a></div>
         <div class="r-desc">The crowd pays up. Every combo tier you reach pays 2 essence for each tier you are on.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
@@ -96,19 +96,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Combo cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Metronome</b></div>
+              <div class="tier-name"><b>Metronome</b></div>
               <div class="tier-desc">Your combo window is 1s longer.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Combo cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Crescendo</b></div>
+              <div class="tier-name"><b>Crescendo</b></div>
               <div class="tier-desc">Hits 5, 15, 25 ... of a combo send out a free void ring.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Combo cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Encore</b></div>
+              <div class="tier-name"><b>Encore</b></div>
               <div class="tier-desc">When a combo of 10 or more would drop, it falls to half instead (once a streak), and the lost half flies as a combo bomb at the biggest crowd on screen. Bosses take a quarter.</div>
             </div>
           </li></ol>
@@ -135,77 +135,77 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="rows">
       <div class="row" id="backhand" style="--stripe:var(--uncommon)" data-hay="backhand backhand no wind-up. slap the orb back as it comes at you, or swing within a second of catching it, and it leaves +60% faster and +35% harder. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#backhand" style="color:var(--uncommon)">Backhand</a><span class="r-key">Backhand</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#backhand" style="color:var(--uncommon)">Backhand</a></div>
         <div class="r-desc">No wind-up. Slap the orb back as it comes at you, or swing within a second of catching it, and it leaves +60% faster and +35% harder.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="headstart" style="--stripe:var(--uncommon)" data-hay="head start headstart never from zero. when your combo drops, it falls to 5% of what it was instead of to nothing. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#headstart" style="color:var(--uncommon)">Head Start</a><span class="r-key">HeadStart</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#headstart" style="color:var(--uncommon)">Head Start</a></div>
         <div class="r-desc">Never from zero. When your combo drops, it falls to 5% of what it was instead of to nothing.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="metronome" style="--stripe:var(--uncommon)" data-hay="metronome metronome keep the beat. you get 1.6s longer to land the next hit before the combo drops. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#metronome" style="color:var(--uncommon)">Metronome</a><span class="r-key">Metronome</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#metronome" style="color:var(--uncommon)">Metronome</a></div>
         <div class="r-desc">Keep the beat. You get 1.6s longer to land the next hit before the combo drops.</div>
-        <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div><div class="tot">stacks (up to 5)</div></div>
+        <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div><div class="tot">up to 5 times</div></div>
       </div>
       <div class="row" id="showboat" style="--stripe:var(--uncommon)" data-hay="showboat showboat play to the crowd. the orb flies 5% faster for every combo tier you reach. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#showboat" style="color:var(--uncommon)">Showboat</a><span class="r-key">Showboat</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#showboat" style="color:var(--uncommon)">Showboat</a></div>
         <div class="r-desc">Play to the crowd. The orb flies 5% faster for every combo tier you reach.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="tipjar" style="--stripe:var(--uncommon)" data-hay="tip jar tipjar the crowd pays up. every combo tier you reach pays 2 essence for each tier you are on. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#tipjar" style="color:var(--uncommon)">Tip Jar</a><span class="r-key">TipJar</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#tipjar" style="color:var(--uncommon)">Tip Jar</a></div>
         <div class="r-desc">The crowd pays up. Every combo tier you reach pays 2 essence for each tier you are on.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
-      <div class="row" id="combobreaker" style="--stripe:var(--rare)" data-hay="combo breaker combobreaker go out with a bang. when a combo of 10 or more drops, it detonates around you -- harder the bigger it was. rare">
-        <div class="r-name" data-anchor><a href="cards.html#combobreaker" style="color:var(--rare)">Combo Breaker</a><span class="r-key">ComboBreaker</span></div>
-        <div class="r-desc">Go out with a bang. When a combo of 10 or more drops, it detonates around you -- harder the bigger it was.</div>
+      <div class="row" id="combobreaker" style="--stripe:var(--rare)" data-hay="combo breaker combobreaker go out with a bang. when a combo of 10 or more drops, it detonates around you – harder the bigger it was. rare">
+        <div class="r-name" data-anchor><a href="cards.html#combobreaker" style="color:var(--rare)">Combo Breaker</a></div>
+        <div class="r-desc">Go out with a bang. When a combo of 10 or more drops, it detonates around you – harder the bigger it was.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="crescendo" style="--stripe:var(--rare)" data-hay="crescendo crescendo build it up. every 10th hit of a combo detonates a free void ring around the orb. rare">
-        <div class="r-name" data-anchor><a href="cards.html#crescendo" style="color:var(--rare)">Crescendo</a><span class="r-key">Crescendo</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#crescendo" style="color:var(--rare)">Crescendo</a></div>
         <div class="r-desc">Build it up. Every 10th hit of a combo detonates a free void ring around the orb.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="multiplier" style="--stripe:var(--rare)" data-hay="multiplier multiplier double up. a hit that kills adds 2 to the combo instead of 1. rare">
-        <div class="r-name" data-anchor><a href="cards.html#multiplier" style="color:var(--rare)">Multiplier</a><span class="r-key">Multiplier</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#multiplier" style="color:var(--rare)">Multiplier</a></div>
         <div class="r-desc">Double up. A hit that kills adds 2 to the combo instead of 1.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="onthebeat" style="--stripe:var(--rare)" data-hay="on the beat onthebeat keep time. a hit landed in the last quarter of the combo timer deals double damage. rare">
-        <div class="r-name" data-anchor><a href="cards.html#onthebeat" style="color:var(--rare)">On the Beat</a><span class="r-key">OnTheBeat</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#onthebeat" style="color:var(--rare)">On the Beat</a></div>
         <div class="r-desc">Keep time. A hit landed in the last quarter of the combo timer deals double damage.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="overclock" style="--stripe:var(--rare)" data-hay="overclock overclock build the charge. every 5th consecutive enemy hit (no wall bounces) deals double damage. rare">
-        <div class="r-name" data-anchor><a href="cards.html#overclock" style="color:var(--rare)">Overclock</a><span class="r-key">Overclock</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#overclock" style="color:var(--rare)">Overclock</a></div>
         <div class="r-desc">Build the charge. Every 5th consecutive enemy hit (no wall bounces) deals double damage.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="stagefright" style="--stripe:var(--rare)" data-hay="stage fright stagefright showstopper. reaching a new combo tier stuns every enemy within 4 m of the orb for 0.6s. rare">
-        <div class="r-name" data-anchor><a href="cards.html#stagefright" style="color:var(--rare)">Stage Fright</a><span class="r-key">StageFright</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#stagefright" style="color:var(--rare)">Stage Fright</a></div>
         <div class="r-desc">Showstopper. Reaching a new combo tier stuns every enemy within 4 m of the orb for 0.6s.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="cashout" style="--stripe:var(--epic)" data-hay="cash out cashout spend it. recalling by hand cashes in your combo: the returning orb deals +4% for every point of combo, and the combo drops to half. epic">
-        <div class="r-name" data-anchor><a href="cards.html#cashout" style="color:var(--epic)">Cash Out</a><span class="r-key">CashOut</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#cashout" style="color:var(--epic)">Cash Out</a></div>
         <div class="r-desc">Spend it. Recalling by hand cashes in your combo: the returning orb deals +4% for every point of combo, and the combo drops to half.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="crowdpleaser" style="--stripe:var(--epic)" data-hay="crowd pleaser crowdpleaser encore! at combo 50 or more, every hit arcs to one more enemy within 3 m for 30% of it. epic">
-        <div class="r-name" data-anchor><a href="cards.html#crowdpleaser" style="color:var(--epic)">Crowd Pleaser</a><span class="r-key">CrowdPleaser</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#crowdpleaser" style="color:var(--epic)">Crowd Pleaser</a></div>
         <div class="r-desc">Encore! At combo 50 or more, every hit arcs to one more enemy within 3 m for 30% of it.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="momentum" style="--stripe:var(--epic)" data-hay="momentum momentum rolling thunder. orb damage +3% per point of combo, up to +60% at 20, lost when the combo drops. epic">
-        <div class="r-name" data-anchor><a href="cards.html#momentum" style="color:var(--epic)">Momentum</a><span class="r-key">Momentum</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#momentum" style="color:var(--epic)">Momentum</a></div>
         <div class="r-desc">Rolling thunder. Orb damage +3% per point of combo, up to +60% at 20, lost when the combo drops.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="flowstate" style="--stripe:var(--legendary)" data-hay="flow state flowstate in the zone. your combo never times out: each hit you take costs 15% of it, it drops if the orb lies still for 3s, and every combo tier adds +10% orb damage. legendary">
-        <div class="r-name" data-anchor><a href="cards.html#flowstate" style="color:var(--legendary)">Flow State</a><span class="r-key">FlowState</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#flowstate" style="color:var(--legendary)">Flow State</a></div>
         <div class="r-desc">In the zone. Your combo never times out: each hit you take costs 15% of it, it drops if the orb lies still for 3s, and every combo tier adds +10% orb damage.</div>
         <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div></div>
       </div>
@@ -222,13 +222,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="family-wild.html"><img class="fam-ic" src="assets/img/family/wild.png" alt="">Wild →</a>
     </p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

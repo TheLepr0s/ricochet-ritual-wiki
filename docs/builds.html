@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Builds &amp; shop · Ricochet Ritual</title>
-<meta name="description" content="Build names, 10 curses and the Essence Shop: how a run turns into a build rather than a pile.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<title>Shop and curses · Ricochet Ritual</title>
+<meta name="description" content="What the Essence Shop sells, what a curse does to you, and how builds get their names.">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,79 +14,114 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="builds-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html"><em>❂</em>Families</a>
-        <a href="builds.html" aria-current="page"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html">Families</a>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html" aria-current="page">Shop and curses</a><div class="toc"><a href="#shop">The Essence Shop</a><a href="#transmute">Transmute</a><a href="#curses">Curses</a><a href="#names">Build names</a></div>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#names">Build names</a><a href="#curses">Curses</a><a href="#shop">The Essence Shop</a><a href="#transmute">Transmute</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/dungeon.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
-      <h1>Builds &amp; shop</h1>
-      <p>Build names, 10 curses and the Essence Shop: how a run turns into a build rather than a pile.</p>
+      <h1>Shop and curses</h1>
+      <p>What the Essence Shop sells, what a curse does to you, and how builds get their names.</p>
     </div>
-    <div class="note">You take one card a wave, and <a href="families.html"><b>families</b></a> are what turn those picks
-  into a build: every card belongs to exactly one, and every card you own in a family makes that
-  family's other cards likelier to be dealt. An early lean compounds into an identity instead of
-  being washed out by the shuffler — but nothing is ever locked out, so an off-family card is
-  still a real decision.</div>
+    <p>You take one card a wave, and every card belongs to one <a href="families.html">family</a>. The more cards you own of a family, the more of
+  it you are dealt, so your first few picks shape the run. Nothing is ever locked out, though.</p>
 
-    <h2 id="names">Build names</h2>
-    <p>The game-over screen names your build from its two leading
-  families: the top family's adjective and the runner-up's noun, so three Frost cards and two
-  Kinetic ones is a <i>Frost Juggernaut</i>. A single family is an <i>Adept</i>; no cards at all is
-  an <i>Empty Hand</i>. A tie goes to the family listed first below. Each build name keeps its
-  own furthest wave, best score and number of runs, so "my best Blazing Pyromancer" is a record
-  you can chase.</p>
+    <h2 id="shop">The Essence Shop</h2>
+    <p>After every fifth wave, once you have taken your card, the <b>Essence Shop</b> opens. Every kill gives essence, whoever made it: your pets
+  and a burning enemy count too, and stronger enemies give more. Chests in the Dungeon hold some as well. What you do not spend you keep, so
+  you can save up for the next shop.</p>
+    <p>
+      A weak enemy gives <b>0–2</b> essence and a Brute <b>3–6</b>; what each one gives is on the
+      <a href="bestiary.html">Enemies</a> page. An elite gives about 3 times as much, and a boss
+      <b>30–45</b>.
+    </p>
+
+    <h3 id="family-items">What it sells</h3>
+    <p>The shop has a row for each of your <b>two biggest families</b> (a random one, if you do not have two yet). Each row sells a
+  boost and a pack of cards. Now and then the boost is a Recombobulator instead.</p>
+    <ul>
+      <li><b>A boost</b> makes one family stronger for the rest of the run. Every family has three, listed on
+        <a href="families.html#families">its own page</a>, and you can buy each of them once.</li>
+      <li><b>A pack</b> shows three cards of that family and you keep <b>one</b>. A legendary in it comes with a
+        <a href="#curses">curse</a>.</li>
+      <li><b>The Recombobulator</b> sits on the shelf now and then in place of a boost. It swaps every card you own of one family for a random card
+  of the same rarity from another family, and the boosts you bought move over too. Twin Orbs, Contracts and cards that others need stay.
+  You see what you got before you go back to the shop.</li>
+      <li><b>Transmute</b> trades cards you own for a rarer one. See <a href="#transmute">below</a>.</li>
+      <li><b>Reroll</b> puts new things on the shelf. It costs more each time in the same visit.</li>
+    </ul>
+    <p>Prices go up with the waves, and so does what you earn. On <b>EASY</b> everything costs 35% less.</p>
     <div class="scroll"><table>
-      <thead><tr><th>leading ↓ / runner-up →</th><th style="color:rgb(242,199,89)">Juggernaut</th><th style="color:rgb(255,235,140)">Marksman</th><th style="color:rgb(255,115,51)">Pyromancer</th><th style="color:rgb(140,217,255)">Glacier</th><th style="color:rgb(153,179,255)">Tempest</th><th style="color:rgb(179,102,255)">Walker</th><th style="color:rgb(140,242,242)">Prism</th><th style="color:rgb(242,64,77)">Reaper</th><th style="color:rgb(153,230,115)">Packmaster</th><th style="color:rgb(191,204,230)">Sentinel</th><th style="color:rgb(255,140,217)">Virtuoso</th><th style="color:rgb(204,204,179)">Gambler</th></tr></thead>
+      <thead><tr><th>After wave</th><th>Boost I</th><th>Boost II</th><th>Boost III</th><th>Pack</th><th>Recombobulator</th><th>First reroll</th></tr></thead>
       <tbody>
-        <tr><td style="color:rgb(242,199,89)"><b>Kinetic</b></td><td class="tot">Kinetic Adept</td><td>Kinetic Marksman</td><td>Kinetic Pyromancer</td><td>Kinetic Glacier</td><td>Kinetic Tempest</td><td>Kinetic Walker</td><td>Kinetic Prism</td><td>Kinetic Reaper</td><td>Kinetic Packmaster</td><td>Kinetic Sentinel</td><td>Kinetic Virtuoso</td><td>Kinetic Gambler</td></tr>
-        <tr><td style="color:rgb(255,235,140)"><b>Deadeye</b></td><td>Deadeye Juggernaut</td><td class="tot">Deadeye Adept</td><td>Deadeye Pyromancer</td><td>Deadeye Glacier</td><td>Deadeye Tempest</td><td>Deadeye Walker</td><td>Deadeye Prism</td><td>Deadeye Reaper</td><td>Deadeye Packmaster</td><td>Deadeye Sentinel</td><td>Deadeye Virtuoso</td><td>Deadeye Gambler</td></tr>
-        <tr><td style="color:rgb(255,115,51)"><b>Blazing</b></td><td>Blazing Juggernaut</td><td>Blazing Marksman</td><td class="tot">Blazing Adept</td><td>Blazing Glacier</td><td>Blazing Tempest</td><td>Blazing Walker</td><td>Blazing Prism</td><td>Blazing Reaper</td><td>Blazing Packmaster</td><td>Blazing Sentinel</td><td>Blazing Virtuoso</td><td>Blazing Gambler</td></tr>
-        <tr><td style="color:rgb(140,217,255)"><b>Frost</b></td><td>Frost Juggernaut</td><td>Frost Marksman</td><td>Frost Pyromancer</td><td class="tot">Frost Adept</td><td>Frost Tempest</td><td>Frost Walker</td><td>Frost Prism</td><td>Frost Reaper</td><td>Frost Packmaster</td><td>Frost Sentinel</td><td>Frost Virtuoso</td><td>Frost Gambler</td></tr>
-        <tr><td style="color:rgb(153,179,255)"><b>Storm</b></td><td>Storm Juggernaut</td><td>Storm Marksman</td><td>Storm Pyromancer</td><td>Storm Glacier</td><td class="tot">Storm Adept</td><td>Storm Walker</td><td>Storm Prism</td><td>Storm Reaper</td><td>Storm Packmaster</td><td>Storm Sentinel</td><td>Storm Virtuoso</td><td>Storm Gambler</td></tr>
-        <tr><td style="color:rgb(179,102,255)"><b>Void</b></td><td>Void Juggernaut</td><td>Void Marksman</td><td>Void Pyromancer</td><td>Void Glacier</td><td>Void Tempest</td><td class="tot">Void Adept</td><td>Void Prism</td><td>Void Reaper</td><td>Void Packmaster</td><td>Void Sentinel</td><td>Void Virtuoso</td><td>Void Gambler</td></tr>
-        <tr><td style="color:rgb(140,242,242)"><b>Arcane</b></td><td>Arcane Juggernaut</td><td>Arcane Marksman</td><td>Arcane Pyromancer</td><td>Arcane Glacier</td><td>Arcane Tempest</td><td>Arcane Walker</td><td class="tot">Arcane Adept</td><td>Arcane Reaper</td><td>Arcane Packmaster</td><td>Arcane Sentinel</td><td>Arcane Virtuoso</td><td>Arcane Gambler</td></tr>
-        <tr><td style="color:rgb(242,64,77)"><b>Blood</b></td><td>Blood Juggernaut</td><td>Blood Marksman</td><td>Blood Pyromancer</td><td>Blood Glacier</td><td>Blood Tempest</td><td>Blood Walker</td><td>Blood Prism</td><td class="tot">Blood Adept</td><td>Blood Packmaster</td><td>Blood Sentinel</td><td>Blood Virtuoso</td><td>Blood Gambler</td></tr>
-        <tr><td style="color:rgb(153,230,115)"><b>Feral</b></td><td>Feral Juggernaut</td><td>Feral Marksman</td><td>Feral Pyromancer</td><td>Feral Glacier</td><td>Feral Tempest</td><td>Feral Walker</td><td>Feral Prism</td><td>Feral Reaper</td><td class="tot">Feral Adept</td><td>Feral Sentinel</td><td>Feral Virtuoso</td><td>Feral Gambler</td></tr>
-        <tr><td style="color:rgb(191,204,230)"><b>Iron</b></td><td>Iron Juggernaut</td><td>Iron Marksman</td><td>Iron Pyromancer</td><td>Iron Glacier</td><td>Iron Tempest</td><td>Iron Walker</td><td>Iron Prism</td><td>Iron Reaper</td><td>Iron Packmaster</td><td class="tot">Iron Adept</td><td>Iron Virtuoso</td><td>Iron Gambler</td></tr>
-        <tr><td style="color:rgb(255,140,217)"><b>Rhythm</b></td><td>Rhythm Juggernaut</td><td>Rhythm Marksman</td><td>Rhythm Pyromancer</td><td>Rhythm Glacier</td><td>Rhythm Tempest</td><td>Rhythm Walker</td><td>Rhythm Prism</td><td>Rhythm Reaper</td><td>Rhythm Packmaster</td><td>Rhythm Sentinel</td><td class="tot">Rhythm Adept</td><td>Rhythm Gambler</td></tr>
-        <tr><td style="color:rgb(204,204,179)"><b>Wild</b></td><td>Wild Juggernaut</td><td>Wild Marksman</td><td>Wild Pyromancer</td><td>Wild Glacier</td><td>Wild Tempest</td><td>Wild Walker</td><td>Wild Prism</td><td>Wild Reaper</td><td>Wild Packmaster</td><td>Wild Sentinel</td><td>Wild Virtuoso</td><td class="tot">Wild Adept</td></tr>
+        <tr><td><b>5</b></td><td>31</td><td>44</td><td>60</td><td>52</td><td>26</td><td>9</td></tr>
+        <tr><td><b>10</b></td><td>158</td><td>224</td><td>304</td><td>264</td><td>132</td><td>46</td></tr>
+        <tr><td><b>15</b></td><td>376</td><td>532</td><td>720</td><td>626</td><td>313</td><td>110</td></tr>
+        <tr><td><b>20</b></td><td>673</td><td>954</td><td>1290</td><td>1122</td><td>561</td><td>196</td></tr>
+        <tr><td><b>25</b></td><td>1010</td><td>1431</td><td>1937</td><td>1684</td><td>842</td><td>295</td></tr>
+        <tr><td><b>30</b></td><td>1394</td><td>1975</td><td>2673</td><td>2324</td><td>1162</td><td>407</td></tr>
+        <tr><td><b>35</b></td><td>1840</td><td>2606</td><td>3526</td><td>3066</td><td>1533</td><td>537</td></tr>
+        <tr><td><b>40</b></td><td>2348</td><td>3327</td><td>4501</td><td>3914</td><td>1957</td><td>685</td></tr>
       </tbody>
     </table></div>
 
+    <h3 id="essence-cards">Cards about essence</h3>
+    <ul><li><a href="cards.html#bloodmoney" style="color:var(--rare)"><b>Blood Money</b></a>: Paid in red. Kills drop double essence while you are below half health.</li>
+      <li><a href="cards.html#bountyhunter" style="color:var(--uncommon)"><b>Bounty Hunter</b></a>: Wanted, alive or dead. Elites drop twice as much essence, and bosses drop 50% more.</li>
+      <li><a href="cards.html#deeppockets" style="color:var(--common)"><b>Deep Pockets</b></a>: Room for more. Kills drop 20% more essence per stack.</li>
+      <li><a href="cards.html#dragonshoard" style="color:var(--legendary)"><b>Dragon's Hoard</b></a>: Sleep on it. The more essence you hold, the harder you hit – up to +40% damage. Weighed against shop prices, so late-game riches count no more than early savings.</li>
+      <li><a href="cards.html#essencenova" style="color:var(--epic)"><b>Essence Nova</b></a>: Brimming over. Every 12 kills' worth of essence you collect bursts out of you, hitting everything nearby for 45 damage. Grows with the waves.</li>
+      <li><a href="cards.html#interest" style="color:var(--rare)"><b>Interest</b></a>: Savings grow. Every shop you open pays 15% interest on the essence you walked in with.</li>
+      <li><a href="cards.html#jackpot" style="color:var(--uncommon)"><b>Jackpot</b></a>: Lucky strike. One kill in twenty pays its essence six times over.</li>
+      <li><a href="cards.html#spendthrift" style="color:var(--epic)"><b>Spendthrift</b></a>: Money well spent. Everything you buy in the shop makes you stronger for the rest of the run: +2% damage a purchase, up to +24%.</li>
+      <li><a href="cards.html#tipjar" style="color:var(--uncommon)"><b>Tip Jar</b></a>: The crowd pays up. Every combo tier you reach pays 2 essence for each tier you are on.</li></ul>
+    <p><b>Dragon's Hoard</b> counts what you hold against shop prices: the price of two packs in your
+  pocket gives +25%, and the more you save the closer you get to +40%. <b>Spendthrift</b> pays you for
+  spending instead, so you cannot have both.</p>
+
+    <h3 id="transmute">Transmute</h3>
+    <p>Give up a few cards of one rarity and choose one of three from the next rarity up. The game picks which of
+  your cards go, at random, and asks you to click twice. It never takes Twin Orbs, a Contract, or a card that another of your cards needs.</p>
+    <table>
+      <tbody>
+        <tr><td><b style="color:var(--common)">3 common</b></td><td>→</td><td>a choice of one of three <b style="color:var(--uncommon)">uncommon</b></td></tr>
+        <tr><td><b style="color:var(--uncommon)">3 uncommon</b></td><td>→</td><td>a choice of one of three <b style="color:var(--rare)">rare</b></td></tr>
+        <tr><td><b style="color:var(--rare)">3 rare</b></td><td>→</td><td>a choice of one of three <b style="color:var(--epic)">epic</b></td></tr>
+        <tr><td><b style="color:var(--epic)">5 epic</b></td><td>→</td><td>a choice of one of three <b style="color:var(--legendary)">legendary</b></td></tr>
+      </tbody>
+    </table>
+
     <h2 id="curses">Curses</h2>
-    <p><b>A legendary from the Essence Shop comes with a curse</b> — out of a
-  Family Pack or from Transmute. A legendary in an ordinary wave's hand is clean. The curse is
-  rolled when the card is dealt and printed on its face in red, so buying one is a trade you can
-  read before you make it.
-  The curse lasts the rest of the run, and two of the same kind compound. Each is a multiplier on
-  something the game already reads — sized to sting, never to make a legendary not worth taking.</p>
+    <p><b>A legendary bought in the Essence Shop comes with a curse</b>, out of a Family Pack or from Transmute. One you are dealt after a
+  wave does not. The curse is printed on the card in red, so you know what you are getting. It lasts for the rest of the run, and two of
+  the same kind add up.</p>
     <table>
       <thead><tr><th>Curse</th><th>Effect</th></tr></thead>
       <tbody>
@@ -103,117 +138,34 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </tbody>
     </table>
 
-    <h2 id="shop">The Essence Shop</h2>
-    <p>After every fifth wave, once you have taken your free card, the <b>Essence
-  Shop</b> opens. Essence comes from every death, whoever or whatever landed it: pets, burns and a
-  bomber's own blast all pay, and how much depends on how strong the enemy was. Unspent essence
-  carries over, so saving through one shop for a legendary at the next is a real plan. Any
-  cards the wave owes you — Tithe, a boss kill's bonus — are dealt before it opens. In the Dungeon,
-  chests hold essence too: an orb breaks them open.</p>
-    <p>
-      Essence: a kill pays by how strong the enemy was — a range rolled on each kill, from
-      <b>0–2</b> for a Mushroom to <b>3–6</b> for a Brute (every enemy's is in the
-      <a href="bestiary.html">bestiary</a>) — an elite rolls its range <b>3</b> times,
-      and a boss pays <b>30–45</b>. Small purple motes fly from the body to the
-      counter in the top-right as it is paid (the same counter stays lit over the shop). The Taxed
-      curse pays 70% of it, and nine <a href="#essence-cards">cards</a> deal in it. The shop is a
-      <a href="#family-items">row for each of your two biggest families</a> — a boost and a
-      pack — then Transmute, then Reroll and Leave. Packs are its only cards, and they turn over like
-      a wave's hand does.
-      A price is a number of <b>units</b> — a pack <code>2</code> — times the
-      size of the wave you just cleared: income is kills and the kill count grows with the wave, so
-      one curve keeps a visit worth about the same at wave 5 and at wave 40. A reroll costs
-      <code>0.35</code> units, and <code>0.2</code> more each time in
-      the same visit. On <b>EASY</b> every price is ×0.65.
-    </p>
+    <h2 id="names">Build names</h2>
+    <p>The end screen names your build after your two biggest families: three Frost cards and two Kinetic ones make a <i>Frost
+  Juggernaut</i>. One family alone makes an <i>Adept</i>, and no cards at all an <i>Empty Hand</i>. In a tie the family listed first below
+  wins. Every name keeps its own best wave, best score and number of runs.</p>
     <table>
-      <thead><tr><th>Visit</th><th>Reroll</th></tr></thead>
+      <thead><tr><th>Family</th><th>As your biggest</th><th>As your second</th></tr></thead>
       <tbody>
-        <tr><td>after wave <b>5</b></td><td>9</td></tr>
-        <tr><td>after wave <b>10</b></td><td>46</td></tr>
-        <tr><td>after wave <b>15</b></td><td>110</td></tr>
-        <tr><td>after wave <b>20</b></td><td>196</td></tr>
-        <tr><td>after wave <b>25</b></td><td>295</td></tr>
-        <tr><td>after wave <b>30</b></td><td>407</td></tr>
-        <tr><td>after wave <b>35</b></td><td>537</td></tr>
-        <tr><td>after wave <b>40</b></td><td>685</td></tr>
-      </tbody>
-    </table>
-
-    <h3 id="essence-cards">Essence cards</h3>
-    <p><a href="cards.html#bloodmoney" style="color:var(--rare)">Blood Money</a> — Paid in red. Kills drop double essence while you are below half health.<br><a href="cards.html#bountyhunter" style="color:var(--uncommon)">Bounty Hunter</a> — Wanted, alive or dead. Elites drop twice as much essence, and bosses drop 50% more.<br><a href="cards.html#deeppockets" style="color:var(--common)">Deep Pockets</a> — Room for more. Kills drop 20% more essence per stack.<br><a href="cards.html#dragonshoard" style="color:var(--legendary)">Dragon's Hoard</a> — Sleep on it. The more essence you hold, the harder you hit -- up to +40% damage. Weighed against shop prices, so late-game riches count no more than early savings.<br><a href="cards.html#essencenova" style="color:var(--epic)">Essence Nova</a> — Brimming over. Every 12 kills' worth of essence you collect bursts out of you, hitting everything nearby for 45 damage. Grows with the waves.<br><a href="cards.html#interest" style="color:var(--rare)">Interest</a> — Savings grow. Every shop you open pays 15% interest on the essence you walked in with.<br><a href="cards.html#jackpot" style="color:var(--uncommon)">Jackpot</a> — Lucky strike. One kill in twenty pays its essence six times over.<br><a href="cards.html#spendthrift" style="color:var(--epic)">Spendthrift</a> — Money well spent. Everything you buy in the shop makes you stronger for the rest of the run: +2% damage a purchase, up to +24%.<br><a href="cards.html#tipjar" style="color:var(--uncommon)">Tip Jar</a> — The crowd pays up. Every combo tier you reach pays 2 essence for each tier you are on.</p>
-    <p>Above rare, essence becomes power, and none of these cards
-  counts raw essence — a late run holds thousands, and anything paid per essence would run away with
-  it. <b>Dragon's Hoard</b> weighs what you hold against shop prices, in <b>price units</b> (a
-  pack costs 2 of them): +40% × (1 − e<sup>−units/4</sup>),
-  so holding four units is +25% and forty is the full +40%, at wave 5 or
-  wave 50 alike. <b>Spendthrift</b> is the opposite build — +2% a
-  purchase, up to +24% — and the two cannot be held together.
-  <b>Essence Nova</b> bursts every 12 kills' worth of essence you collect (at that
-  wave's average payout), for 45 damage (wave-scaled) within 3.8 m; an arc
-  round the counter shows the charge. The damage bonus shows under the counter while you hold
-  either damage card.</p>
-
-    <h3 id="family-items">Family items</h3>
-    <p>The shop shows a row for each of your <b>two
-  most prominent families</b> — the two you own the most cards in (a fresh run with fewer than two
-  is shown a random one). Each panel is sold under its family's icon, the same icon every card of
-  that family carries in its header, and holds two things: a boost (or, now and then, the
-  Recombobulator in its place) and a pack.</p>
-    <ul>
-      <li><b>One boost</b> — one of the family's own three (listed on each
-        <a href="families.html#families">family's page</a>), drawn at random from those you do not own yet; a reroll draws again.
-        Each is bought once. They cost <code>1.2 / 1.7 / 2.3</code> units by
-        their place, I to III.</li>
-      <li><b>A pack</b> — three cards of that family you can still take, and you keep <b>one</b>
-        (a legendary among them comes cursed). One a visit per family; a reroll puts it back.
-        <code>2</code> units.</li>
-      <li><b>The Recombobulator</b>, on 10% of visits (and
-        of rerolls), standing in place of <b>one</b> panel's boost — every card you own in one family is given up, one copy at a time, and
-  replaced by a random card of the <b>same rarity</b> from one other random family (the nearest
-  rarity it has, if it has none left at that one). The boosts you bought for the old family move to
-  the new one, first to first, second to second. A card nothing can take back — Twin Orbs, a Contract, or one something else depends
-  on — stays. A legendary swapped in comes without a new curse: the one the old legendary brought
-  stays with you. What it gave is shown before you go back to the shelf.
-        <code>1</code> units.</li>
-    </ul>
-    <table>
-      <thead><tr><th>Visit</th><th>Boost I</th><th>Boost II</th><th>Boost III</th><th>Pack</th><th>Recombobulator</th></tr></thead>
-      <tbody>
-        <tr><td>after wave <b>5</b></td><td>31</td><td>44</td><td>60</td><td>52</td><td>26</td></tr>
-        <tr><td>after wave <b>10</b></td><td>158</td><td>224</td><td>304</td><td>264</td><td>132</td></tr>
-        <tr><td>after wave <b>15</b></td><td>376</td><td>532</td><td>720</td><td>626</td><td>313</td></tr>
-        <tr><td>after wave <b>20</b></td><td>673</td><td>954</td><td>1290</td><td>1122</td><td>561</td></tr>
-        <tr><td>after wave <b>25</b></td><td>1010</td><td>1431</td><td>1937</td><td>1684</td><td>842</td></tr>
-        <tr><td>after wave <b>30</b></td><td>1394</td><td>1975</td><td>2673</td><td>2324</td><td>1162</td></tr>
-        <tr><td>after wave <b>35</b></td><td>1840</td><td>2606</td><td>3526</td><td>3066</td><td>1533</td></tr>
-        <tr><td>after wave <b>40</b></td><td>2348</td><td>3327</td><td>4501</td><td>3914</td><td>1957</td></tr>
-      </tbody>
-    </table>
-
-    <h3 id="transmute">Transmute</h3>
-    <p><b>Transmute</b> sacrifices <b>random</b> cards you own of one
-  rarity for a choice of one card a rarity higher. Random on purpose: the cost is not knowing which
-  ones go — and it takes two clicks, so it is never an accident. It never takes Twin Orbs or a
-  Contract, or a card something else you own depends on (Freezing Shot while you hold Shatter); a
-  stack goes one copy at a time. The same undo is what lets The Collector hold your cards and give
-  them back.</p>
-    <table>
-      <tbody>
-        <tr><td><b style="color:var(--common)">3 common</b></td><td>→</td><td>a choice of one of three <b style="color:var(--uncommon)">uncommon</b></td></tr>
-        <tr><td><b style="color:var(--uncommon)">3 uncommon</b></td><td>→</td><td>a choice of one of three <b style="color:var(--rare)">rare</b></td></tr>
-        <tr><td><b style="color:var(--rare)">3 rare</b></td><td>→</td><td>a choice of one of three <b style="color:var(--epic)">epic</b></td></tr>
-        <tr><td><b style="color:var(--epic)">5 epic</b></td><td>→</td><td>a choice of one of three <b style="color:var(--legendary)">legendary</b></td></tr>
+        <tr><td><a href="family-kinetic.html"><img class="fam-ic" src="assets/img/family/kinetic.png" alt="">Kinetic</a></td><td>Kinetic</td><td>Juggernaut</td></tr>
+        <tr><td><a href="family-precision.html"><img class="fam-ic" src="assets/img/family/precision.png" alt="">Precision</a></td><td>Deadeye</td><td>Marksman</td></tr>
+        <tr><td><a href="family-fire.html"><img class="fam-ic" src="assets/img/family/fire.png" alt="">Fire</a></td><td>Blazing</td><td>Pyromancer</td></tr>
+        <tr><td><a href="family-frost.html"><img class="fam-ic" src="assets/img/family/frost.png" alt="">Frost</a></td><td>Frost</td><td>Glacier</td></tr>
+        <tr><td><a href="family-storm.html"><img class="fam-ic" src="assets/img/family/storm.png" alt="">Storm</a></td><td>Storm</td><td>Tempest</td></tr>
+        <tr><td><a href="family-void.html"><img class="fam-ic" src="assets/img/family/void.png" alt="">Void</a></td><td>Void</td><td>Walker</td></tr>
+        <tr><td><a href="family-arcane.html"><img class="fam-ic" src="assets/img/family/arcane.png" alt="">Arcane</a></td><td>Arcane</td><td>Prism</td></tr>
+        <tr><td><a href="family-blood.html"><img class="fam-ic" src="assets/img/family/blood.png" alt="">Blood</a></td><td>Blood</td><td>Reaper</td></tr>
+        <tr><td><a href="family-beast.html"><img class="fam-ic" src="assets/img/family/beast.png" alt="">Beast</a></td><td>Feral</td><td>Packmaster</td></tr>
+        <tr><td><a href="family-guardian.html"><img class="fam-ic" src="assets/img/family/guardian.png" alt="">Guardian</a></td><td>Iron</td><td>Sentinel</td></tr>
+        <tr><td><a href="family-combo.html"><img class="fam-ic" src="assets/img/family/combo.png" alt="">Combo</a></td><td>Rhythm</td><td>Virtuoso</td></tr>
+        <tr><td><a href="family-wild.html"><img class="fam-ic" src="assets/img/family/wild.png" alt="">Wild</a></td><td>Wild</td><td>Gambler</td></tr>
       </tbody>
     </table>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

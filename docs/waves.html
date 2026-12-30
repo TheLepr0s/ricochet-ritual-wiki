@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waves · Ricochet Ritual</title>
-<meta name="description" content="How a wave is built, what can be done to it, and when each enemy joins the pool.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<meta name="description" content="When each enemy shows up, how they grow, and the twists a wave can have.">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,40 +14,41 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="waves-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html" aria-current="page"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html" aria-current="page">Waves</a><div class="toc"><a href="#shape">How a wave works</a><a href="#unlocks">When each enemy appears</a><a href="#modifiers">Wave modifiers</a><a href="#compositions">Special waves</a><a href="#elites">Elites</a><a href="#bossrot">Boss waves</a></div>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html">Families</a>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#shape">The shape of a wave</a><a href="#unlocks">When each enemy appears</a><a href="#modifiers">Wave modifiers</a><a href="#compositions">Special waves</a><a href="#elites">Elites</a><a href="#bossrot">Boss waves</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/event-magma.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Waves</h1>
-      <p>How a wave is built, what can be done to it, and when each enemy joins the pool.</p>
+      <p>When each enemy shows up, how they grow, and the twists a wave can have.</p>
     </div>
     <div class="toolbar">
       <input class="filter" id="page-filter" type="search" placeholder="Filter modifiers and special waves…" autocomplete="off" aria-label="Filter this page">
@@ -55,73 +56,49 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <span class="hits" id="page-hits"></span>
     </div>
 
-    <h2 id="shape">The shape of a wave</h2>
+    <h2 id="shape">How a wave works</h2>
     <p>
-      Enemies spawn over time rather than all at once, against a cap on how many can be alive
-      together. Both the count and the cap ramp with the wave number and are scaled by the
-      difficulty, but the cap never goes above 150, however late the wave or big the party:
-      past it a wave gets longer rather than denser. Clearing the field ends the wave and
-      opens the upgrade screen.
+      Enemies keep coming from just off the screen until the wave has sent them all, with a limit on how many are alive at once.
+      Later waves and higher difficulties send more. Kill everything and the wave is over. One that falls far behind is brought back
+      near you, and when three or fewer are left, arrows point to them.
     </p>
     <p>
-      They arrive from just outside the camera's view — the real view, which stops at the map's
-      edge, so nothing pops in on screen when you fight near a border. One left far out of sight
-      for a few seconds is brought back to just off screen, ahead of where you are heading; a boss
-      never is. Once the wave has nothing left to send and three or fewer remain, arrows at the
-      screen edge point to them.
+      A wave can have <b>one</b> twist: a modifier, a special wave, or the <a href="maps.html">map's own event</a>. Never two at once.
     </p>
     <p>
-      A wave can also carry <b>one</b> event: a modifier, a designed roster, or the
-      <a href="guide.html#events">place's own</a>. Never more than one — two
-      banners at once is two things to read and no time to read either.
+      <b>Enemies grow.</b> Each wave adds <b>+13%</b> health and <b>+8%</b> damage of what they had on
+      wave 1, and a little speed (<b>+1.4%</b>, up to ×1.8). Harder difficulties speed all of that up.
     </p>
     <p>
-      <b>How enemies scale.</b> Each wave adds <b>+13%</b> health and
-      <b>+8%</b> damage to every spawn, of its wave-1 figures. Speed starts
-      <b>+8%</b> above an enemy's listed speed and adds
-      <b>+1.4%</b> a wave, stopping at <b>×1.8</b> of the ramp
-      (wave 58 on medium). The difficulty's scaling rate stretches all three ramps, and
-      a wave's event multiplies on top: Blood Moon, Frenzy and The Hunt are the fast ones.
+      <b>So does your orb.</b> Its damage grows by <b>+6%</b> a wave: ×1.5 on wave 10,
+      ×2.1 on wave 20. Your cards have to do the rest.
     </p>
     <p>
-      <b>Your orb grows too.</b> Its damage adds <b>+6%</b> of its base a
-      wave (×1.54 at wave 10,
-      ×2.14 at wave 20) on every difficulty, and so does
-      everything that deals a share of it, such as Static Charge, Storm Front or Reckoning.
-      Cards still have to carry the rest of the climb.
-    </p>
-    <p>
-      <b>Bosses compound.</b> Every boss carries ×1.3 health and
-      ×1.15 damage, and the Nth boss of a run (wave 10×N) also gets
-      ×1.75<sup>N</sup> health and ×1.15<sup>N</sup>
-      damage on top of the ramp, so each boss keeps pace with a build that grows a card a wave.
-      A boss wave sends only 15% of its normal count as an
-      escort, and no more than 5 enemies are alive at once, the boss included.
-      No boss summons help.
-      Bosses keep a gentler speed ramp (+1% a wave) so they can
-      always be outrun.
+      <b>Bosses grow faster.</b> Each has ×1.3 health and ×1.15 damage, and the Nth of a run also gets
+      ×1.75<sup>N</sup> health and ×1.15<sup>N</sup> damage. Fewer enemies come with one:
+      15% of a normal wave, and never more than 5 alive at once.
     </p>
 
     <h2 id="unlocks">When each enemy appears</h2>
     <p>
-      New types stagger in rather than arriving together.
+      Once a kind has shown up, it can come in any wave after that.
     </p>
     <table>
-      <thead><tr><th>From</th><th>Joins the pool</th></tr></thead>
+      <thead><tr><th>From</th><th>You can meet</th></tr></thead>
       <tbody>
-        <tr><td>Wave 1</td><td><a href="bestiary.html#mushroom">Mushroom</a> <span class="tot">(weight 4)</span></td></tr>
-        <tr><td>Wave 2</td><td><a href="bestiary.html#firespirit">FireSpirit</a> <span class="tot">(weight 3)</span></td></tr>
-        <tr><td>Wave 3</td><td><a href="bestiary.html#bomber">Bomber</a> <span class="tot">(weight 3)</span>, <a href="bestiary.html#goblin">Goblin</a> <span class="tot">(weight 4)</span></td></tr>
-        <tr><td>Wave 4</td><td><a href="bestiary.html#vampire">Vampire</a> <span class="tot">(weight 3)</span></td></tr>
-        <tr><td>Wave 5</td><td><a href="bestiary.html#evilwizard">EvilWizard</a> <span class="tot">(weight 2)</span>, <a href="bestiary.html#frog">Frog</a> <span class="tot">(weight 3)</span></td></tr>
-        <tr><td>Wave 6</td><td><a href="bestiary.html#sporeling">Sporeling</a> <span class="tot">(weight 3)</span>, <a href="bestiary.html#wisp">Wisp</a> <span class="tot">(weight 3)</span></td></tr>
-        <tr><td>Wave 7</td><td><a href="bestiary.html#brute">Brute</a> <span class="tot">(weight 2)</span>, <a href="bestiary.html#slug">Slug</a> <span class="tot">(weight 3)</span></td></tr>
-        <tr><td>Wave 8</td><td><a href="bestiary.html#bulwark">Bulwark</a> <span class="tot">(weight 2)</span></td></tr>
-        <tr><td>Wave 9</td><td><a href="bestiary.html#nosferatu">Nosferatu</a> <span class="tot">(weight 2)</span>, <a href="bestiary.html#siphon">Siphon</a> <span class="tot">(weight 3)</span></td></tr>
-        <tr><td>Wave 10</td><td><a href="bestiary.html#witchdoctor">Witchdoctor</a> <span class="tot">(weight 1)</span></td></tr>
-        <tr><td>Wave 11</td><td><a href="bestiary.html#bonecaller">Bonecaller</a> <span class="tot">(weight 2)</span></td></tr>
-        <tr><td>Wave 13</td><td><a href="bestiary.html#broodmother">Broodmother</a> <span class="tot">(weight 2)</span></td></tr>
-        <tr><td>Wave 14</td><td><a href="bestiary.html#plaguepriest">PlaguePriest</a> <span class="tot">(weight 2)</span></td></tr>
+        <tr><td>Wave 1</td><td><a href="bestiary.html#mushroom">Mushroom</a></td></tr>
+        <tr><td>Wave 2</td><td><a href="bestiary.html#firespirit">Fire Spirit</a></td></tr>
+        <tr><td>Wave 3</td><td><a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#goblin">Goblin</a></td></tr>
+        <tr><td>Wave 4</td><td><a href="bestiary.html#vampire">Vampire</a></td></tr>
+        <tr><td>Wave 5</td><td><a href="bestiary.html#evilwizard">Evil Wizard</a>, <a href="bestiary.html#frog">Frog</a></td></tr>
+        <tr><td>Wave 6</td><td><a href="bestiary.html#sporeling">Sporeling</a>, <a href="bestiary.html#wisp">Wisp</a></td></tr>
+        <tr><td>Wave 7</td><td><a href="bestiary.html#brute">Brute</a>, <a href="bestiary.html#slug">Slug</a></td></tr>
+        <tr><td>Wave 8</td><td><a href="bestiary.html#bulwark">Bulwark</a></td></tr>
+        <tr><td>Wave 9</td><td><a href="bestiary.html#nosferatu">Nosferatu</a>, <a href="bestiary.html#siphon">Siphon</a></td></tr>
+        <tr><td>Wave 10</td><td><a href="bestiary.html#witchdoctor">Witchdoctor</a></td></tr>
+        <tr><td>Wave 11</td><td><a href="bestiary.html#bonecaller">Bonecaller</a></td></tr>
+        <tr><td>Wave 13</td><td><a href="bestiary.html#broodmother">Broodmother</a></td></tr>
+        <tr><td>Wave 14</td><td><a href="bestiary.html#plaguepriest">Plague Priest</a></td></tr>
       </tbody>
     </table>
 
@@ -129,42 +106,42 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p>A named rule change on a single wave, announced by a banner before it starts.</p>
     <div class="rows">
       <div class="row" id="bloodmoon" style="--stripe:var(--epic)" data-hay="bloodmoon blood moon the horde is faster and hits harder. kills are worth more.">
-        <div class="r-name" data-anchor><span>BLOOD MOON</span><span class="r-key">bloodmoon</span></div>
+        <div class="r-name" data-anchor><span>BLOOD MOON</span></div>
         <div class="r-desc">The horde is faster and hits harder. Kills are worth more.</div>
         <div class="r-meta"><div class="per">enemy damage <span class="tot">+15%</span></div><div class="per">score per kill <span class="tot">+50%</span></div><div class="per">enemy speed <span class="tot">+70%</span></div></div>
       </div>
       <div class="row" id="swarm" style="--stripe:var(--epic)" data-hay="swarm swarm far more of them, far more fragile, and they arrive fast.">
-        <div class="r-name" data-anchor><span>SWARM</span><span class="r-key">swarm</span></div>
+        <div class="r-name" data-anchor><span>SWARM</span></div>
         <div class="r-desc">Far more of them, far more fragile, and they arrive fast.</div>
         <div class="r-meta"><div class="per">wave size <span class="tot">+70%</span></div><div class="per">enemy health <span class="tot">-55%</span></div><div class="per">concurrent cap <span class="tot">+50%</span></div><div class="per">spawn interval <span class="tot">-45%</span></div></div>
       </div>
       <div class="row" id="ironhide" style="--stripe:var(--epic)" data-hay="ironhide iron hide thick-skinned and slow. bring something that hits hard.">
-        <div class="r-name" data-anchor><span>IRON HIDE</span><span class="r-key">ironhide</span></div>
+        <div class="r-name" data-anchor><span>IRON HIDE</span></div>
         <div class="r-desc">Thick-skinned and slow. Bring something that hits hard.</div>
         <div class="r-meta"><div class="per">enemy health <span class="tot">+90%</span></div><div class="per">score per kill <span class="tot">+30%</span></div><div class="per">enemy speed <span class="tot">-25%</span></div></div>
       </div>
       <div class="row" id="eliteguard" style="--stripe:var(--epic)" data-hay="eliteguard elite guard every single one wears a crown. there are fewer of them.">
-        <div class="r-name" data-anchor><span>ELITE GUARD</span><span class="r-key">eliteguard</span></div>
+        <div class="r-name" data-anchor><span>ELITE GUARD</span></div>
         <div class="r-desc">Every single one wears a crown. There are fewer of them.</div>
         <div class="r-meta"><div class="per">every spawn is elite</div><div class="per">wave size <span class="tot">-58%</span></div><div class="per">concurrent cap <span class="tot">-30%</span></div></div>
       </div>
       <div class="row" id="volatile" style="--stripe:var(--epic)" data-hay="volatile volatile everything you kill explodes. mind where you are standing.">
-        <div class="r-name" data-anchor><span>VOLATILE</span><span class="r-key">volatile</span></div>
+        <div class="r-name" data-anchor><span>VOLATILE</span></div>
         <div class="r-desc">Everything you kill explodes. Mind where you are standing.</div>
         <div class="r-meta"><div class="per">enemy health <span class="tot">-20%</span></div><div class="per">score per kill <span class="tot">+25%</span></div><div class="per">corpses explode</div></div>
       </div>
       <div class="row" id="bounty" style="--stripe:var(--epic)" data-hay="bounty bounty they hit harder, but every kill pays double.">
-        <div class="r-name" data-anchor><span>BOUNTY</span><span class="r-key">bounty</span></div>
+        <div class="r-name" data-anchor><span>BOUNTY</span></div>
         <div class="r-desc">They hit harder, but every kill pays double.</div>
         <div class="r-meta"><div class="per">enemy damage <span class="tot">+25%</span></div><div class="per">essence per kill <span class="tot">+100%</span></div><div class="per">score per kill <span class="tot">+120%</span></div></div>
       </div>
       <div class="row" id="infestation" style="--stripe:var(--epic)" data-hay="infestation infestation everything here breeds. kill them somewhere with room.">
-        <div class="r-name" data-anchor><span>INFESTATION</span><span class="r-key">infestation</span></div>
+        <div class="r-name" data-anchor><span>INFESTATION</span></div>
         <div class="r-desc">Everything here breeds. Kill them somewhere with room.</div>
         <div class="r-meta"><div class="per">wave size <span class="tot">-45%</span></div><div class="per">enemy health <span class="tot">-30%</span></div><div class="per">score per kill <span class="tot">+40%</span></div><div class="per">everything splits on death</div></div>
       </div>
       <div class="row" id="frenzy" style="--stripe:var(--epic)" data-hay="frenzy frenzy they come in a constant stream and never stop arriving.">
-        <div class="r-name" data-anchor><span>FRENZY</span><span class="r-key">frenzy</span></div>
+        <div class="r-name" data-anchor><span>FRENZY</span></div>
         <div class="r-desc">They come in a constant stream and never stop arriving.</div>
         <div class="r-meta"><div class="per">enemy health <span class="tot">-25%</span></div><div class="per">concurrent cap <span class="tot">+80%</span></div><div class="per">score per kill <span class="tot">+35%</span></div><div class="per">spawn interval <span class="tot">-70%</span></div><div class="per">enemy speed <span class="tot">+50%</span></div></div>
       </div>
@@ -179,11 +156,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <div class="rows">
       <div class="row" id="siege" style="--stripe:var(--epic)"
         data-hay="siege the siege armour, and plenty of it. few, slow, and very hard to move. brute bulwark nosferatu">
-        <div class="r-name" data-anchor><span>THE SIEGE</span><span class="r-key">siege</span></div>
+        <div class="r-name" data-anchor><span>THE SIEGE</span></div>
         <div class="r-desc">
           <div>Armour, and plenty of it. Few, slow, and very hard to move.</div>
           <div class="tot"><b>Answer:</b> Anything that flanks, pierces or ignores a guard. Four of them is a wave.</div>
-          <div class="per"><a href="bestiary.html#brute">Brute</a> <span class="tot">4</span> · <a href="bestiary.html#bulwark">Bulwark</a> <span class="tot">4</span> · <a href="bestiary.html#nosferatu">Nosferatu</a> <span class="tot">2</span></div>
+          <div class="per"><a href="bestiary.html#brute">Brute</a>, <a href="bestiary.html#bulwark">Bulwark</a>, <a href="bestiary.html#nosferatu">Nosferatu</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-60%</span></div>
@@ -195,11 +172,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </div>
       <div class="row" id="murmuration" style="--stripe:var(--epic)"
         data-hay="murmuration murmuration all of it is airborne, all of it shoots, and none of it will come to you. firespirit wisp">
-        <div class="r-name" data-anchor><span>MURMURATION</span><span class="r-key">murmuration</span></div>
+        <div class="r-name" data-anchor><span>MURMURATION</span></div>
         <div class="r-desc">
           <div>All of it is airborne, all of it shoots, and none of it will come to you.</div>
           <div class="tot"><b>Answer:</b> Close the distance, or swat the shots out of the air.</div>
-          <div class="per"><a href="bestiary.html#firespirit">FireSpirit</a> <span class="tot">3</span> · <a href="bestiary.html#wisp">Wisp</a> <span class="tot">5</span></div>
+          <div class="per"><a href="bestiary.html#firespirit">Fire Spirit</a>, <a href="bestiary.html#wisp">Wisp</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">+25%</span></div>
@@ -211,11 +188,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </div>
       <div class="row" id="thehunt" style="--stripe:var(--epic)"
         data-hay="thehunt the hunt everything here is faster than you and none of it stops. frog goblin sporeling">
-        <div class="r-name" data-anchor><span>THE HUNT</span><span class="r-key">thehunt</span></div>
+        <div class="r-name" data-anchor><span>THE HUNT</span></div>
         <div class="r-desc">
           <div>Everything here is faster than you and none of it stops.</div>
           <div class="tot"><b>Answer:</b> Footwork. Nothing here can be out-damaged from a standstill.</div>
-          <div class="per"><a href="bestiary.html#frog">Frog</a> <span class="tot">4</span> · <a href="bestiary.html#goblin">Goblin</a> <span class="tot">4</span> · <a href="bestiary.html#sporeling">Sporeling</a> <span class="tot">2</span></div>
+          <div class="per"><a href="bestiary.html#frog">Frog</a>, <a href="bestiary.html#goblin">Goblin</a>, <a href="bestiary.html#sporeling">Sporeling</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-15%</span></div>
@@ -227,11 +204,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </div>
       <div class="row" id="congregation" style="--stripe:var(--epic)"
         data-hay="congregation the congregation they are keeping each other alive. decide what dies first. bonecaller mushroom plaguepriest vampire witchdoctor">
-        <div class="r-name" data-anchor><span>THE CONGREGATION</span><span class="r-key">congregation</span></div>
+        <div class="r-name" data-anchor><span>THE CONGREGATION</span></div>
         <div class="r-desc">
           <div>They are keeping each other alive. Decide what dies first.</div>
           <div class="tot"><b>Answer:</b> Target priority. Kill the supports or the wave refills faster than it empties.</div>
-          <div class="per"><a href="bestiary.html#bonecaller">Bonecaller</a> <span class="tot">3</span> · <a href="bestiary.html#mushroom">Mushroom</a> <span class="tot">4</span> · <a href="bestiary.html#plaguepriest">PlaguePriest</a> <span class="tot">2</span> · <a href="bestiary.html#vampire">Vampire</a> <span class="tot">3</span> · <a href="bestiary.html#witchdoctor">Witchdoctor</a> <span class="tot">3</span></div>
+          <div class="per"><a href="bestiary.html#bonecaller">Bonecaller</a>, <a href="bestiary.html#mushroom">Mushroom</a>, <a href="bestiary.html#plaguepriest">Plague Priest</a>, <a href="bestiary.html#vampire">Vampire</a>, <a href="bestiary.html#witchdoctor">Witchdoctor</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-10%</span></div>
@@ -243,11 +220,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </div>
       <div class="row" id="demolition" style="--stripe:var(--epic)"
         data-hay="demolition demolition everything on this wave either explodes or divides. mind where you stand. bomber mushroom sporeling">
-        <div class="r-name" data-anchor><span>DEMOLITION</span><span class="r-key">demolition</span></div>
+        <div class="r-name" data-anchor><span>DEMOLITION</span></div>
         <div class="r-desc">
           <div>Everything on this wave either explodes or divides. Mind where you stand.</div>
           <div class="tot"><b>Answer:</b> Spacing. Everything on the field punishes killing it up close.</div>
-          <div class="per"><a href="bestiary.html#bomber">Bomber</a> <span class="tot">5</span> · <a href="bestiary.html#mushroom">Mushroom</a> <span class="tot">2</span> · <a href="bestiary.html#sporeling">Sporeling</a> <span class="tot">4</span></div>
+          <div class="per"><a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#mushroom">Mushroom</a>, <a href="bestiary.html#sporeling">Sporeling</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-20%</span></div>
@@ -259,11 +236,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       </div>
       <div class="row" id="coven" style="--stripe:var(--epic)"
         data-hay="coven the coven nothing but casters. every one of them is reaching for your feet. evilwizard">
-        <div class="r-name" data-anchor><span>THE COVEN</span><span class="r-key">coven</span></div>
+        <div class="r-name" data-anchor><span>THE COVEN</span></div>
         <div class="r-desc">
           <div>Nothing but casters. Every one of them is reaching for your feet.</div>
           <div class="tot"><b>Answer:</b> Do not get chained. Every one of them is a root somewhere on the map.</div>
-          <div class="per"><a href="bestiary.html#evilwizard">EvilWizard</a> <span class="tot">1</span></div>
+          <div class="per"><a href="bestiary.html#evilwizard">Evil Wizard</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-55%</span></div>
@@ -307,17 +284,16 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="bossrot">Boss waves</h2>
     <p>
-      Every tenth wave, and always the place's own: <b>MOSSY FOREST</b> has the <a href="bosses.html#elderoak">Elder Oak</a>, <b>FROZEN GRAVEYARD</b> has the <a href="bosses.html#snowbeast">Snow Beast</a>, <b>EMBER RUINS</b> has the <a href="bosses.html#dreadsovereign">Dread Sovereign</a>, <b>THE DUNGEON</b> has the <a href="bosses.html#collector">Collector</a>.
+      Every tenth wave, and always the place's own: <b>Mossy Forest</b> has the <a href="bosses.html#elderoak">Elder Oak</a>, <b>Frozen Graveyard</b> has the <a href="bosses.html#snowbeast">Snow Beast</a>, <b>Ember Ruins</b> has the <a href="bosses.html#dreadsovereign">Dread Sovereign</a>, <b>The Dungeon</b> has the <a href="bosses.html#collector">Collector</a>.
     </p>
     <div class="empty" id="page-empty" hidden>Nothing matches the current filters.</div>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

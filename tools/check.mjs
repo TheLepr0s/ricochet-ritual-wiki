@@ -59,7 +59,7 @@ ok(`${linkCount} internal links resolve`);
 /* ── Assets ──────────────────────────────────────────────────────────── */
 let assetCount = 0;
 for (const p of pages) {
-  for (const m of html[p].matchAll(/(?:src|href)="(assets\/[^"]+)"/g)) {
+  for (const m of html[p].matchAll(/(?:(?:src|href)="|url\()(assets\/[^")]+)/g)) {
     assetCount++;
     const f = join(DOCS, m[1]);
     if (!existsSync(f)) fail(`${p} → ${m[1]} (missing file)`);
@@ -99,7 +99,7 @@ cover(D.achievements, "achievements", (a) => a.n);
 cover(D.abilities, "abilities", (a) => a.n);
 cover(D.compositions, "designed waves", (c) => c.n);
 cover(D.modifiers, "modifiers", (m) => m.n);
-cover(D.enemies, "enemies", (e) => e.x.boss_name || e.k);
+cover(D.enemies, "enemies", (e) => e.x.boss_name || e.k.replace(/([a-z])([A-Z])/g, "$1 $2"));
 
 // Every enemy is driven by a known AI class, and that class has a behaviour
 // row, so no type publishes with a "—" badge and no behaviour.
@@ -107,7 +107,7 @@ cover(D.enemies, "enemies", (e) => e.x.boss_name || e.k);
   const noAi = D.enemies.filter((e) => !e.ai).map((e) => e.k);
   const bestiary = html["bestiary.html"] || "";
   const noRow = [...new Set(D.enemies.map((e) => e.ai).filter(Boolean))]
-    .filter((a) => !bestiary.includes(`<span class="r-key">${a}</span>`));
+    .filter((a) => !bestiary.includes(`id="ai-${a.toLowerCase()}"`));
   if (noAi.length) fail(`enemies with no AI class: ${noAi.join(", ")}`);
   if (noRow.length) fail(`AI classes with no behaviour row: ${noRow.join(", ")}`);
   if (!noAi.length && !noRow.length) ok(`every enemy has an AI class with a behaviour row`);
@@ -145,9 +145,15 @@ cover(D.enemies, "enemies", (e) => e.x.boss_name || e.k);
 /* ── Portraits ───────────────────────────────────────────────────────── */
 const imgDir = join(DOCS, "assets", "img");
 const imgs = existsSync(imgDir) ? readdirSync(imgDir) : [];
-const missingArt = D.enemies.filter((e) => !imgs.includes(e.k + ".png")).map((e) => e.k);
+const at = (dir) => (existsSync(join(imgDir, dir)) ? readdirSync(join(imgDir, dir)) : []);
+const missingArt = [].concat(
+  D.enemies.filter((e) => !at("enemies").includes(e.k + ".png")).map((e) => e.k),
+  D.places.flatMap((q) => [q.id, "boss-" + q.boss]).concat(D.events.map((v) => "event-" + v.id)).filter((n) => !at("maps").includes(n + ".png")),
+  D.skins.wizard.filter((s) => !at("skins").includes(s.id + ".png")).map((s) => s.id),
+  D.skins.orb.filter((s) => !at("orbs").includes(s.id + ".png")).map((s) => s.id)
+);
 if (missingArt.length) fail(`portraits missing: ${missingArt.join(", ")}`);
-else ok(`${D.enemies.length} portraits present`);
+else ok("a picture of every enemy, map, event, boss, skin and orb");
 
 /* ── Structural sanity ───────────────────────────────────────────────── */
 for (const p of pages) {
@@ -173,8 +179,8 @@ if (!existsSync(join(DOCS, ".nojekyll"))) {
 
 /* ── Weight ──────────────────────────────────────────────────────────── */
 const total = pages.reduce((n, p) => n + statSync(join(DOCS, p)).size, 0);
-const imgBytes = imgs.reduce((n, f) => n + statSync(join(imgDir, f)).size, 0);
-ok(`${(total / 1024).toFixed(0)} KB of HTML, ${(imgBytes / 1024).toFixed(0)} KB of portraits`);
+const imgBytes = ["enemies", "pets", "maps", "skins", "orbs", "family"].flatMap((d) => at(d).map((f) => join(imgDir, d, f))).reduce((n, f) => n + statSync(f).size, 0);
+ok(`${(total / 1024).toFixed(0)} KB of HTML, ${(imgBytes / 1024).toFixed(0)} KB of pictures`);
 
 console.log(
   errors ? `\n${errors} FAILED${warnings ? `, ${warnings} warnings` : ""}` : `\nall checks pass${warnings ? ` (${warnings} warnings)` : ""}`

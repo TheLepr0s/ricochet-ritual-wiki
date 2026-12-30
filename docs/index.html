@@ -3,183 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ricochet Ritual · Ricochet Ritual</title>
-<meta name="description" content="A wave-survival game about one orb, thrown and recalled. You get one orb. Everything else is a consequence of that.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<title>Ricochet Ritual wiki</title>
+<meta name="description" content="You are a wizard with one orb. Throw it at the horde, pull it back through them, and see how many waves you last.">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
 try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
 </script>
 </head>
-<body data-page="index-html">
+<body data-page="index-html" class="front">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html" aria-current="page">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html" aria-current="page"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html">Families</a>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#what">What the game is</a><a href="#glossary">Glossary</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/forest.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Ricochet Ritual</h1>
-      <p>A wave-survival game about one orb, thrown and recalled. You get one orb. Everything else is a consequence of that.</p>
+      <p>You are a wizard with one orb. Throw it at the horde, pull it back through them, and see how many waves you last.</p>
     </div>
-    <div class="counts">
-      <div class="count"><b>25</b><span>enemies</span></div>
-      <div class="count"><b>188</b><span>cards</span></div>
-      <div class="count"><b>12</b><span>abilities</span></div>
-      <div class="count"><b>8</b><span>modifiers</span></div>
-      <div class="count"><b>6</b><span>special waves</span></div>
-      <div class="count"><b>137</b><span>achievements</span></div>
-      <div class="count"><b>4</b><span>bosses</span></div>
+    <h2 id="maps">Four places to die in</h2>
+    <div class="maps">
+      <a href="maps.html#place-forest"><img src="assets/img/maps/forest.png" width="1200" height="640" alt="Mossy Forest" loading="lazy"><b>Mossy Forest</b><span>Old trees, soft ground, and nothing that bites but the horde.</span></a>
+      <a href="maps.html#place-graveyard"><img src="assets/img/maps/graveyard.png" width="1200" height="640" alt="Frozen Graveyard" loading="lazy"><b>Frozen Graveyard</b><span>On ice the orb slides further, and so do you.</span></a>
+      <a href="maps.html#place-ruins"><img src="assets/img/maps/ruins.png" width="1200" height="640" alt="Ember Ruins" loading="lazy"><b>Ember Ruins</b><span>Pillars throw the orb back faster. Lava burns you and slows the orb.</span></a>
+      <a href="maps.html#place-dungeon"><img src="assets/img/maps/dungeon.png" width="1200" height="640" alt="The Dungeon" loading="lazy"><b>The Dungeon</b><span>Crypts and cells. Mind the iron plates on the floor.</span></a>
     </div>
 
-    <div class="tiles">
-      <a class="tile" href="guide.html"><b>▶ How to play</b><span>Controls, the run loop, and what the orb actually does.</span></a>
-      <a class="tile" href="coop.html"><b>⚇ Co-op</b><span>Up to 4 wizards: party links, how a party scales the waves, and the revive shrines.</span></a>
-      <a class="tile" href="bestiary.html"><b>☠ Bestiary</b><span>Every enemy, what drives it, and when it starts appearing.</span></a>
-      <a class="tile" href="bosses.html"><b>♛ Bosses</b><span>Every place's boss, attack by attack.</span></a>
-      <a class="tile" href="cards.html"><b>🂠 Upgrade cards</b><span>All 188 upgrade cards, with stack caps, prerequisites and exclusions.</span></a>
-      <a class="tile" href="families.html"><b>❂ Families</b><span>The twelve families: the one you start with, their traits, and every card in each.</span></a>
-      <a class="tile" href="builds.html"><b>✧ Builds &amp; shop</b><span>Build names, curses, and the Essence Shop.</span></a>
-      <a class="tile" href="abilities.html"><b>✦ Abilities</b><span>The twelve F-key abilities, and how they measured against each other.</span></a>
-      <a class="tile" href="waves.html"><b>≋ Waves</b><span>Difficulty, modifiers, special waves, elites and the boss rotation.</span></a>
-      <a class="tile" href="achievements.html"><b>★ Achievements</b><span>All 137, including the hidden ones.</span></a>
-      <a class="tile" href="systems.html"><b>⚙ Systems</b><span>Damage, drops, score and sound — how the machinery fits together.</span></a>
+    <h2 id="contents">What is in here</h2>
+    <div class="contents">
+      <section><h3>Playing</h3><dl><dt><a href="guide.html">How to play</a></dt><dd>Controls, how a run goes, hearts, Runes and difficulty.</dd><dt><a href="coop.html">Co-op</a></dt><dd>Up to four wizards: inviting friends, and bringing them back.</dd></dl></section>
+      <section><h3>The world</h3><dl><dt><a href="maps.html">Maps</a></dt><dd>The four places, what is dangerous in each, and their events.</dd><dt><a href="bestiary.html">Enemies</a></dt><dd>Everything that wants you dead.</dd><dt><a href="bosses.html">Bosses</a></dt><dd>Every attack, and how to get out of its way.</dd><dt><a href="waves.html">Waves</a></dt><dd>When enemies show up, wave twists, special waves and elites.</dd></dl></section>
+      <section><h3>Your build</h3><dl><dt><a href="cards.html">Cards</a></dt><dd>Every upgrade card in the game.</dd><dt><a href="families.html">Families</a></dt><dd>The twelve families and their traits.</dd><dt><a href="abilities.html">Abilities</a></dt><dd>The one you bring along and cast with F.</dd><dt><a href="builds.html">Shop and curses</a></dt><dd>What essence buys, and what a build is called.</dd></dl></section>
+      <section><h3>Extras</h3><dl><dt><a href="skins.html">Skins</a></dt><dd>Every wizard and orb, with pictures and prices.</dd><dt><a href="achievements.html">Achievements</a></dt><dd>All of them, the hidden ones too.</dd><dt><a href="systems.html">The fine print</a></dt><dd>How damage, drops, score and sound are worked out.</dd></dl></section>
     </div>
 
-    <h2 id="what">What the game is</h2>
-    <h3>Throw it, then get it back</h3>
-    <p>You have one orb and it is both the weapon and the problem. Thrown, it flies until
-        something stops it, bouncing off walls and enemies and losing speed the whole time.
-        Held, you have a melee swing and nothing else. Nearly every card in the game is an
-        answer to some version of the question "what happens between the throw and the catch".</p>
-    <h3>Recall is a second weapon</h3>
-    <p>Holding right click hauls the orb back, and a returning orb hits whatever it meets just
-        as hard as a thrown one. It comes home round the scenery, not through it — a tree in the
-        way stops it until you step aside. Releasing early keeps the speed it gathered, so
-        a recall is also how you re-aim without picking the orb up. Walking into a moving orb
-        catches it — you do not have to wait for it to come to rest.</p>
-    <h3>A wave, then one card</h3>
-    <p>Clear the field and the upgrade screen deals three cards, and you take <b>one</b>.
-        Utility abilities are not dealt here: they are picked in the Ritual Circle before the run. The
-        next wave, and whatever it brings, only begins once you have chosen. Rerolls
-        and banishes accumulate on a timer rather than being spent currency, so a bad screen
-        late in a run is a smaller disaster than a bad screen early.</p>
-    <h3>A build, not a pile</h3>
-    <p>Every card belongs to one of twelve <a href="families.html">families</a>, and every card you
-        own in a family makes that family's other cards likelier to turn up, the family you started
-        with likelier still, and any family you hold three cards of again — so an early lean
-        compounds into an identity. Hold <b>3, 5 and 7</b> different cards of one family and its three
-        <a href="families.html#traits">traits</a> switch on, tracked in a column on the right of the
-        screen; a card that would complete one says so above it. A run starts with one card from
-        the family you <a href="families.html#start">pick on the menu</a>. A
-        legendary bought in the shop comes with a <b>curse</b>, printed on the card before you take it. The run ends
-        with your build's name — the leading family's adjective and the runner-up's noun, a
-        <i>Frost Juggernaut</i> — and each build name keeps its own records.</p>
-    <h3>Every fifth wave, the Essence Shop</h3>
-    <p>Kills earn essence — the stronger the enemy, the more — and after every
-        fifth wave, once you have taken your free card, a <a href="builds.html#shop">shop</a> opens: a boost and a card pack for each of your two biggest families, a reroll, and <b>Transmute</b>, which sacrifices random cards you own for a choice
-        of one a rarity higher. Unspent essence carries over, and your total sits in the top-right
-        corner beside a purple orb.</p>
-    <h3>Your first run</h3>
-    <p>A new player's first run opens with a short lesson: walking, pushing the orb, pulling it back,
-        hitting a dummy on the way out and on the way home, blinking, a small fight and a first card,
-        and then wave one. Hold Enter to skip it. TUTORIAL, under PLAY on the main menu, plays it again.</p>
-    <h3>Looking back</h3>
-    <p>Your last 60 runs are under MATCH HISTORY on the main menu. Click one and its end screen opens again:
-        what killed you, your damage, your bests, the Runes it paid, the skin you wore and every card you had.</p>
-    <h3>Why you died</h3>
-    <p>The death screen has a recap down its left side: what killed you and how hard, which
-        three enemies hurt you most, which three of your cards did the most damage, your biggest
-        single hit, and how much you were healing per wave — averaged only since your healing
-        last changed (a healing card, a curse, the drop rate halving), so it describes the build
-        you died with rather than the one you had ten waves ago. <b>See Upgrades</b> opens every
-        card you ended the run with, and the screen waits for <b>Continue</b> (or Space) rather
-        than closing on the first click. Kills made through the F3 developer menu never count
-        toward the recap.</p>
-    <h3>It gets specific, not just bigger</h3>
-    <p>Waves ramp, but the interesting pressure comes from named events: a modifier that
-        changes the rules of one wave, a designed wave built from one kind of enemy, the
-        <a href="guide.html#events">place's own event</a>, and the <a href="bosses.html">place's boss</a> every tenth. None of them are simply "the same wave with more health".</p>
-    <h3>The field is part of the fight</h3>
-    <p>Trees are cover, not just obstacles. A ranged enemy only fires with a clear line to
-        you and its shots die on the first tree they cross (they fly over rocks and stumps), and
-        a Siphon's beam
-        snaps the moment something comes between you. Enemies arrive from just past the edge of
-        the screen, walk round scenery rather than through it, and spread into a ring rather
-        than a heap. When your orb is off screen a big outlined arrow at the edge points to it —
-        one per orb if you have two — with how far away it is written beside it. A boss always has
-        its own arrow: a large crimson one at the edge, labelled BOSS and with its name, whenever it
-        is off screen, and a crimson marker bobbing over its head when it is on screen. Once a wave
-        has nothing left to send and three or fewer enemies remain, arrows point to them too.
-        <br><br>
-        On easy and normal the map always leaves at least two orbs' width (96px) between any two
-        solid obstacles, so there is room to throw between them and nothing to wedge in. Hard keeps
-        its tight woods.</p>
+    <h2 id="what">How a run goes</h2>
+    <h3>Throw it, get it back</h3>
+    <p>You have one orb. Left click throws it, and it flies until it runs out of speed, bouncing off
+        walls and enemies on the way. Hold right click to pull it back. It hits just as hard coming home, so a good
+        pull is a second attack. Trees and rocks stop it, going out and coming back.</p>
+    <h3>Catch it</h3>
+    <p>Walk into a moving orb and you catch it. You do not have to wait until it lies still. If you let go of a pull
+        early, the orb keeps the speed it had, which is how you steer it into a crowd.</p>
+    <h3>Clear a wave, take a card</h3>
+    <p>When everything is dead you are dealt three cards and take <b>one</b>. The next wave only starts once you have
+        picked. Now and then you also get a reroll (three new cards) and a banish (never see that card again this run).</p>
+    <h3>Lean into a family</h3>
+    <p>Every card belongs to one of twelve <a href="families.html">families</a>. The more you own of one, the more of it
+        you are offered, and with enough different cards its three <a href="families.html#traits">traits</a> switch on. You pick
+        the family you <a href="families.html#start">start with</a> before the run.</p>
+    <h3>Spend your essence</h3>
+    <p>Kills give essence. After every fifth wave the <a href="builds.html#shop">Essence Shop</a> opens and sells boosts,
+        packs and trades. A legendary bought there comes with a curse, printed on the card. What you do not spend, you keep.</p>
+    <h3>Beat the boss</h3>
+    <p>Every tenth wave brings the <a href="bosses.html">boss</a> of the <a href="maps.html">map</a> you are on. Beat it for the first time and the
+        next map opens.</p>
 
-    <div class="note">
-      <b>This wiki is generated, not written.</b> Every stat, cost, cooldown, weight, cap and
-      prerequisite on these pages is dumped out of the game's own definition tables by a script in
-      the repository. The prose around them is hand-written; the numbers never are. If a number
-      here is wrong, the game is wrong.
+    <h2 id="horde">Who you will meet first</h2>
+    <div class="lineup">
+      <a href="bestiary.html#icespirit"><span class="sprite" role="img" aria-label="Ice Spirit" style="--w:78;--h:92;--n:24;--s:1;background-image:url(assets/img/enemies/IceSpirit.png)"></span>Ice Spirit</a>
+      <a href="bestiary.html#livingcandle"><span class="sprite" role="img" aria-label="Living Candle" style="--w:88;--h:114;--n:16;--s:1;background-image:url(assets/img/enemies/LivingCandle.png)"></span>Living Candle</a>
+      <a href="bestiary.html#mushroom"><span class="sprite" role="img" aria-label="Mushroom" style="--w:61;--h:69;--n:8;--s:1;background-image:url(assets/img/enemies/Mushroom.png)"></span>Mushroom</a>
+      <a href="bestiary.html#firespirit"><span class="sprite" role="img" aria-label="Fire Spirit" style="--w:51;--h:64;--n:8;--s:1;background-image:url(assets/img/enemies/FireSpirit.png)"></span>Fire Spirit</a>
+      <a href="bestiary.html#bomber"><span class="sprite" role="img" aria-label="Bomber" style="--w:54;--h:105;--n:10;--s:1;background-image:url(assets/img/enemies/Bomber.png)"></span>Bomber</a>
+      <a href="bestiary.html#goblin"><span class="sprite" role="img" aria-label="Goblin" style="--w:25;--h:29;--n:8;--s:2;background-image:url(assets/img/enemies/Goblin.png)"></span>Goblin</a>
+      <a href="bestiary.html#vampire"><span class="sprite" role="img" aria-label="Vampire" style="--w:43;--h:83;--n:12;--s:1;background-image:url(assets/img/enemies/Vampire.png)"></span>Vampire</a>
+      <a href="bestiary.html#evilwizard"><span class="sprite" role="img" aria-label="Evil Wizard" style="--w:77;--h:91;--n:10;--s:1;background-image:url(assets/img/enemies/EvilWizard.png)"></span>Evil Wizard</a>
+      <a href="bestiary.html#frog"><span class="sprite" role="img" aria-label="Frog" style="--w:64;--h:63;--n:8;--s:1;background-image:url(assets/img/enemies/Frog.png)"></span>Frog</a>
+      <a href="bestiary.html#sporeling"><span class="sprite" role="img" aria-label="Sporeling" style="--w:61;--h:69;--n:8;--s:1;background-image:url(assets/img/enemies/Sporeling.png)"></span>Sporeling</a>
+      <a href="bestiary.html#wisp"><span class="sprite" role="img" aria-label="Wisp" style="--w:67;--h:96;--n:12;--s:1;background-image:url(assets/img/enemies/Wisp.png)"></span>Wisp</a>
+      <a href="bestiary.html#brute"><span class="sprite" role="img" aria-label="Brute" style="--w:61;--h:69;--n:8;--s:2;background-image:url(assets/img/enemies/Brute.png)"></span>Brute</a>
     </div>
-
-    <h2 id="glossary">Glossary</h2>
-    <table>
-      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-      <tbody>
-        <tr><td>Direct hit</td><td>The orb striking an enemy body, as opposed to an explosion, arc or aura. Most on-hit cards read direct hits only.</td></tr>
-        <tr><td>Recall</td><td>Holding right click to drag the orb back. A returning orb does full damage.</td></tr>
-        <tr><td>Combo</td><td>Consecutive hits inside a time window. Drops to zero if the window lapses (to half, once a streak, with Combo's third trait); several cards scale off it.</td></tr>
-        <tr><td>Elite</td><td>A crowned ordinary enemy with boosted stats and a far better drop.</td></tr>
-        <tr><td>Modifier</td><td>A named rule change applied to a single wave, announced by a banner.</td></tr>
-        <tr><td>Special wave</td><td>A wave built from a hand-picked roster instead of the usual weighted table.</td></tr>
-        <tr><td>Starting family</td><td>Picked on the circle before a run. The run starts with one of that family's weakest cards.</td></tr>
-        <tr><td>Utility</td><td>The F-key ability. Unlocked with Runes and picked in the Ritual Circle before a run; you bring one at a time.</td></tr>
-        <tr><td>Stack cap</td><td>How many times a repeatable card can be taken. At the cap it stops being offered.</td></tr>
-        <tr><td>Banish</td><td>Removing a card from the pool for the rest of the run, rather than rerolling the screen.</td></tr>
-        <tr><td>Cover</td><td>A tree between you and a ranged enemy. Its shots die on the first tree they cross (rocks and stumps they fly over), and it will not fire without a clear line.</td></tr>
-        <tr><td>Family</td><td>One of twelve groups every card belongs to. Owning a family's cards makes its other cards likelier, and your two leading families name the build.</td></tr>
-        <tr><td>Trait</td><td>A family's tiers, I, II and III, switched on by owning 3, 5 and 7 different cards of it (2, 4 and 6 for Kinetic; 3, 4 and 7 for Frost and Void). Never bought or picked; a card given up takes its tier with it. Shown in a column on the right of the screen.</td></tr>
-        <tr><td>Curse</td><td>The downside a legendary bought in the Essence Shop comes with, printed on the card. It lasts the rest of the run.</td></tr>
-        <tr><td>Essence</td><td>The Essence Shop's currency, shown top-right with a purple orb: every kill pays by how strong the enemy was, and the Dungeon's chests hold some. Carried over between shops.</td></tr>
-        <tr><td>Transmute</td><td>Sacrificing random cards you own of one rarity, in the Essence Shop, for a choice of one card a rarity higher.</td></tr>
-      </tbody>
-    </table>
+    <p><a href="bestiary.html">All 25 enemies and bosses</a></p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

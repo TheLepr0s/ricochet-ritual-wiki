@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fire · Ricochet Ritual</title>
 <meta name="description" content="Burning, explosions and craters.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,37 +14,38 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="family-fire-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html" aria-current="page"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html" aria-current="page">Families</a><div class="toc"><a href="#start">Starting with Fire</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#start">Starting with Fire</a><a href="#traits">Traits</a><a href="#boosts">Shop boosts</a><a href="#cards">Cards</a><a href="#names">Build names</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/ruins.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Fire</h1>
       <p>Burning, explosions and craters.</p>
@@ -53,27 +54,26 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="start">Starting with Fire</h2>
     <p>
-      Pick Fire on the circle before a run and the run starts with one of these 4, at random — Fire's weakest cards that a fresh run can be dealt.
-      See <a href="families.html#start">choosing a family</a>.
+      Pick Fire on the circle before a run and the run starts with one of these 4, at random.
     </p>
     <div class="rows">
       <div class="row" id="start-firewalk" style="--stripe:var(--uncommon)" data-hay="firewalk firewalk trail of embers. you leave a line of fire where you walk for 2s, and enemies that step in it catch fire. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#firewalk" style="color:var(--uncommon)">Firewalk</a><span class="r-key">Firewalk</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#firewalk" style="color:var(--uncommon)">Firewalk</a></div>
         <div class="r-desc">Trail of embers. You leave a line of fire where you walk for 2s, and enemies that step in it catch fire.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-hotcoals" style="--stripe:var(--uncommon)" data-hay="hot coals hotcoals scorched feet. burning enemies move 15% slower. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#hotcoals" style="color:var(--uncommon)">Hot Coals</a><span class="r-key">HotCoals</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#hotcoals" style="color:var(--uncommon)">Hot Coals</a></div>
         <div class="r-desc">Scorched feet. Burning enemies move 15% slower.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-orbfire" style="--stripe:var(--uncommon)" data-hay="blazing trail orbfire scorched earth. orb leaves burning fire that deals 20 damage per second. grows with the waves. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#orbfire" style="color:var(--uncommon)">Blazing Trail</a><span class="r-key">OrbFire</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#orbfire" style="color:var(--uncommon)">Blazing Trail</a></div>
         <div class="r-desc">Scorched earth. Orb leaves burning fire that deals 20 damage per second. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="start-pyre" style="--stripe:var(--uncommon)" data-hay="pyre pyre funeral fire. a burning enemy that dies leaves a patch of fire for 2s that sets alight whatever walks in. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#pyre" style="color:var(--uncommon)">Pyre</a><span class="r-key">Pyre</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#pyre" style="color:var(--uncommon)">Pyre</a></div>
         <div class="r-desc">Funeral fire. A burning enemy that dies leaves a patch of fire for 2s that sets alight whatever walks in.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
@@ -91,19 +91,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Fire cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Long Burn</b></div>
+              <div class="tier-name"><b>Long Burn</b></div>
               <div class="tier-desc">Every burn lasts 2s longer.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Fire cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Flashpoint</b></div>
+              <div class="tier-name"><b>Flashpoint</b></div>
               <div class="tier-desc">An orb hit on a burning enemy sets off the rest of its burn at once, then sets it burning again.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Fire cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Wildfire</b></div>
+              <div class="tier-name"><b>Wildfire</b></div>
               <div class="tier-desc">When a burning enemy dies, everything within 3 m catches fire, and can spread it again.</div>
             </div>
           </li></ol>
@@ -130,77 +130,77 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="rows">
       <div class="row" id="orbfire" style="--stripe:var(--uncommon)" data-hay="blazing trail orbfire scorched earth. orb leaves burning fire that deals 20 damage per second. grows with the waves. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#orbfire" style="color:var(--uncommon)">Blazing Trail</a><span class="r-key">OrbFire</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#orbfire" style="color:var(--uncommon)">Blazing Trail</a></div>
         <div class="r-desc">Scorched earth. Orb leaves burning fire that deals 20 damage per second. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="firewalk" style="--stripe:var(--uncommon)" data-hay="firewalk firewalk trail of embers. you leave a line of fire where you walk for 2s, and enemies that step in it catch fire. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#firewalk" style="color:var(--uncommon)">Firewalk</a><span class="r-key">Firewalk</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#firewalk" style="color:var(--uncommon)">Firewalk</a></div>
         <div class="r-desc">Trail of embers. You leave a line of fire where you walk for 2s, and enemies that step in it catch fire.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="hotcoals" style="--stripe:var(--uncommon)" data-hay="hot coals hotcoals scorched feet. burning enemies move 15% slower. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#hotcoals" style="color:var(--uncommon)">Hot Coals</a><span class="r-key">HotCoals</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#hotcoals" style="color:var(--uncommon)">Hot Coals</a></div>
         <div class="r-desc">Scorched feet. Burning enemies move 15% slower.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="pyre" style="--stripe:var(--uncommon)" data-hay="pyre pyre funeral fire. a burning enemy that dies leaves a patch of fire for 2s that sets alight whatever walks in. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#pyre" style="color:var(--uncommon)">Pyre</a><span class="r-key">Pyre</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#pyre" style="color:var(--uncommon)">Pyre</a></div>
         <div class="r-desc">Funeral fire. A burning enemy that dies leaves a patch of fire for 2s that sets alight whatever walks in.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="smokewall" style="--stripe:var(--uncommon)" data-hay="smoke wall smokewall through the smoke. enemy shots that pass through your ground fire deal 50% less damage to you. uncommon">
-        <div class="r-name" data-anchor><a href="cards.html#smokewall" style="color:var(--uncommon)">Smoke Wall</a><span class="r-key">SmokeWall</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#smokewall" style="color:var(--uncommon)">Smoke Wall</a></div>
         <div class="r-desc">Through the smoke. Enemy shots that pass through your ground fire deal 50% less damage to you.</div>
         <div class="r-meta"><div class="per" style="color:var(--uncommon)">uncommon</div></div>
       </div>
       <div class="row" id="blastradius" style="--stripe:var(--rare)" data-hay="blast radius blastradius wider ruin. every explosion, pulse and shockwave your orb makes reaches 30% further. rare">
-        <div class="r-name" data-anchor><a href="cards.html#blastradius" style="color:var(--rare)">Blast Radius</a><span class="r-key">BlastRadius</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#blastradius" style="color:var(--rare)">Blast Radius</a></div>
         <div class="r-desc">Wider ruin. Every explosion, pulse and shockwave your orb makes reaches 30% further.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
-      <div class="row" id="bonfire" style="--stripe:var(--rare)" data-hay="bonfire bonfire bank the fire. your ground fire -- pyre and firewalk patches and blazing trail embers -- lasts 50% longer and spreads 30% wider. rare">
-        <div class="r-name" data-anchor><a href="cards.html#bonfire" style="color:var(--rare)">Bonfire</a><span class="r-key">Bonfire</span></div>
-        <div class="r-desc">Bank the fire. Your ground fire -- Pyre and Firewalk patches and Blazing Trail embers -- lasts 50% longer and spreads 30% wider.</div>
+      <div class="row" id="bonfire" style="--stripe:var(--rare)" data-hay="bonfire bonfire bank the fire. your ground fire – pyre and firewalk patches and blazing trail embers – lasts 50% longer and spreads 30% wider. rare">
+        <div class="r-name" data-anchor><a href="cards.html#bonfire" style="color:var(--rare)">Bonfire</a></div>
+        <div class="r-desc">Bank the fire. Your ground fire – Pyre and Firewalk patches and Blazing Trail embers – lasts 50% longer and spreads 30% wider.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="heathaze" style="--stripe:var(--rare)" data-hay="heat haze heathaze running hot. orb damage +2% for each burning enemy on screen, up to +30%. rare">
-        <div class="r-name" data-anchor><a href="cards.html#heathaze" style="color:var(--rare)">Heat Haze</a><span class="r-key">HeatHaze</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#heathaze" style="color:var(--rare)">Heat Haze</a></div>
         <div class="r-desc">Running hot. Orb damage +2% for each burning enemy on screen, up to +30%.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="kindling" style="--stripe:var(--rare)" data-hay="kindling kindling fuel for the fire. burning enemies take 25% more damage from the orb. rare">
-        <div class="r-name" data-anchor><a href="cards.html#kindling" style="color:var(--rare)">Kindling</a><span class="r-key">Kindling</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#kindling" style="color:var(--rare)">Kindling</a></div>
         <div class="r-desc">Fuel for the fire. Burning enemies take 25% more damage from the orb.</div>
         <div class="r-meta"><div class="per" style="color:var(--rare)">rare</div></div>
       </div>
       <div class="row" id="aftershock" style="--stripe:var(--epic)" data-hay="aftershock aftershock the ground remembers. half a second after each direct hit, the spot detonates for 40% of the damage. epic">
-        <div class="r-name" data-anchor><a href="cards.html#aftershock" style="color:var(--epic)">Aftershock</a><span class="r-key">Aftershock</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#aftershock" style="color:var(--epic)">Aftershock</a></div>
         <div class="r-desc">The ground remembers. Half a second after each direct hit, the spot detonates for 40% of the damage.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="combustion" style="--stripe:var(--epic)" data-hay="combustion combustion burnt out. when a burn goes out on a living enemy, it bursts for the damage that burn dealt (up to 3x the orb's damage), hitting everything within 1.5 m. epic">
-        <div class="r-name" data-anchor><a href="cards.html#combustion" style="color:var(--epic)">Combustion</a><span class="r-key">Combustion</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#combustion" style="color:var(--epic)">Combustion</a></div>
         <div class="r-desc">Burnt out. When a burn goes out on a living enemy, it bursts for the damage that burn dealt (up to 3x the orb's damage), hitting everything within 1.5 m.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="comet" style="--stripe:var(--epic)" data-hay="comet comet every 6th throw leaves burning: 2.5x damage and a crater where it lands. epic">
-        <div class="r-name" data-anchor><a href="cards.html#comet" style="color:var(--epic)">Comet</a><span class="r-key">Comet</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#comet" style="color:var(--epic)">Comet</a></div>
         <div class="r-desc">Every 6th throw leaves burning: 2.5x damage and a crater where it lands.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="cremation" style="--stripe:var(--epic)" data-hay="cremation cremation nothing left behind. burning deals 50% more damage, but burning enemies never drop health. epic">
-        <div class="r-name" data-anchor><a href="cards.html#cremation" style="color:var(--epic)">Cremation</a><span class="r-key">Cremation</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#cremation" style="color:var(--epic)">Cremation</a></div>
         <div class="r-desc">Nothing left behind. Burning deals 50% more damage, but burning enemies never drop health.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="volatilecore" style="--stripe:var(--epic)" data-hay="volatile core volatilecore delayed charge. the first enemy a recalled orb hits on its way back sets it off: 20 damage in a burst around it. grows with the waves. epic">
-        <div class="r-name" data-anchor><a href="cards.html#volatilecore" style="color:var(--epic)">Volatile Core</a><span class="r-key">VolatileCore</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#volatilecore" style="color:var(--epic)">Volatile Core</a></div>
         <div class="r-desc">Delayed charge. The first enemy a recalled orb hits on its way back sets it off: 20 damage in a burst around it. Grows with the waves.</div>
         <div class="r-meta"><div class="per" style="color:var(--epic)">epic</div></div>
       </div>
       <div class="row" id="firestorm" style="--stripe:var(--legendary)" data-hay="firestorm firestorm out of control. fire spreads on its own: twice a second, every burning enemy sets the 2 nearest unburnt enemies within 2 m alight. legendary">
-        <div class="r-name" data-anchor><a href="cards.html#firestorm" style="color:var(--legendary)">Firestorm</a><span class="r-key">Firestorm</span></div>
+        <div class="r-name" data-anchor><a href="cards.html#firestorm" style="color:var(--legendary)">Firestorm</a></div>
         <div class="r-desc">Out of control. Fire spreads on its own: twice a second, every burning enemy sets the 2 nearest unburnt enemies within 2 m alight.</div>
         <div class="r-meta"><div class="per" style="color:var(--legendary)">legendary</div></div>
       </div>
@@ -217,13 +217,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="family-frost.html"><img class="fam-ic" src="assets/img/family/frost.png" alt="">Frost →</a>
     </p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

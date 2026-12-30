@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Families · Ricochet Ritual</title>
-<meta name="description" content="Twelve families. You pick one to start a run with, every card belongs to one, and holding enough of one switches its traits on.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<meta name="description" content="Every card belongs to one of twelve families. Collect enough of one and it gives you something extra.">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,46 +14,45 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="families-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html" aria-current="page"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html" aria-current="page">Families</a><div class="toc"><a href="#start">Choosing a family</a><a href="#families">The twelve families</a><a href="#traits">Traits</a></div>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#start">Choosing a family</a><a href="#families">The twelve families</a><a href="#traits">Traits</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/ruins.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
       <h1>Families</h1>
-      <p>Twelve families. You pick one to start a run with, every card belongs to one, and holding enough of one switches its traits on.</p>
+      <p>Every card belongs to one of twelve families. Collect enough of one and it gives you something extra.</p>
     </div>
     <h2 id="start">Choosing a family</h2>
-    <p>The last step before a run is a circle of the twelve families, like the one below. The
-  run starts with one card from the family you pick — one of its weakest: the lowest rarity it has
-  among the cards a fresh run can be dealt, so nothing that needs another card, a companion or an
-  ability first. Where several share that rarity, one of them is picked at random.</p>
+    <p>The last thing you do before a run is pick a family on this circle. You start with one of its weakest cards, never one that needs
+  something else first. If several fit, you get one of them at random.</p>
     <style>
 .fcircle:has(.fc-node[data-f="kinetic"]:is(:hover,:focus-visible)){--lit:rgb(242,199,89)}.fcircle:has(.fc-node[data-f="kinetic"]:is(:hover,:focus-visible)) .fc-info[data-f="kinetic"]{display:flex}.fcircle:has(.fc-node[data-f="kinetic"]:is(:hover,:focus-visible)) .fc-spoke[data-f="kinetic"]{opacity:1}
 .fcircle:has(.fc-node[data-f="precision"]:is(:hover,:focus-visible)){--lit:rgb(255,235,140)}.fcircle:has(.fc-node[data-f="precision"]:is(:hover,:focus-visible)) .fc-info[data-f="precision"]{display:flex}.fcircle:has(.fc-node[data-f="precision"]:is(:hover,:focus-visible)) .fc-spoke[data-f="precision"]{opacity:1}
@@ -195,14 +194,9 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="families">The twelve families</h2>
     <p>
-      Every card belongs to exactly one family. Each card you own in a family multiplies the draw
-      weight of that family's other cards by <b>+30%</b>, up to
-      <b>5</b> cards' worth (×2.5 at most).
-      The family you started the run with is pulled up another +90%, and so is any family you
-      own <b>3</b> cards of, by +90%.
-      Rarity, the difficulty's odds and family all multiply together, so a family you lean into
-      still keeps its legendaries rare. Your two leading families also
-      <a href="builds.html#names">name the build</a>.
+      The more cards you own of a family, the more often you are dealt its others: <b>+30%</b> for each,
+      up to <b>5</b> cards. The family you started with gets another +90%, and so does any family you own
+      <b>3</b> cards of (+90%). Your two biggest families also <a href="builds.html#names">name your build</a>.
     </p>
     <div class="toolbar">
       <input class="filter" id="page-filter" type="search" placeholder="Filter families, traits or cards…" autocomplete="off" aria-label="Filter this page">
@@ -211,79 +205,76 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="rows">
       <div class="row" id="fam-kinetic" style="--stripe:rgb(242,199,89)" data-hay="kinetic kinetic the orb itself: its speed, size, bounces, throws and catches. kinetic juggernaut striking force whiplash heavy orb light core pushback running throw boomerang dead stop bowling heavy core inertia battery juggernaut phase shot ricochet slingshot wrecking ball twin orbs">
-        <div class="r-name" data-anchor><a href="family-kinetic.html" style="color:rgb(242,199,89)"><img class="fam-ic big" src="assets/img/family/kinetic.png" alt="">Kinetic</a><span class="r-key">17 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-kinetic.html" style="color:rgb(242,199,89)"><img class="fam-ic big" src="assets/img/family/kinetic.png" alt="">Kinetic</a><div class="tot">17 cards</div></div>
         <div class="r-desc"><div>The orb itself: its speed, size, bounces, throws and catches.</div><div class="tot">Starts a run with <a href="cards.html#orbdamage" style="color:var(--common)">Striking Force</a> or <a href="cards.html#orbspeed" style="color:var(--common)">Whiplash</a></div><div class="tot"><a href="#trait-kinetic">Traits</a>: Quick Release · Slipcatch · <b class="metal-gold">Perpetual Motion</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-kinetic.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-precision" style="--stripe:rgb(255,235,140)" data-hay="precision precision crits, long shots and executions: every hit chosen. deadeye marksman carom keen eye marksman trick shot charged shot critical mass homing instinct pin sniper's eye steady hand deadeye executioner seeker weak spot perfect edge">
-        <div class="r-name" data-anchor><a href="family-precision.html" style="color:rgb(255,235,140)"><img class="fam-ic big" src="assets/img/family/precision.png" alt="">Precision</a><span class="r-key">15 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-precision.html" style="color:rgb(255,235,140)"><img class="fam-ic big" src="assets/img/family/precision.png" alt="">Precision</a><div class="tot">15 cards</div></div>
         <div class="r-desc"><div>Crits, long shots and executions: every hit chosen.</div><div class="tot">Starts a run with <a href="cards.html#carom" style="color:var(--uncommon)">Carom</a> or <a href="cards.html#keeneye" style="color:var(--uncommon)">Keen Eye</a> or <a href="cards.html#marksman" style="color:var(--uncommon)">Marksman</a> or <a href="cards.html#trickshot" style="color:var(--uncommon)">Trick Shot</a></div><div class="tot"><a href="#trait-precision">Traits</a>: Long Shot · Exit Wound · <b class="metal-gold">Marked</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-precision.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-fire" style="--stripe:rgb(255,115,51)" data-hay="fire fire burning, explosions and craters. blazing pyromancer blazing trail firewalk hot coals pyre smoke wall blast radius bonfire heat haze kindling aftershock combustion comet cremation volatile core firestorm">
-        <div class="r-name" data-anchor><a href="family-fire.html" style="color:rgb(255,115,51)"><img class="fam-ic big" src="assets/img/family/fire.png" alt="">Fire</a><span class="r-key">15 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-fire.html" style="color:rgb(255,115,51)"><img class="fam-ic big" src="assets/img/family/fire.png" alt="">Fire</a><div class="tot">15 cards</div></div>
         <div class="r-desc"><div>Burning, explosions and craters.</div><div class="tot">Starts a run with <a href="cards.html#firewalk" style="color:var(--uncommon)">Firewalk</a> or <a href="cards.html#hotcoals" style="color:var(--uncommon)">Hot Coals</a> or <a href="cards.html#orbfire" style="color:var(--uncommon)">Blazing Trail</a> or <a href="cards.html#pyre" style="color:var(--uncommon)">Pyre</a></div><div class="tot"><a href="#trait-fire">Traits</a>: Long Burn · Flashpoint · <b class="metal-gold">Wildfire</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-fire.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-frost" style="--stripe:rgb(140,217,255)" data-hay="frost frost chills, freezes, and what shatters afterwards. frost glacier cold return cold snap freezing shot frozen court hoarfrost cold front deep freeze frostbite leech field permafrost shatter absolute zero ice age whiteout cold storage">
-        <div class="r-name" data-anchor><a href="family-frost.html" style="color:rgb(140,217,255)"><img class="fam-ic big" src="assets/img/family/frost.png" alt="">Frost</a><span class="r-key">15 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-frost.html" style="color:rgb(140,217,255)"><img class="fam-ic big" src="assets/img/family/frost.png" alt="">Frost</a><div class="tot">15 cards</div></div>
         <div class="r-desc"><div>Chills, freezes, and what shatters afterwards.</div><div class="tot">Starts a run with <a href="cards.html#coldreturn" style="color:var(--uncommon)">Cold Return</a> or <a href="cards.html#freezingshot" style="color:var(--uncommon)">Freezing Shot</a> or <a href="cards.html#frozencourt" style="color:var(--uncommon)">Frozen Court</a> or <a href="cards.html#hoarfrost" style="color:var(--uncommon)">Hoarfrost</a></div><div class="tot"><a href="#trait-frost">Traits</a>: Lingering Cold · Ice Rink · <b class="metal-gold">Frostbite</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-frost.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-storm" style="--stripe:rgb(153,179,255)" data-hay="storm storm lightning that arcs from one body to the next. storm tempest arc spark capacitor thunderhead chain lightning lightning reflexes static charge static field superconductor thunderclap lightning rod seismic impact storm front tempest heart tether storm surge">
-        <div class="r-name" data-anchor><a href="family-storm.html" style="color:rgb(153,179,255)"><img class="fam-ic big" src="assets/img/family/storm.png" alt="">Storm</a><span class="r-key">15 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-storm.html" style="color:rgb(153,179,255)"><img class="fam-ic big" src="assets/img/family/storm.png" alt="">Storm</a><div class="tot">15 cards</div></div>
         <div class="r-desc"><div>Lightning that arcs from one body to the next.</div><div class="tot">Starts a run with <a href="cards.html#arcspark" style="color:var(--uncommon)">Arc Spark</a> or <a href="cards.html#capacitor" style="color:var(--uncommon)">Capacitor</a> or <a href="cards.html#thunderhead" style="color:var(--uncommon)">Thunderhead</a></div><div class="tot"><a href="#trait-storm">Traits</a>: Long Arc · Conductor · <b class="metal-gold">Seek the Weak</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-storm.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-void" style="--stripe:rgb(179,102,255)" data-hay="void void gravity, time, pulses, and stepping through space. void walker magnetic grip pocket void drag wormhole implode rift step temporal rift death nova event horizon rupture shadowstep void pulse void reach void tempo black hole">
-        <div class="r-name" data-anchor><a href="family-void.html" style="color:rgb(179,102,255)"><img class="fam-ic big" src="assets/img/family/void.png" alt="">Void</a><span class="r-key">15 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-void.html" style="color:rgb(179,102,255)"><img class="fam-ic big" src="assets/img/family/void.png" alt="">Void</a><div class="tot">15 cards</div></div>
         <div class="r-desc"><div>Gravity, time, pulses, and stepping through space.</div><div class="tot">Starts a run with <a href="cards.html#magneticgrip" style="color:var(--uncommon)">Magnetic Grip</a> or <a href="cards.html#pocket" style="color:var(--uncommon)">Pocket</a> or <a href="cards.html#voiddrag" style="color:var(--uncommon)">Void Drag</a> or <a href="cards.html#wormhole" style="color:var(--uncommon)">Wormhole</a></div><div class="tot"><a href="#trait-void">Traits</a>: Wake · Undertow · <b class="metal-gold">Collapse Point</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-void.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-arcane" style="--stripe:rgb(140,242,242)" data-hay="arcane arcane echoes and copies: mirror shards, phantoms, links. arcane prism glint imprint residue fracture mirror ball spellbound wide orbit cursed glass extra orbiter faster orbit phantom copies resonance soul link split shot hall of mirrors">
-        <div class="r-name" data-anchor><a href="family-arcane.html" style="color:rgb(140,242,242)"><img class="fam-ic big" src="assets/img/family/arcane.png" alt="">Arcane</a><span class="r-key">15 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-arcane.html" style="color:rgb(140,242,242)"><img class="fam-ic big" src="assets/img/family/arcane.png" alt="">Arcane</a><div class="tot">15 cards</div></div>
         <div class="r-desc"><div>Echoes and copies: mirror shards, phantoms, links.</div><div class="tot">Starts a run with <a href="cards.html#glint" style="color:var(--uncommon)">Glint</a> or <a href="cards.html#imprint" style="color:var(--uncommon)">Imprint</a></div><div class="tot"><a href="#trait-arcane">Traits</a>: Resonant Copies · Phantom · <b class="metal-gold">Playback</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-arcane.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-blood" style="--stripe:rgb(242,64,77)" data-hay="blood blood kills, bleeding, and power drawn from your own wounds. blood reaper bloodrush life steal open wound vampiric aura adrenaline berserker core blood feast blood money hemorrhage soul harvest blood pact blood price quickening rampage vampire orb exsanguinate">
-        <div class="r-name" data-anchor><a href="family-blood.html" style="color:rgb(242,64,77)"><img class="fam-ic big" src="assets/img/family/blood.png" alt="">Blood</a><span class="r-key">16 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-blood.html" style="color:rgb(242,64,77)"><img class="fam-ic big" src="assets/img/family/blood.png" alt="">Blood</a><div class="tot">16 cards</div></div>
         <div class="r-desc"><div>Kills, bleeding, and power drawn from your own wounds.</div><div class="tot">Starts a run with <a href="cards.html#bleed" style="color:var(--uncommon)">Open Wound</a></div><div class="tot"><a href="#trait-blood">Traits</a>: Contagion · Tap the Vein · <b class="metal-gold">Bloodbath</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-blood.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-beast" style="--stripe:rgb(153,230,115)" data-hay="beast beast companions that fight beside you. feral packmaster bonded spider companion demon claws far cry goat companion lasting judgement pack leader piercing scream sharpened horns swift wings tailwind angel's wrath concussion curse potency owl companion passing grace raise dead angel companion demon companion">
-        <div class="r-name" data-anchor><a href="family-beast.html" style="color:rgb(153,230,115)"><img class="fam-ic big" src="assets/img/family/beast.png" alt="">Beast</a><span class="r-key">19 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-beast.html" style="color:rgb(153,230,115)"><img class="fam-ic big" src="assets/img/family/beast.png" alt="">Beast</a><div class="tot">19 cards</div></div>
         <div class="r-desc"><div>Companions that fight beside you.</div><div class="tot">Starts a run with <a href="cards.html#spidercompanion" style="color:var(--uncommon)">Spider Companion</a></div><div class="tot"><a href="#trait-beast">Traits</a>: Eager · Pack Tactics · <b class="metal-gold">Apex Pack</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-beast.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-guardian" style="--stripe:rgb(191,204,230)" data-hay="guardian guardian health, armour, shields and retaliation. iron sentinel vitality iron skin safe hands aegis kinetic plating overflow regrowth retribution second heart thornmail bastion last stand rampart stoneskin ward second wind">
-        <div class="r-name" data-anchor><a href="family-guardian.html" style="color:rgb(191,204,230)"><img class="fam-ic big" src="assets/img/family/guardian.png" alt="">Guardian</a><span class="r-key">16 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-guardian.html" style="color:rgb(191,204,230)"><img class="fam-ic big" src="assets/img/family/guardian.png" alt="">Guardian</a><div class="tot">16 cards</div></div>
         <div class="r-desc"><div>Health, armour, shields and retaliation.</div><div class="tot">Starts a run with <a href="cards.html#wizardhealth" style="color:var(--common)">Vitality</a></div><div class="tot"><a href="#trait-guardian">Traits</a>: Small Shield · Bulwark · <b class="metal-gold">Reckoning</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-guardian.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-combo" style="--stripe:rgb(255,140,217)" data-hay="combo combo cards that feed on, or pay out, the combo meter. rhythm virtuoso backhand head start metronome showboat tip jar combo breaker crescendo multiplier on the beat overclock stage fright cash out crowd pleaser momentum flow state">
-        <div class="r-name" data-anchor><a href="family-combo.html" style="color:rgb(255,140,217)"><img class="fam-ic big" src="assets/img/family/combo.png" alt="">Combo</a><span class="r-key">15 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-combo.html" style="color:rgb(255,140,217)"><img class="fam-ic big" src="assets/img/family/combo.png" alt="">Combo</a><div class="tot">15 cards</div></div>
         <div class="r-desc"><div>Cards that feed on, or pay out, the combo meter.</div><div class="tot">Starts a run with <a href="cards.html#backhand" style="color:var(--uncommon)">Backhand</a> or <a href="cards.html#headstart" style="color:var(--uncommon)">Head Start</a> or <a href="cards.html#metronome" style="color:var(--uncommon)">Metronome</a> or <a href="cards.html#showboat" style="color:var(--uncommon)">Showboat</a> or <a href="cards.html#tipjar" style="color:var(--uncommon)">Tip Jar</a></div><div class="tot"><a href="#trait-combo">Traits</a>: Metronome · Crescendo · <b class="metal-gold">Encore</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-combo.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
       <div class="row" id="fam-wild" style="--stripe:rgb(204,204,179)" data-hay="wild wild the unaligned: speed, economy, and deals with a catch. wild gambler deep pockets swift steps bounty hunter featherweight fortune jackpot curator interest tithe contract essence nova kaleidoscope reserve charge spendthrift dragon's hoard">
-        <div class="r-name" data-anchor><a href="family-wild.html" style="color:rgb(204,204,179)"><img class="fam-ic big" src="assets/img/family/wild.png" alt="">Wild</a><span class="r-key">15 cards</span></div>
+        <div class="r-name" data-anchor><a href="family-wild.html" style="color:rgb(204,204,179)"><img class="fam-ic big" src="assets/img/family/wild.png" alt="">Wild</a><div class="tot">15 cards</div></div>
         <div class="r-desc"><div>The unaligned: speed, economy, and deals with a catch.</div><div class="tot">Starts a run with <a href="cards.html#deeppockets" style="color:var(--common)">Deep Pockets</a> or <a href="cards.html#wizardspeed" style="color:var(--common)">Swift Steps</a></div><div class="tot"><a href="#trait-wild">Traits</a>: Light Feet · Jack of Trades · <b class="metal-gold">Wildcard</b></div></div>
-        <div class="r-meta"><div class="per"><a href="family-wild.html">its page →</a></div></div>
+        <div class="r-meta"></div>
       </div>
     </div>
 
     <h2 id="traits">Traits</h2>
     <p>
-      Hold <b>3, 5 and 7</b> (Frost and Void 3, 4 and 7; Kinetic 2, 4 and 6) different cards of one family and its three tiers switch on — a second
-      copy of a card does not count: <span class="metal-bronze">bronze</span>,
-      <span class="metal-silver">silver</span>, and the <span class="metal-gold">gold capstone</span>.
-      They are never bought or picked: they follow your cards, and a card given up (Transmute, the
-      Collector) takes its tier with it. In a run, the column on the right of the screen shows every
-      family you hold and how far it is to the next tier, and hovering a row shows all three. A card
-      that would complete a tier says so above it on the card screen.
+      Own <b>3, 5 and 7</b> (Frost and Void 3, 4 and 7; Kinetic 2, 4 and 6) different cards of one family and its three traits switch on: <span class="metal-bronze">bronze</span>,
+      <span class="metal-silver">silver</span> and <span class="metal-gold">gold</span>. A second copy of the same card does not count, and if you
+      lose a card you can lose its trait. The column on the right of the screen shows how far you are, and a card that would complete a
+      trait says so.
     </p>
     <div class="traits">
-      <article class="trait" id="trait-kinetic" style="--fam:rgb(242,199,89)" data-hay="kinetic kinetic quick release throws leave 20% faster. slipcatch a blink that ends within 3 m of the orb catches it. perpetual motion the orb loses speed half as fast in flight, and an orb that slows to a crawl away from you glides back on its own.">
+      <article class="trait" id="trait-kinetic" style="--fam:rgb(242,199,89)" data-hay="kinetic kinetic quick release throws leave 20% faster. slipcatch a blink that ends within 3 m of the orb snaps it into your hand. perpetual motion the orb loses speed half as fast in flight, and an orb that slows to a crawl away from you glides back on its own.">
         <header class="trait-head">
           <a class="emblem" href="family-kinetic.html"><img class="fam-ic big" src="assets/img/family/kinetic.png" alt=""></a>
           <h3><a href="family-kinetic.html">Kinetic</a></h3>
@@ -292,19 +283,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="2 Kinetic cards">2</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Quick Release</b></div>
+              <div class="tier-name"><b>Quick Release</b></div>
               <div class="tier-desc">Throws leave 20% faster.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="4 Kinetic cards">4</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Slipcatch</b></div>
-              <div class="tier-desc">A blink that ends within 3 m of the orb catches it.</div>
+              <div class="tier-name"><b>Slipcatch</b></div>
+              <div class="tier-desc">A blink that ends within 3 m of the orb snaps it into your hand.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="6 Kinetic cards">6</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Perpetual Motion</b></div>
+              <div class="tier-name"><b>Perpetual Motion</b></div>
               <div class="tier-desc">The orb loses speed half as fast in flight, and an orb that slows to a crawl away from you glides back on its own.</div>
             </div>
           </li></ol>
@@ -318,19 +309,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Precision cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Long Shot</b></div>
+              <div class="tier-name"><b>Long Shot</b></div>
               <div class="tier-desc">Hits 6 m or more from where you threw get +10% crit chance.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Precision cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Exit Wound</b></div>
+              <div class="tier-name"><b>Exit Wound</b></div>
               <div class="tier-desc">A critical hit sprays out behind the enemy: everything in a 3 m cone past it takes half the hit.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Precision cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Marked</b></div>
+              <div class="tier-name"><b>Marked</b></div>
               <div class="tier-desc">Every hit marks an enemy for 5s. A direct hit on a marked enemy, before the throw has bounced off any enemy, deals 2.5x damage.</div>
             </div>
           </li></ol>
@@ -344,19 +335,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Fire cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Long Burn</b></div>
+              <div class="tier-name"><b>Long Burn</b></div>
               <div class="tier-desc">Every burn lasts 2s longer.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Fire cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Flashpoint</b></div>
+              <div class="tier-name"><b>Flashpoint</b></div>
               <div class="tier-desc">An orb hit on a burning enemy sets off the rest of its burn at once, then sets it burning again.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Fire cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Wildfire</b></div>
+              <div class="tier-name"><b>Wildfire</b></div>
               <div class="tier-desc">When a burning enemy dies, everything within 3 m catches fire, and can spread it again.</div>
             </div>
           </li></ol>
@@ -370,19 +361,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Frost cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Lingering Cold</b></div>
+              <div class="tier-name"><b>Lingering Cold</b></div>
               <div class="tier-desc">Your chills last 2s longer.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="4 Frost cards">4</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Ice Rink</b></div>
+              <div class="tier-name"><b>Ice Rink</b></div>
               <div class="tier-desc">The orb loses no speed bouncing off frozen enemies.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Frost cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Frostbite</b></div>
+              <div class="tier-name"><b>Frostbite</b></div>
               <div class="tier-desc">A frozen enemy that dies bursts into an ice nova that freezes everything near it, so it chains through a frozen crowd.</div>
             </div>
           </li></ol>
@@ -396,19 +387,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Storm cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Long Arc</b></div>
+              <div class="tier-name"><b>Long Arc</b></div>
               <div class="tier-desc">Every lightning chain jumps 1 m farther.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Storm cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Conductor</b></div>
+              <div class="tier-name"><b>Conductor</b></div>
               <div class="tier-desc">An enemy killed by lightning passes it on: the chain jumps from the body to up to 3 more enemies.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Storm cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Seek the Weak</b></div>
+              <div class="tier-name"><b>Seek the Weak</b></div>
               <div class="tier-desc">Chain Lightning jumps to the lowest-health enemies within 6 m, and kills any it leaves under 10% health.</div>
             </div>
           </li></ol>
@@ -422,19 +413,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Void cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Wake</b></div>
+              <div class="tier-name"><b>Wake</b></div>
               <div class="tier-desc">Blinking tugs enemies within 2 m of where you left 1 m inward.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="4 Void cards">4</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Undertow</b></div>
+              <div class="tier-name"><b>Undertow</b></div>
               <div class="tier-desc">An orb at rest slowly pulls enemies within 3 m toward it.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Void cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Collapse Point</b></div>
+              <div class="tier-name"><b>Collapse Point</b></div>
               <div class="tier-desc">Your blink leaves a rift where you started. Blink back to it before it fades and everything within 5 m collapses into it for 200% orb damage.</div>
             </div>
           </li></ol>
@@ -448,19 +439,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Arcane cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Resonant Copies</b></div>
+              <div class="tier-name"><b>Resonant Copies</b></div>
               <div class="tier-desc">Arcane cards (echoes, copies and shards) deal 15% more damage.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Arcane cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Phantom</b></div>
+              <div class="tier-name"><b>Phantom</b></div>
               <div class="tier-desc">When the orb kills, a phantom of it leaps from the body to the nearest enemy for 40% of the hit.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Arcane cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Playback</b></div>
+              <div class="tier-name"><b>Playback</b></div>
               <div class="tier-desc">A ghost orb follows your orb's path 5s behind it, passing through enemies for half damage.</div>
             </div>
           </li></ol>
@@ -474,19 +465,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Blood cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Contagion</b></div>
+              <div class="tier-name"><b>Contagion</b></div>
               <div class="tier-desc">Enemies that die bleeding spread their bleed to the 4 nearest within 2 m.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Blood cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Tap the Vein</b></div>
+              <div class="tier-name"><b>Tap the Vein</b></div>
               <div class="tier-desc">An orb hit on a bleeding enemy deals its remaining bleed twice over at once, then bleeds the 2 nearest enemies within 4 m.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Blood cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Bloodbath</b></div>
+              <div class="tier-name"><b>Bloodbath</b></div>
               <div class="tier-desc">Every bleed deals double damage, and any damage, not only a direct orb hit, starts a bleed on an enemy that is not already bleeding.</div>
             </div>
           </li></ol>
@@ -500,19 +491,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Beast cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Eager</b></div>
+              <div class="tier-name"><b>Eager</b></div>
               <div class="tier-desc">Companions move 15% faster.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Beast cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Pack Tactics</b></div>
+              <div class="tier-name"><b>Pack Tactics</b></div>
               <div class="tier-desc">Companions go for whatever your orb hit last.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Beast cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Apex Pack</b></div>
+              <div class="tier-name"><b>Apex Pack</b></div>
               <div class="tier-desc">Every companion gains a power. Owl: screams every 10s. Spider: bites twice as often. Demon: an enemy dying within 4s of its claws bursts into flame. Angel: heals you 1 HP every 3s. Goat: Stampede, 30% faster and harder rams that shove further and carry on in a cone behind the target.</div>
             </div>
           </li></ol>
@@ -526,19 +517,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Guardian cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Small Shield</b></div>
+              <div class="tier-name"><b>Small Shield</b></div>
               <div class="tier-desc">A 15-point shield that comes back after 4s without being hit.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Guardian cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Bulwark</b></div>
+              <div class="tier-name"><b>Bulwark</b></div>
               <div class="tier-desc">A hit your Ward or Spinning Guard stops stuns the attacker for 0.5s.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Guardian cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Reckoning</b></div>
+              <div class="tier-name"><b>Reckoning</b></div>
               <div class="tier-desc">Taking damage sets off a 4 m nova for 200% orb damage that stuns for 1s. Once every 5s.</div>
             </div>
           </li></ol>
@@ -552,19 +543,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Combo cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Metronome</b></div>
+              <div class="tier-name"><b>Metronome</b></div>
               <div class="tier-desc">Your combo window is 1s longer.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Combo cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Crescendo</b></div>
+              <div class="tier-name"><b>Crescendo</b></div>
               <div class="tier-desc">Hits 5, 15, 25 ... of a combo send out a free void ring.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Combo cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Encore</b></div>
+              <div class="tier-name"><b>Encore</b></div>
               <div class="tier-desc">When a combo of 10 or more would drop, it falls to half instead (once a streak), and the lost half flies as a combo bomb at the biggest crowd on screen. Bosses take a quarter.</div>
             </div>
           </li></ol>
@@ -578,19 +569,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <ol class="tiers"><li class="tier bronze">
             <span class="hex" title="3 Wild cards">3</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">I</span><b>Light Feet</b></div>
+              <div class="tier-name"><b>Light Feet</b></div>
               <div class="tier-desc">+8% walk speed.</div>
             </div>
           </li><li class="tier silver">
             <span class="hex" title="5 Wild cards">5</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="tier-num">II</span><b>Jack of Trades</b></div>
+              <div class="tier-name"><b>Jack of Trades</b></div>
               <div class="tier-desc">Each Wild card also counts toward your leading family's traits.</div>
             </div>
           </li><li class="tier gold cap">
             <span class="hex" title="7 Wild cards">7</span>
             <div class="tier-body">
-              <div class="tier-name"><span class="cap-tag">Capstone</span><b>Wildcard</b></div>
+              <div class="tier-name"><b>Wildcard</b></div>
               <div class="tier-desc">Each wave you borrow the third tier of a random family you have not completed.</div>
             </div>
           </li></ol>
@@ -598,13 +589,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     </div>
     <div class="empty" id="page-empty" hidden>Nothing matches the current filters.</div>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

@@ -21,135 +21,92 @@ export const SITE = {
   repoLabel: "This site on GitHub",
 };
 
+// The sidebar and the front page's contents. `d` is the line under the link on the front page.
 export const NAV = [
-  { file: "index.html",        label: "Home",         icon: "◆" },
-  { file: "guide.html",        label: "How to play",   icon: "▶" },
-  { file: "coop.html",         label: "Co-op",         icon: "⚇" },
-  { file: "bestiary.html",     label: "Bestiary",      icon: "☠" },
-  { file: "bosses.html",       label: "Bosses",        icon: "♛" },
-  { file: "cards.html",        label: "Upgrade cards", icon: "🂠" },
-  { file: "families.html",     label: "Families",      icon: "❂" },
-  { file: "builds.html",       label: "Builds & shop", icon: "✧" },
-  { file: "abilities.html",    label: "Abilities",     icon: "✦" },
-  { file: "waves.html",        label: "Waves",         icon: "≋" },
-  { file: "achievements.html", label: "Achievements",  icon: "★" },
-  { file: "systems.html",      label: "Systems",       icon: "⚙" },
+  { group: "Playing", file: "guide.html",  label: "How to play", d: "Controls, how a run goes, hearts, Runes and difficulty." },
+  { group: "Playing", file: "coop.html",   label: "Co-op", d: "Up to four wizards: inviting friends, and bringing them back." },
+  { group: "The world", file: "maps.html",     label: "Maps", d: "The four places, what is dangerous in each, and their events." },
+  { group: "The world", file: "bestiary.html", label: "Enemies", d: "Everything that wants you dead." },
+  { group: "The world", file: "bosses.html",   label: "Bosses", d: "Every attack, and how to get out of its way." },
+  { group: "The world", file: "waves.html",    label: "Waves", d: "When enemies show up, wave twists, special waves and elites." },
+  { group: "Your build", file: "cards.html",     label: "Cards", d: "Every upgrade card in the game." },
+  { group: "Your build", file: "families.html",  label: "Families", d: "The twelve families and their traits." },
+  { group: "Your build", file: "abilities.html", label: "Abilities", d: "The one you bring along and cast with F." },
+  { group: "Your build", file: "builds.html",    label: "Shop and curses", d: "What essence buys, and what a build is called." },
+  { group: "Extras", file: "skins.html",        label: "Skins", d: "Every wizard and orb, with pictures and prices." },
+  { group: "Extras", file: "achievements.html", label: "Achievements", d: "All of them, the hidden ones too." },
+  { group: "Extras", file: "systems.html",      label: "The fine print", d: "How damage, drops, score and sound are worked out." },
 ];
+
+// The picture at the top of each page (docs/assets/img/maps).
+export const BANNER = {
+  "index.html": "forest", "guide.html": "forest", "coop.html": "event-cold", "maps.html": "graveyard", "bestiary.html": "dungeon",
+  "bosses.html": "boss-DreadSovereign", "waves.html": "event-magma", "cards.html": "ruins", "families.html": "ruins",
+  "abilities.html": "boss-SnowBeast", "builds.html": "dungeon", "skins.html": "boss-Collector", "achievements.html": "boss-ElderOak",
+  "systems.html": "graveyard", "join.html": "event-cold",
+};
 
 /* ── Controls ──────────────────────────────────────────────────────────────
    Read off Objects/Entities/Input/Playerinput.lua and main.lua's keypressed. */
 export const CONTROLS = [
   { key: "W A S D",   act: "Move",
-    note: "Diagonals are normalised, so cutting a corner is not faster than running straight." },
+    note: "" },
   { key: "Mouse",     act: "Aim",
-    note: "The wizard faces the cursor whichever way it is walking. A controller works too: the left stick or the D-pad walks, and every other button is listed, and can be changed, in the settings." },
-  { key: "Left click", act: "Throw / swing",
-    note: "With the orb in hand, throws it. With the orb out, swings at whatever is next to you. Holding it does nothing unless you have taken Charged Shot, which moves the throw to the release and winds it up while held." },
-  { key: "Right click (hold)", act: "Recall",
-    note: "Drags the orb back to you. Let go early and it keeps the velocity it had built." },
+    note: "A controller works too. Every key and button can be changed in the settings." },
+  { key: "Left click", act: "Throw",
+    note: "Hits the orb away from you. With the Charged Shot card you can hold it to wind up." },
+  { key: "Right click (hold)", act: "Pull",
+    note: "Pulls the orb back to you. Let go early and it keeps its speed." },
   { key: "Space",     act: "Blink",
-    note: "Instant, passes through walls and enemies, and cannot land you inside geometry." },
-  { key: "F",         act: "Utility ability",
-    note: "Only bound if you brought one: abilities are unlocked with Runes and picked in the Ritual Circle, before the run." },
+    note: "A short teleport, straight through enemies, trees and walls." },
+  { key: "F",         act: "Ability",
+    note: "If you brought one. You unlock them with Runes and pick one in the Ritual Circle before the run." },
   { key: "U",         act: "My Upgrades",
-    note: "Lists every card you hold, coloured by rarity. Escape (or U again) closes it." },
+    note: "Shows every card you have." },
   { key: "Escape",    act: "Pause",
-    note: "Opens settings without leaving the run: sound, picture, every key and button, and comfort options such as less shake, softer flashes, larger text and rarity marks for colourblind players. Everything freezes and goes silent: sound effects are held and the music stops. The music also stops whenever the game window is in the background, and comes back when you return — unless the game is still paused." },
+    note: "Sound, picture, controls, and options such as less shake, softer flashes and larger text." },
   { key: "F11",       act: "Fullscreen" },
-  { key: "F3",        act: "Developer overlay",
-    note: "Spawns anything, grants any card or ability, forces a wave modifier or special wave." },
+  { key: "F3",        act: "Cheat menu",
+    note: "For trying things out: any enemy, any card, any wave." },
 ];
 
 /* ── The run, in one page ───────────────────────────────────────────────── */
 export const LOOP = [
-  {
-    h: "Throw it, then get it back",
-    p: `You have one orb and it is both the weapon and the problem. Thrown, it flies until
-        something stops it, bouncing off walls and enemies and losing speed the whole time.
-        Held, you have a melee swing and nothing else. Nearly every card in the game is an
-        answer to some version of the question "what happens between the throw and the catch".`,
-  },
-  {
-    h: "Recall is a second weapon",
-    p: `Holding right click hauls the orb back, and a returning orb hits whatever it meets just
-        as hard as a thrown one. It comes home round the scenery, not through it — a tree in the
-        way stops it until you step aside. Releasing early keeps the speed it gathered, so
-        a recall is also how you re-aim without picking the orb up. Walking into a moving orb
-        catches it — you do not have to wait for it to come to rest.`,
-  },
-  {
-    h: "A wave, then one card",
-    p: `Clear the field and the upgrade screen deals three cards, and you take <b>one</b>.
-        Utility abilities are not dealt here: they are picked in the Ritual Circle before the run. The
-        next wave, and whatever it brings, only begins once you have chosen. Rerolls
-        and banishes accumulate on a timer rather than being spent currency, so a bad screen
-        late in a run is a smaller disaster than a bad screen early.`,
-  },
-  {
-    h: "A build, not a pile",
-    p: `Every card belongs to one of twelve <a href="families.html">families</a>, and every card you
-        own in a family makes that family's other cards likelier to turn up, the family you started
-        with likelier still, and any family you hold three cards of again — so an early lean
-        compounds into an identity. Hold <b>3, 5 and 7</b> different cards of one family and its three
-        <a href="families.html#traits">traits</a> switch on, tracked in a column on the right of the
-        screen; a card that would complete one says so above it. A run starts with one card from
-        the family you <a href="families.html#start">pick on the menu</a>. A
-        legendary bought in the shop comes with a <b>curse</b>, printed on the card before you take it. The run ends
-        with your build's name — the leading family's adjective and the runner-up's noun, a
-        <i>Frost Juggernaut</i> — and each build name keeps its own records.`,
-  },
-  {
-    h: "Every fifth wave, the Essence Shop",
-    p: `Kills earn essence — the stronger the enemy, the more — and after every
-        fifth wave, once you have taken your free card, a <a href="builds.html#shop">shop</a> opens: a boost and a card pack for each of your two biggest families, a reroll, and <b>Transmute</b>, which sacrifices random cards you own for a choice
-        of one a rarity higher. Unspent essence carries over, and your total sits in the top-right
-        corner beside a purple orb.`,
-  },
-  {
-    h: "Your first run",
-    p: `A new player's first run opens with a short lesson: walking, pushing the orb, pulling it back,
-        hitting a dummy on the way out and on the way home, blinking, a small fight and a first card,
-        and then wave one. Hold Enter to skip it. TUTORIAL, under PLAY on the main menu, plays it again.`,
-  },
-  {
-    h: "Looking back",
-    p: `Your last 60 runs are under MATCH HISTORY on the main menu. Click one and its end screen opens again:
-        what killed you, your damage, your bests, the Runes it paid, the skin you wore and every card you had.`,
-  },
-  {
-    h: "Why you died",
-    p: `The death screen has a recap down its left side: what killed you and how hard, which
-        three enemies hurt you most, which three of your cards did the most damage, your biggest
-        single hit, and how much you were healing per wave — averaged only since your healing
-        last changed (a healing card, a curse, the drop rate halving), so it describes the build
-        you died with rather than the one you had ten waves ago. <b>See Upgrades</b> opens every
-        card you ended the run with, and the screen waits for <b>Continue</b> (or Space) rather
-        than closing on the first click. Kills made through the F3 developer menu never count
-        toward the recap.`,
-  },
-  {
-    h: "It gets specific, not just bigger",
-    p: `Waves ramp, but the interesting pressure comes from named events: a modifier that
-        changes the rules of one wave, a designed wave built from one kind of enemy, the
-        <a href="guide.html#events">place's own event</a>, and the <a href="bosses.html">place's boss</a> every tenth. None of them are simply "the same wave with more health".`,
-  },
-  {
-    h: "The field is part of the fight",
-    p: `Trees are cover, not just obstacles. A ranged enemy only fires with a clear line to
-        you and its shots die on the first tree they cross (they fly over rocks and stumps), and
-        a Siphon's beam
-        snaps the moment something comes between you. Enemies arrive from just past the edge of
-        the screen, walk round scenery rather than through it, and spread into a ring rather
-        than a heap. When your orb is off screen a big outlined arrow at the edge points to it —
-        one per orb if you have two — with how far away it is written beside it. A boss always has
-        its own arrow: a large crimson one at the edge, labelled BOSS and with its name, whenever it
-        is off screen, and a crimson marker bobbing over its head when it is on screen. Once a wave
-        has nothing left to send and three or fewer enemies remain, arrows point to them too.
-        <br><br>
-        On easy and normal the map always leaves at least two orbs' width (96px) between any two
-        solid obstacles, so there is room to throw between them and nothing to wedge in. Hard keeps
-        its tight woods.`,
-  },
+  { h: "Throw it, get it back",
+    p: `You have one orb. Left click throws it, and it flies until it runs out of speed, bouncing off
+        walls and enemies on the way. Hold right click to pull it back. It hits just as hard coming home, so a good
+        pull is a second attack. Trees and rocks stop it, going out and coming back.` },
+  { h: "Catch it",
+    p: `Walk into a moving orb and you catch it. You do not have to wait until it lies still. If you let go of a pull
+        early, the orb keeps the speed it had, which is how you steer it into a crowd.` },
+  { h: "Clear a wave, take a card",
+    p: `When everything is dead you are dealt three cards and take <b>one</b>. The next wave only starts once you have
+        picked. Now and then you also get a reroll (three new cards) and a banish (never see that card again this run).` },
+  { h: "Lean into a family",
+    p: `Every card belongs to one of twelve <a href="families.html">families</a>. The more you own of one, the more of it
+        you are offered, and with enough different cards its three <a href="families.html#traits">traits</a> switch on. You pick
+        the family you <a href="families.html#start">start with</a> before the run.` },
+  { h: "Spend your essence",
+    p: `Kills give essence. After every fifth wave the <a href="builds.html#shop">Essence Shop</a> opens and sells boosts,
+        packs and trades. A legendary bought there comes with a curse, printed on the card. What you do not spend, you keep.` },
+  { h: "Beat the boss",
+    p: `Every tenth wave brings the <a href="bosses.html">boss</a> of the <a href="maps.html">map</a> you are on. Beat it for the first time and the
+        next map opens.` },
+];
+
+// Smaller things about a run, for the guide.
+export const GOOD_TO_KNOW = [
+  { h: "Your first run", p: `The first time you play, a short lesson comes before wave one. Hold Enter to skip it. TUTORIAL,
+        under PLAY on the main menu, plays it again.` },
+  { h: "Use the trees", p: `Shooters only fire when they can see you, and their shots stop at the first tree. They do fly over rocks and
+        stumps. A Siphon's beam breaks as soon as something stands between you. On easy and normal there is always room for
+        two orbs between any two obstacles; on hard the woods are tight.` },
+  { h: "Arrows at the edge", p: `A big arrow points to your orb when it is off the screen, with how far away it is. A red one points to
+        the boss. When three or fewer enemies are left, arrows point to them too.` },
+  { h: "When you die", p: `The end screen shows what killed you, who hurt you most, which cards did the most damage and your biggest hit.
+        <b>See Upgrades</b> shows every card you had. Your build gets a name too, like <i>Frost Juggernaut</i>, and each name
+        keeps its own records.` },
+  { h: "Old runs", p: `Your last 60 runs are under MATCH HISTORY on the main menu. Click one to see its end screen again.` },
 ];
 
 /* ── AI classes ─────────────────────────────────────────────────────────────
@@ -159,101 +116,51 @@ export const LOOP = [
 export const AI = {
   MeleeEnemy: {
     label: "Melee", tone: "common",
-    p: `Walks straight at you and swings once in range. The first swing skips its wind-up —
-        it starts on frame 5 and the damage lands on frame 6, a few hundredths of a second after
-        you step into reach — so treat its reach as contact damage and keep out of it. A swing
-        that keeps going while you stay in range plays the full wind-up each time.`,
+    p: `Walks straight at you and swings once in reach. The first swing lands almost at once, so treat its reach as something you never step into. If you stay in reach, the swings after that take their full wind-up.`,
   },
   RangedEnemy: {
     label: "Ranged", tone: "rare",
-    p: `Closes to its attack range, stops, and throws fireballs at 450px/s that hit for its own
-        damage stat — so they scale with the wave — and expire after four seconds. A shooter
-        that fires a fan hits for less with each bolt. <b>Trees are cover</b>: a shot dies on the
-        first tree it crosses, and a shooter only opens fire with a clear line to you. Rocks and
-        stumps are knee-high, and shots fly over them.
-        Blind, it circles you at range looking for one, then closes in round whatever is in the
-        way. So the answer is to close, to leave, or to put a tree between you — never to trade
-        in the open.`,
+    p: `Walks into range, stops and throws fireballs that grow stronger with the waves. One that throws a fan of them hits for less with each. <b>Trees are cover</b>: a shot dies on the first tree it meets, and a shooter only fires when it can see you. Rocks and stumps are too low to stop one. When it cannot see you, it circles, then comes closer. Get close, leave, or put a tree between you.`,
   },
   BomberEnemy: {
     label: "Bomber", tone: "warn",
-    p: `No attack at all: it sprints at you, lights its fuse 1.8 m away, and goes off after a 0.45s
-        flashing warning. The blast reaches 2.7 m. Its health is deliberately low enough that a base-damage orb one-shots it, so
-        popping it early is always a clean single hit. Frozen or stunned, even a lit fuse stops.`,
+    p: `It never swings. It runs at you, lights its fuse 1.8 m away and goes off after a 0.45s flash. The blast reaches 2.7 m. One plain hit from the orb pops it, so hit it early. Freezing or stunning it stops even a lit fuse.`,
   },
   VampireEnemy: {
     label: "Vampire", tone: "epic",
-    p: `Bites for contact damage, heals itself, and <b>roots you</b> for 0.6s while it drinks.
-        Killing it mid-bite frees you immediately, which makes it the one enemy where burst
-        damage is worth more than its health bar suggests. Once any root ends you cannot be
-        rooted again for 3s.`,
+    p: `Its bite hurts you, heals it and <b>holds you in place</b> for 0.6s. Kill it during the bite and you are free at once. After any hold ends, nothing can hold you again for 3s.`,
   },
   EvilWizardEnemy: {
     label: "Caster", tone: "legendary",
-    p: `Stands still and drips a chain of grasping hands along the line to where you were when
-        the cast began. A hand that closes roots you for 1s and deals the caster's damage. Taking a hit
-        cancels the cast. Come within 100px and it discharges at its own feet instead —
-        <b>Backlash</b>, a 0.4s telegraphed blast and a hard shove. Between casts it holds a band
-        inside its own range, giving ground if you press it and circling if you do not, so it
-        never walks itself into Backlash range: you have to go in after it.`,
+    p: `Stands still and sends a line of grasping hands to where you stood when it began. A hand that catches you holds you for 1s and hurts. Hitting it stops the spell. Come within 2 m and it uses <b>Backlash</b> instead: a blast at its own feet after 0.4s, with a hard shove. Between spells it keeps its distance, so you have to go to it.`,
   },
   FrogEnemy: {
     label: "Leaper", tone: "warn",
-    p: `CHASE → WINDUP → DASH → RECOVER. It closes in small hops (moving only while airborne),
-        crouches at range, flashes a green ground lane, then leaps.
-        The direction and the length lock when the wind-up starts, so the telegraph is the entire
-        fight: step out of the lane and it charges anyway, then stands winded and takes damage
-        like anything else. The lane is exact: it is the area the leap's damage sweeps, a hit is
-        your hitbox touching the green, and the leap lands where the lane ends. It cannot jump over
-        anything solid: the lane stops at the first wall, tree or rock, and so does the frog. With
-        less than half a leap of open ground in front of it, it hops closer instead.`,
+    p: `It comes closer in small hops, crouches, shows a green lane on the ground, then leaps along it. The lane is fixed the moment it appears and shows exactly where the leap will hurt, so step out of it. After the leap the frog stands winded, and that is your moment to hit it. It cannot jump through walls, trees or rocks: the lane stops there, and so does the frog. With too little room to leap, it hops closer instead.`,
   },
   SplitterEnemy: {
     label: "Splitter", tone: "uncommon",
-    p: `An ordinary melee enemy until it dies. Death spawns two children — of the type named in
-        its own row — each at a fraction of the parent's max health, with a moment of
-        invulnerability so a single explosion cannot wipe the litter it just created.`,
+    p: `An ordinary fighter until it dies. Then two smaller ones come out of it, each with part of its health. They cannot be hurt for a moment after they appear, so one explosion does not clear them all.`,
   },
   ShieldEnemy: {
     label: "Shield", tone: "rare",
-    p: `Carries a shield across a wide arc, and the shield turns to face you — up, down or
-        sideways. An orb arriving inside that arc is refused outright — <code>takeDamage</code>
-        returns false, exactly as an iframe-swallowed hit does — and bounces off harder than it
-        arrived, at the shield and never at the body behind it. Make the orb arrive from somewhere you are not, arrive fast enough to punch
-        straight through, or blink past it: the shield swings round quickly, but not instantly.`,
+    p: `Its shield covers a wide side of it and turns to face you. An orb that hits the shield does no damage and bounces off hard. Bring the orb in from behind, throw it fast enough to break through, or blink past: the shield turns quickly, but not at once.`,
   },
   SupportEnemy: {
     label: "Support", tone: "uncommon",
-    p: `Never closes. It kites to a mid-range band, strafing at reduced speed, and spends a short
-        cast pose on the thing it is actually for: mending the most wounded allies in range, or
-        calling fresh bodies out of the ground. The Plague Priest's ring is
-        a standing aura that halves your healing while you are inside it, and it keeps close
-        enough to hold you there. Every few seconds it also swings its censer and lobs a cloud of
-        plague at the spot you are standing on, marked on the ground all the way. Each wears a role badge above the health bar, because at range
-        the silhouette is identical.`,
+    p: `It never comes close. It stays at middle distance and helps the others: it heals the most wounded near it, or calls new ones out of the ground. The Plague Priest halves your healing while you stand in its ring, and every few seconds it throws a cloud of plague at the spot where you stand, marked on the ground all the way. A small badge above the health bar shows what each one does.`,
   },
   SlugEnemy: {
     label: "Hazard", tone: "uncommon",
-    p: `A melee body whose real attack is the floor. From 150 to 440px away it also plants and
-        lobs a ball of poison every 3.4s: the ball arcs over anything in the way to the spot you
-        stood on when it was thrown, marked on the ground for the whole flight, and bursts
-        there into a big 90px pool, splashing you for its own damage if you are still on the mark.
-        Every 35px it walks it also drops a small 40px pool of rot that blooms for a moment, then bites whatever stands in it on a slow pulse —
-        an ordinary hit, so every defensive card applies to it. The pools outlast the thing that
-        made them, so killing it stops the line from growing and does nothing about the line.`,
+    p: `The floor is its weapon. It leaves small pools of rot behind it as it walks. From 3 to 8.8 m away it also throws a ball of poison every 3.4s at the spot where you stand. The spot is marked while the ball flies, and the ball bursts there into a big pool. Standing in a pool hurts you again and again. The pools stay for a while after the slug is dead.`,
   },
   SiphonEnemy: {
     label: "Drain", tone: "epic",
-    p: `No attack of its own. It holds a band at range, winds up for a moment, then latches a beam
-        onto you and sends a bead of drain down it every second or so, healing itself on most of
-        what it takes. The beam holds only while it can see you: put a tree or a rock between you
-        and it snaps, and it has to wind up again.`,
+    p: `It keeps its distance, winds up for a moment, then ties a beam to you that hurts you about once a second and heals it. The beam needs to see you: put a tree or a rock between you and it snaps, and it has to start over.`,
   },
   CandleEnemy: {
     label: "Hopper", tone: "uncommon",
-    p: `A ranged enemy that gets about in jumps, like the Frog: it sits, gathers itself, leaps and
-        lands, and all of its travel is in the air. It only shoots with its dish on the floor, so the
-        landing is when to watch it.`,
+    p: `A shooter that moves in jumps, like the Frog. It only shoots while it stands on the ground, so watch it when it lands.`,
   },
   ElderOakBoss: {
     label: "Boss", tone: "legendary",
@@ -267,64 +174,54 @@ export const AI = {
   },
   BossEnemy: {
     label: "Boss", tone: "legendary",
-    p: `Three phases with an enrage flash at each threshold, a screen-wide health bar, and
-        exemption from a wave modifier's health multiplier — nothing else in the game has that.
-        From range it cycles five bullet patterns in a fixed order per phase, each asking a
-        different movement of you.`,
+    p: `Three phases, with a flash as each new one begins. From far away it uses five patterns of bolts in a fixed order, so you can learn the fight.`,
   },
   RevenantBoss: {
     label: "Boss", tone: "legendary",
-    p: `The mobile boss. Dash combos, a leap, the Phantom Cross and the Reaper's Wheel, no
-        projectile whatsoever, and every move a commitment you answer by moving. Nothing it does
-        is stopped by trees or rocks.`,
+    p: `The fast one. Dashes one after another, a leap, the Phantom Cross and the Reaper's Wheel. It never shoots, and trees and rocks do not stop anything it does.`,
   },
   CollectorBoss: {
     label: "Boss", tone: "legendary",
-    p: `The thief. It takes your three best cards when it arrives and keeps its distance for the
-        whole fight — coin fans that cover stops, a grab lane that yanks you in, chests and money bags
-        that burst around you, a blink away. Killing it gives every card back.`,
+    p: `The thief. It takes your three best cards when it arrives and keeps away from you for the whole fight, with fans of coins that trees stop, a grab that pulls you in, and chests and money bags that burst around you. Kill it and every card comes back.`,
   },
 };
 
 /* ── One line each on what a type is FOR ────────────────────────────────── */
 export const ENEMY_NOTE = {
-  Mushroom:   "The baseline: two orb hits at base damage and one after two stacks of Striking Force, which is what makes early orb damage a breakpoint rather than a rounding error.",
-  Goblin:     "A small goblin with a dagger: half a Mushroom's health at nearly double the speed. The enemy that punishes standing still. It crouches and its blade glints just before the stab, and the stab only reaches as far as the dagger does.",
-  Brute:      "The opposite trade: slow enough to kite forever, and the first enemy an un-upgraded orb genuinely cannot one-shot.",
-  FireSpirit: "Ranged, but no faster than a Mushroom — you can simply walk away from it, which is the point of a first ranged enemy. A fourth rock gathers beside it before the throw, so you can see each one coming.",
-  IceSpirit:  "What the Fire Spirit is in the Frozen Graveyard: the same pace and the same reach, with blocks of ice circling it that it throws one at a time.",
-  LivingCandle: "What the Fire Spirit is in the Dungeon: a candle on a dish that hops after you and throws the flame off its own wick. It has to be on the ground to shoot. When the torches go out, its flame still lights the floor round it.",
-  Wisp:       "A spiteful flame under an iron lantern cap. It keeps up with you and outranges the Fire Spirit. Watch its mouth: it rears back and drinks in light before it spits a wailing head at you.",
-  Bomber:     "The clock in a wave. It forces you to deal with it now rather than later, which is the only thing on the field that does.",
-  Vampire:    "The first enemy that takes your movement away, and heals off you for doing it. He throws his cape open a fifth of a second before the bite: that is the moment to be elsewhere.",
-  Nosferatu:  "More than twice a Vampire's health and faster. It roots for the same time, so the danger is purely how long it survives to keep doing it.",
-  EvilWizard: "Casts from range and has no melee swing, but it is not safe to stand on — Backlash punishes anything inside 100px, including a player who walked into a cast.",
-  Frog:       "The first enemy you beat by reading it rather than out-damaging it. Low health, so the lane is the whole threat — and the time it spends winded afterwards is the damage window the fight pays you back with.",
-  Sporeling:  "Health that becomes two Goblins, which are faster than the thing that made them. Kill it with room around you, or inside an explosion big enough to catch what comes out.",
-  Bulwark:    "The card check. An orb that only goes forwards bounces off it all day; anything that flanks, pierces, arcs or simply arrives fast walks through. Its health is a long time to spend doing the wrong thing.",
-  Witchdoctor:"Heals the most wounded allies around it often enough to outpace chip damage across a crowd. Capped at two alive at once, because three means nothing dies.",
-  Bonecaller: "Calls fresh bodies out of the ground on a timer, and what it calls OUTLIVES it — so killing it late buys you nothing. Violet and badged so it is not mistaken for the healer at range.",
-  Slug:"Barely fights, but everything it does POISONS you: its bite, the ball it lobs from range (it lands where you stood and leaves a pool), and the small pool of rot it leaves every 35px it walks. Poison is a tick a second for three seconds, 3 damage each at every wave (armour does not reduce it, a shield soaks it), and a new dose refreshes it rather than stacking; your health bar turns green and a POISONED plate counts it down. Each pool lasts 4.5s and stays after it dies — kite in a tight circle around one and you can wall off your own escape route. The first enemy that makes WHERE the fight happens matter.",
-  Siphon:     "Hangs at range and drains you through a beam, healing off what it takes. The beam needs line of sight, so a tree is a real answer to it.",
-  Broodmother:"The Bonecaller inverted. She calls faster, and every Goblin she makes is tethered to her: kill the mother and the whole swarm drops at once. The swarm is a decoy, and walking past it is the correct play.",
-  PlaguePriest: "Halves your healing while you stand in its ring, and keeps close enough to hold you in it — walking away does not work for long, so the answer is to kill it. Its censer throws a cloud where you stand: it hurts as it lands and again while you are in it, poisons you, and keeps your healing halved for three seconds after it last touched you. Frozen or stunned, the aura switches off. The HUD says HEALING HALVED beside your health bar while it does.",
-  ElderOak:       "The Mossy Forest's boss. Slow, and everything it does is told well ahead, but the ground itself fights for it.",
-  SnowBeast:      "The Frozen Graveyard's boss. Every attack is shown first, and each asks you to leave a different shape.",
-  DreadSovereign: "The Ember Ruins' boss, a siege engine. It walks, and the fight is read from a distance.",
-  PaleRevenant:   "No place's boss: it only comes from the F3 developer menu. It runs, and you have to be moving already.",
-  Collector:      "The Dungeon's boss, and a test of the build rather than the footwork: it takes your three best cards for as long as it lives.",
+  Mushroom:   "The first thing you meet. It walks up to you and punches. Two hits with a plain orb kill it.",
+  Goblin:     "Small, quick and easy to kill. It crouches and its dagger glints just before it stabs, so you can step back.",
+  Brute:      "A big blue mushroom with a lot of health. It hits hard, but you can always outwalk it.",
+  FireSpirit: "Throws the burning rocks that circle it. A new rock gathers beside it before each throw. It is slow, so you can simply walk away.",
+  IceSpirit:  "The Frozen Graveyard's Fire Spirit. It keeps blocks of ice around it and throws them one at a time.",
+  LivingCandle: "The Dungeon's Fire Spirit. It hops after you on its dish and throws the flame off its own wick, but only while it is on the ground. When the torches go out, its flame still lights the floor.",
+  Wisp:       "An angry flame under an iron cap. It keeps up with you and shoots from far away. It rears back and breathes in before it spits.",
+  Bomber:     "Runs at you with a bomb over its head and blows itself up. Kill it early, or get out of the red circle.",
+  Vampire:    "Holds you still and drinks from you, healing itself. He throws his cape open just before he bites. Move then.",
+  Nosferatu:  "A stronger, faster Vampire with more than twice the health.",
+  EvilWizard: "Casts from far away. Standing next to him is no safer: anyone too close gets hit by his backlash.",
+  Frog:       "Shows you a green lane, then leaps down it. Step out of the lane and hit it while it catches its breath.",
+  Sporeling:  "Splits into two Goblins when it dies. Kill it with some room around you.",
+  Bulwark:    "Carries a shield that throws your orb back. Hit it from behind, or hit it very fast.",
+  Witchdoctor:"Heals the most hurt enemies near it. Kill it first. There are never more than two at once.",
+  Bonecaller: "Keeps raising more enemies from the ground, and they stay when it dies. Kill it early.",
+  Slug:       "Everything it does poisons you: its bite, the ball it throws, and the slime it leaves behind it. Poison hurts once a second for three seconds. While you have it, your health bar is green.",
+  Siphon:     "Stays back and drains you with a beam, healing itself. The beam breaks as soon as a tree is between you.",
+  Broodmother:"Calls Goblins without stopping, but they all fall dead when she does. Ignore them and go for her.",
+  PlaguePriest: "While you stand in its ring you heal only half as much. It also throws a cloud that poisons you. The game says HEALING HALVED next to your health bar.",
+  ElderOak:       "The Mossy Forest's boss. Slow, and it warns you well ahead, but the ground itself fights for it.",
+  SnowBeast:      "The Frozen Graveyard's boss. Every attack is shown first, and each one covers a different shape.",
+  DreadSovereign: "The Ember Ruins' boss. It walks slowly and fights from far away.",
+  PaleRevenant:   "Belongs to no map: it only comes from the F3 developer menu. It is fast and dashes in straight lines.",
+  Collector:      "The Dungeon's boss. It takes your three best cards and keeps them until it dies.",
 };
 
 /* Facts about a type that live in its AI file rather than its data row, and so
    would otherwise be invisible. Only where there is something to say. */
 export const ENEMY_EXTRA = {
-  Frog:         "Its row's <code>attackRange</code> is unused — FrogEnemy replaces the melee update entirely and uses its own trigger range.",
-  PaleRevenant: "No projectile at all — even the Phantom Cross is aimed at your feet, not fired. It goes straight through trees and rocks, so scenery is no cover from it. Its speed is capped below the wizard's own, on purpose, even at phase three.",
-  Bomber:       "Carries its bomb over its head. The bomb swells and glows for the whole 0.45s before it goes off.",
-  Siphon:       "Its row carries <code>damage = 0</code> and <code>attackRange = 0</code>: it has no attack at all. Everything it does is the beam, and the beam is refused the moment the grid says it cannot see you — frozen or stunned, it drops as well.",
-  Slug:         "Drops are keyed to DISTANCE WALKED, not to a timer — a 40px pool every 35px — so one parked against a wall does not stack pools on one spot: it draws a line you have to route around. The pool a THROWN ball leaves is the big one, 90px.",
-  Broodmother:  "Shares SupportEnemy with the Witchdoctor and the Bonecaller; <code>summon_bound</code> in her row is the single flag that makes her brood die with her. Her summons are killed rather than deleted, so each one still scores, drops loot and triggers every on-kill upgrade you own.",
-  PlaguePriest: "The fourth SupportEnemy, told apart by <code>plague_range</code> in its row, and it carries <code>keep_min</code>/<code>keep_max</code> of its own so it stands inside its ring rather than at a healer's distance. Its cloud is the Slug's ball with a cloud for a pool. It wears its own plague doctor sheets, and its health bar is lifted clear of the hat.",
+  Bomber:       "The bomb swells and glows for 0.45 seconds before it goes off.",
+  PaleRevenant: "It goes straight through trees and rocks, so nothing on the map protects you from it.",
+  Slug:         "It drops slime by how far it walks, so one that is stuck does not pile it up. The pool from a thrown ball is the big one, and slime stays for a while after the Slug dies.",
+  Broodmother:  "The Goblins that die with her still give score and drops.",
 };
 
 /* ── Cards: facts that live in code rather than on the card ────────────────
@@ -349,7 +246,7 @@ export const CARD_NOTE = {
   IronSkin:      "On top of the 2s everyone gets after a hit, up to three stacks.",
   SafeHands:     "0.6s of invulnerability on every catch, without having to be hit for it.",
   GoatCompanion: "Its numbers above are read from the game. It rams whatever comes near you — always whatever is closest to you, switching mid-charge if something else gets nearer — and shoves the target hard, straight away from you; everything beside it is shoved the same way by the same share it takes of the damage. Between rams it walks beside you, and stands when you stand. It has no daze of its own: Concussion adds one, and the shove plays under the daze rather than after it. It walks round trees, not through them.",
-  AngelCompanion: "Its numbers above are read from the game. It keeps to your right shoulder, goes round with you as you turn, and throws its halo at the nearest enemy without one; another lights up over its head. A haloed enemy hits you softer, its shots included. In all it is worth as much as the Demon: the Demon makes everything you do hit harder, the Angel strikes by itself and softens what hits you.",
+  AngelCompanion: "Its numbers above are read from the game. It keeps to your right shoulder, faces the way you do, and lifts a hand to send its halo over in a high arch to the nearest enemy without one; another lights up over its head. A haloed enemy hits you softer, its shots included. In all it is worth as much as the Demon: the Demon makes everything you do hit harder, the Angel strikes by itself and softens what hits you.",
   AngelPass:     "The nearest three without a halo, and each of them is struck as its halo lands, so a crowd of the nearly dead can go down one after another.",
   GoatDamage:    "+7 is a wave-1 figure and rides the wave like the ram itself. Each stack also gives 20% more rams, down to a 0.4s floor between them.",
   GoatDaze:      "The goat's only daze. Everything a ram reaches is dazed, the target and the splash, 0.5s a stack up to 1.5s; bosses stay capped at 0.2s. A dazed enemy takes 15% more damage for as long as the daze lasts.",
@@ -534,18 +431,18 @@ export const BOSSES = {
                             wears a padlock, the health bar names them in their rarity colours,
                             and your <b>[U] upgrade list</b> keeps them, dimmed and chained, marked
                             <em>held by the Collector</em>, until it dies.` },
-      { n: "Coin fan", d: `Aimed fans of gold coins — 5, 7 then 9 wide, two or three rounds, each
-                           round shifted half a gap. Unlike the Sovereign's patterns these die on
+      { n: "Coin fan", d: `Aimed fans of gold coins — 4, 5 then 6 wide, two or three rounds, each
+                           round shifted half a gap. There is room to stand between two coins. Unlike the Sovereign's patterns these die on
                            whatever they hit: cover is a real answer here.` },
-      { n: "Snatch", d: `A grab lane locked on you, drawn for 0.7s. Still inside it when it closes
+      { n: "Snatch", d: `A grab lane locked on you, drawn for 0.8s. Still inside it when it closes
                          and you are hit and yanked across the floor to its feet. Measured from the
                          same point and at the same width the lane is drawn.` },
       { n: "Vault", d: `Three, four then five chests thrown at marked spots around you, one always on
                         you. They break open where they land and the coins fly out.` },
       { n: "Bags", d: `Money bags lobbed at you, smaller and quicker than the chests, that burst the
                        same way.` },
-      { n: "Spill", d: `Phase two onwards. It empties a purse at you: a stream of coins that sweeps from
-                        side to side. Walk with it.` },
+      { n: "Spill", d: `Phase two onwards. It empties a purse at you: handfuls of coins, thrown from side to
+                        side. Step through between two of them.` },
       { n: "Hoard", d: `If you are within 200px when its next attack comes up, a ring of coins
                         outward instead. It does not want you near.` },
       { n: "Blink", d: `It steps away to somewhere at range and clear of scenery, and the next
@@ -557,24 +454,14 @@ export const BOSSES = {
   },
 };
 
-export const BOSS_SHARED = `<b>Every place has its own boss</b>, and it comes on every boss wave there. All
-  four have the same health and damage, so what sets them apart is how they fight. They pay the
-  same on death too: a large flat heal on the spot, plus one extra card banked for the
-  next time the upgrade screen opens — banked rather than granted, because that screen is not
-  showing mid-wave. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
+export const BOSS_SHARED = `All four have the same health and damage; what sets them apart is how they fight. A dead boss heals you a lot on
+  the spot and adds one extra card to your next pick. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
   <br><br>
-  <b>Bosses shrug off most knockback</b>, applied where every push in the game goes through. A boss is also never pulled back
-  toward you as a straggler, and no boss counts toward Full Bestiary — they have achievements of
-  their own.
+  Only a few enemies come with a boss: there are never more than five alive at once, the boss included. Bosses can hardly be pushed
+  around, but they are slow enough that you can always outrun them.
   <br><br>
-  <b>A boss wave is the boss's fight.</b> Only a small escort comes with it, and no more than
-  five enemies are alive at once, the boss included. No boss summons help.
-  <br><br>
-  <b>Every boss is tougher than the last.</b> Every boss carries ×1.3 health and ×1.15 damage,
-  and the Nth boss of a run also gets ×1.75<sup>N</sup> health and ×1.15<sup>N</sup> damage on
-  top of the ordinary wave ramp — see
-  <a href="waves.html#shape">how enemies scale</a>. Their speed stays on a gentler ramp than
-  everything else, so they can always be outrun.`;
+  Each boss of a run is tougher than the last. Every one has ×1.3 health and ×1.15 damage, and the Nth also gets
+  ×1.75<sup>N</sup> health and ×1.15<sup>N</sup> damage, on top of <a href="waves.html#shape">how all enemies grow</a>.`;
 
 /* ── Abilities ──────────────────────────────────────────────────────────── */
 export const ABI_MEASURED = {
@@ -672,124 +559,31 @@ export const DROP_NOTE = `The drop rate reads your health <b>fraction</b>, so it
 
 /* ── Combat model ───────────────────────────────────────────────────────── */
 export const COMBAT = [
-  { h: "Two damage entry points",
-    p: `<code>takeDamage</code> is the one every weapon uses: it respects invulnerability frames,
-        shields, mitigation and the shield enemy's guard arc, and it <b>returns whether the hit
-        landed</b>. <code>takeDamageRaw</code> skips all of it and is for damage-over-time ticks
-        that have already been gated elsewhere. Anything that rewards you for hitting — life
-        steal, combo, on-hit procs — has to check the return value, or it pays out on hits that
-        were refused.` },
-  { h: "Invulnerability frames are shared",
-    p: `An enemy that has just been hit ignores further hits for a moment. This is what stops a
-        multi-hit effect from deleting a boss in one frame, and it is also why an orb passing
-        through a crowd does not double-dip on the enemy it is touching.` },
-  { h: "Every status ticks in one place",
-    p: `Burn, bleed, freeze, chill, stun, curse and root all tick in a single function on the base
-        enemy, so every status a card applies is guaranteed to run.` },
-  { h: "Telegraphs match their hitboxes",
-    p: `Ground circles are drawn flattened for perspective, and every one is drawn at the radius
-        its damage actually uses, so a boss slam or a meteor never hits outside the circle it
-        drew.` },
-  { h: "Enemies go round trees by how much room there is",
-    p: `Everything rests on one number, <b>clearance</b>: how far a point is from the nearest solid
-        box.
-        <br><br>
-        <b>Routes are planned for each body size.</b> One distance-to-you map per size of body on
-        the field, over a 32px grid round you, where a cell is open only if a body that size fits
-        there and costs more the tighter it is. So a Brute is never sent at a gap only a Mushroom
-        fits through: it goes round. If you are somewhere it cannot reach at all, it waits in open
-        ground until you come out, rather than wedging itself in the mouth of the gap and corking
-        it for everything behind. A step between two cells only counts if the straight line
-        between them has room all the way along, so the front of a queue never backs in and out
-        of a gap it cannot take.
-        <br><br>
-        <b>Steering keeps its distance.</b> Every frame the body scores the headings round the one
-        it wants by how well they point and how much room they leave, so it swings wide of a trunk
-        early instead of meeting it and sliding.
-        <br><br>
-        Bodies are tested at their <b>feet</b> against the real obstacle boxes, not at the sprite
-        origin (which sits on the creature's head). Knockback and the drag of a Black Hole,
-        Singularity or Gravity Snap go through the same collision, so nothing is thrown through a
-        tree either.
-        <br><br>
-        <b>The horde keeps its shape.</b> Bodies ease apart rather than stacking, bigger ones
-        shouldering smaller ones aside, so a crowd forms a ring round you instead of a single pile
-        an orb could clear in one strike. Anything dashing is exempt, anything frozen or holding
-        you stands firm, and whatever a crowd-control card is dragging is left to be piled up.
-        Enemies arrive from just outside the camera's view — the real view, which stops at the
-        map's edge — and one left far out of sight for a few seconds is brought back to just off
-        screen ahead of you. Bosses are never moved. Once the wave has nothing left to send and
-        three or fewer remain, arrows at the screen edge point to them.` },
-  { h: "An orb that gets stuck lets itself out",
-    p: `Two obstacles with a narrow gap between them can hold a thrown orb indefinitely, because
-        nothing damps a wall bounce enough to end it. So the orb frees itself: if it has not
-        travelled more than a short distance for about a second and a half, it checks whether it is
-        in a <em>pocket</em>, and phases out through the scenery if it is.
-        <br><br>
-        <b>Confinement is what marks a pocket, not speed</b>, since a slow trapped orb comes to rest
-        <em>inside</em> the gap. It samples a ring round the orb: a flat wall the orb has rolled up
-        against blocks at most half of it and is reachable on foot; a gap or an inside corner blocks
-        more. An orb already at rest is nudged toward you as well, since phasing alone does nothing
-        for something with no momentum.
-        <br><br>
-        <b>Recall does not phase.</b> A recalled orb comes home round the scenery, bouncing and
-        sliding off it, and if a tree catches it you can step aside, since the pull comes from
-        wherever you stand. A pull that cannot arrive gives up after five seconds and the orb flies
-        on at the speed the pull gave it. The escape above stands down while the orb is being
-        recalled.` },
-  { h: "Hits land with weight, not lag",
-    p: `Each hit on an enemy freezes the game for a few hundredths of a second. Every freeze adds
-        heat that drains over time and scales the next one down: a lone hit, or hits a second or
-        more apart, get the full freeze; a rally goes 0.12, 0.06, 0.03, 0.01s and then nothing, and
-        the punch comes back after a short breather. Screen shake fades the same way under rapid
-        hits. Hitting a tree freezes and shakes nothing.` },
+  { h: "Being hit",
+    p: `After a hit you flash for a second and a half and nothing can hurt you. The exception is an enemy that holds you: the hit that
+        came with the hold does not protect you, so you can be hit once more.` },
+  { h: "Hitting the same enemy twice",
+    p: `An enemy cannot be hit again for a moment (0.15 seconds) by the same kind of blow. Explosions, fire and other damage from your cards
+        ignore that.` },
+  { h: "What you see is what hits",
+    p: `Red circles, cones and lanes on the ground are drawn at exactly the size that hurts. If you stand outside, it misses.` },
+  { h: "How enemies walk",
+    p: `They go round trees and rocks, and a big one never tries a gap only a small one fits through. If they cannot reach you at all, they
+        wait in the open until you come out. They spread into a ring around you instead of standing in a heap.` },
+  { h: "A stuck orb",
+    p: `If the orb gets caught between two rocks or trees, it frees itself after about a second and a half.` },
   { h: "Damage numbers",
-    p: `Bigger hits climb a colour ladder: white under 20, yellow 20+, orange 50+, red 100+,
-        magenta 200+, purple 350+, cyan 500+, blue 700+, gold 1,000+, white-hot with a red glow from
-        1,500, and cycling through the rainbow from 2,000. Each step is also drawn a little larger.
-        Crits add a "!" and a star beside the number. Burn ticks, heals and damage you take keep their own fixed colours.` },
+    p: `The colour shows how big the hit was: white is small, then yellow from 20, orange from 50, red from 100, and on through pink, purple and blue to gold at 1000. From 2000 it is a rainbow. A star and an exclamation mark mean a critical hit.` },
 ];
 
 /* ── Score ──────────────────────────────────────────────────────────────── */
-export const SCORE = `Score comes from kills, weighted by what died and multiplied by the wave's
-  modifier and composition, plus a survival term. An elite is worth more than the trash it spawned
-  among; a boss is worth more again. Records persist between runs, and the difficulty a run was
-  played on is recorded with it — a HARD score and an EASY score are not the same number and are
-  not stored as though they were.`;
+export const SCORE = `Every kill gives score: more for a stronger enemy, more on a later wave and more with a high combo. Clearing a wave
+  gives some too, and a twist or an event on it multiplies what it is worth. Records are kept for each difficulty.`;
 
 /* ── Audio ─────────────────────────────────────────────────────────────── */
-export const AUDIO_NOTE = `<b>What a kill sounds like.</b> Every orb kill fires a short confirm
-  pitched to your current combo tier, several voices deep and rate-limited — short enough that a
-  double kill is two sounds, long enough that an effect wiping eight bodies on one frame is not
-  eight. Dropping the combo fires the only sound in the set that falls in pitch.
-  <br><br>
-  <b>Crossing a tier fires the next rung of the streak ladder</b>, built the way a Valorant kill
-  streak is: one instrument, and every rung a clear step higher and a little bigger than the one
-  before. Each is a quick run up to its note, from C5 at the first tier to C7 at the last, and the
-  last one is an event of its own, with a chord that blooms underneath and sparkle off the top.
-  There are six rungs and ten tiers: the first five promotions climb the first five rungs, BRUTAL,
-  UNREAL and LEGENDARY replay the fifth pitched up to G6, A6 and B6 so the climb keeps rising, and
-  GODLIKE keeps the last rung to itself.
-  <br><br>
-  <b>Voices and rate limits are central, not per-caller.</b> A pool of sources per sound key lets
-  one overlap itself where that overlap <em>is</em> the feedback, and pins announcements to exactly
-  one, since two wave-clears at once is always a mistake. Minimum spacing is enforced in one place,
-  because the callers that get this wrong are exactly the ones that never think about audio — a
-  per-frame branch in an enemy update, a damage tick in a crowd.
-  <br><br>
-  <b>Sounds are placed where they happen</b> — against the middle of the camera's view, with a
-  gentle fade: full volume anywhere on screen, easing to about a third a screen or so beyond it,
-  and a soft pan that never puts a sound hard in one ear. Your own orb's sounds keep a floor, so
-  your weapon connecting is always audible. Every effect is made mono when it loads so this
-  applies to all of them.
-  <br><br>
-  Nearly every sound effect is <b>mixed from real recordings</b> by a Lua script in the repo: foley,
-  playing cards, a harp, bells, timpani and strings, all public domain, tuned to the key and the
-  tempo of the main song.
-  <br><br>
-  <b>Two places have a song of their own</b>, the Frozen Graveyard and the Dungeon; the others play the
-  main one. While you pick cards the music sounds as if it came through a wall, and further off still
-  while the cards are flashing through their rarities.`;
+export const AUDIO_NOTE = `Every kill with the orb makes a short sound that gets higher as your combo climbs, and reaching a new step plays a
+  bigger one. The only sound that falls is the one for losing your combo. You hear things from where they are, so you can tell where
+  something off the screen is happening. The Frozen Graveyard and the Dungeon have songs of their own.`;
 
 // The combo ladder: tier, the combo it starts at, and its banner.
 export const KILL_TIERS = [
@@ -832,70 +626,39 @@ export const ELITES = `Any ordinary spawn can arrive <b>crowned</b>: more health
 /* ── Builds & shop ─────────────────────────────────────────────────────────
    The numbers on that page come from data.json (families, curses,
    consts.family, consts.shop); this is only what they mean. */
-export const BUILDS_NOTE = `You take one card a wave, and <a href="families.html"><b>families</b></a> are what turn those picks
-  into a build: every card belongs to exactly one, and every card you own in a family makes that
-  family's other cards likelier to be dealt. An early lean compounds into an identity instead of
-  being washed out by the shuffler — but nothing is ever locked out, so an off-family card is
-  still a real decision.`;
+export const BUILDS_NOTE = `You take one card a wave, and every card belongs to one <a href="families.html">family</a>. The more cards you own of a family, the more of
+  it you are dealt, so your first few picks shape the run. Nothing is ever locked out, though.`;
 
-export const BUILD_NAME_NOTE = `The game-over screen names your build from its two leading
-  families: the top family's adjective and the runner-up's noun, so three Frost cards and two
-  Kinetic ones is a <i>Frost Juggernaut</i>. A single family is an <i>Adept</i>; no cards at all is
-  an <i>Empty Hand</i>. A tie goes to the family listed first below. Each build name keeps its
-  own furthest wave, best score and number of runs, so "my best Blazing Pyromancer" is a record
-  you can chase.`;
+export const BUILD_NAME_NOTE = `The end screen names your build after your two biggest families: three Frost cards and two Kinetic ones make a <i>Frost
+  Juggernaut</i>. One family alone makes an <i>Adept</i>, and no cards at all an <i>Empty Hand</i>. In a tie the family listed first below
+  wins. Every name keeps its own best wave, best score and number of runs.`;
 
-export const CURSE_NOTE = `<b>A legendary from the Essence Shop comes with a curse</b> — out of a
-  Family Pack or from Transmute. A legendary in an ordinary wave's hand is clean. The curse is
-  rolled when the card is dealt and printed on its face in red, so buying one is a trade you can
-  read before you make it.
-  The curse lasts the rest of the run, and two of the same kind compound. Each is a multiplier on
-  something the game already reads — sized to sting, never to make a legendary not worth taking.`;
+export const CURSE_NOTE = `<b>A legendary bought in the Essence Shop comes with a curse</b>, out of a Family Pack or from Transmute. One you are dealt after a
+  wave does not. The curse is printed on the card in red, so you know what you are getting. It lasts for the rest of the run, and two of
+  the same kind add up.`;
 
-export const START_NOTE = `The last step before a run is a circle of the twelve families, like the one below. The
-  run starts with one card from the family you pick — one of its weakest: the lowest rarity it has
-  among the cards a fresh run can be dealt, so nothing that needs another card, a companion or an
-  ability first. Where several share that rarity, one of them is picked at random.`;
+export const START_NOTE = `The last thing you do before a run is pick a family on this circle. You start with one of its weakest cards, never one that needs
+  something else first. If several fit, you get one of them at random.`;
 
-export const SHOP_NOTE = `After every fifth wave, once you have taken your free card, the <b>Essence
-  Shop</b> opens. Essence comes from every death, whoever or whatever landed it: pets, burns and a
-  bomber's own blast all pay, and how much depends on how strong the enemy was. Unspent essence
-  carries over, so saving through one shop for a legendary at the next is a real plan. Any
-  cards the wave owes you — Tithe, a boss kill's bonus — are dealt before it opens. In the Dungeon,
-  chests hold essence too: an orb breaks them open.`;
+export const SHOP_NOTE = `After every fifth wave, once you have taken your card, the <b>Essence Shop</b> opens. Every kill gives essence, whoever made it: your pets
+  and a burning enemy count too, and stronger enemies give more. Chests in the Dungeon hold some as well. What you do not spend you keep, so
+  you can save up for the next shop.`;
 
-export const FAMILY_SHOP_NOTE = `The shop shows a row for each of your <b>two
-  most prominent families</b> — the two you own the most cards in (a fresh run with fewer than two
-  is shown a random one). Each panel is sold under its family's icon, the same icon every card of
-  that family carries in its header, and holds two things: a boost (or, now and then, the
-  Recombobulator in its place) and a pack.`;
+export const FAMILY_SHOP_NOTE = `The shop has a row for each of your <b>two biggest families</b> (a random one, if you do not have two yet). Each row sells a
+  boost and a pack of cards. Now and then the boost is a Recombobulator instead.`;
 
-// The epic and legendary essence cards: what the damage ones are measured in.
-export const ESSENCE_POWER_NOTE = (c) => `Above rare, essence becomes power, and none of these cards
-  counts raw essence — a late run holds thousands, and anything paid per essence would run away with
-  it. <b>Dragon's Hoard</b> weighs what you hold against shop prices, in <b>price units</b> (a
-  pack costs 2 of them): +${Math.round((c.HOARD_MAX || 0) * 100)}% × (1 − e<sup>−units/${c.HOARD_K}</sup>),
-  so holding four units is +25% and forty is the full +${Math.round((c.HOARD_MAX || 0) * 100)}%, at wave 5 or
-  wave 50 alike. <b>Spendthrift</b> is the opposite build — +${Math.round((c.SPEND_PER || 0) * 100)}% a
-  purchase, up to +${Math.round((c.SPEND_CAP || 0) * 100)}% — and the two cannot be held together.
-  <b>Essence Nova</b> bursts every ${c.NOVA_KILLS} kills' worth of essence you collect (at that
-  wave's average payout), for ${c.NOVA_DAMAGE} damage (wave-scaled) within ${c.NOVA_RADIUS / 50} m; an arc
-  round the counter shows the charge. The damage bonus shows under the counter while you hold
-  either damage card.`;
 
-export const RECOMB_NOTE = `every card you own in one family is given up, one copy at a time, and
-  replaced by a random card of the <b>same rarity</b> from one other random family (the nearest
-  rarity it has, if it has none left at that one). The boosts you bought for the old family move to
-  the new one, first to first, second to second. A card nothing can take back — Twin Orbs, a Contract, or one something else depends
-  on — stays. A legendary swapped in comes without a new curse: the one the old legendary brought
-  stays with you. What it gave is shown before you go back to the shelf.`;
+// The epic and legendary essence cards.
+export const ESSENCE_POWER_NOTE = (c) => `<b>Dragon's Hoard</b> counts what you hold against shop prices: the price of two packs in your
+  pocket gives +${Math.round((c.HOARD_MAX || 0) * 100 * (1 - Math.exp(-4 / c.HOARD_K)))}%, and the more you save the closer you get to +${Math.round((c.HOARD_MAX || 0) * 100)}%. <b>Spendthrift</b> pays you for
+  spending instead, so you cannot have both.`;
 
-export const TRANSMUTE_NOTE = `<b>Transmute</b> sacrifices <b>random</b> cards you own of one
-  rarity for a choice of one card a rarity higher. Random on purpose: the cost is not knowing which
-  ones go — and it takes two clicks, so it is never an accident. It never takes Twin Orbs or a
-  Contract, or a card something else you own depends on (Freezing Shot while you hold Shatter); a
-  stack goes one copy at a time. The same undo is what lets The Collector hold your cards and give
-  them back.`;
+export const RECOMB_NOTE = `sits on the shelf now and then in place of a boost. It swaps every card you own of one family for a random card
+  of the same rarity from another family, and the boosts you bought move over too. Twin Orbs, Contracts and cards that others need stay.
+  You see what you got before you go back to the shop.`;
+
+export const TRANSMUTE_NOTE = `Give up a few cards of one rarity and choose one of three from the next rarity up. The game picks which of
+  your cards go, at random, and asks you to click twice. It never takes Twin Orbs, a Contract, or a card that another of your cards needs.`;
 
 /* ── Glossary ──────────────────────────────────────────────────────────── */
 /* ── Co-op ─────────────────────────────────────────────────────────────────
@@ -912,8 +675,8 @@ export const COOP = {
     Everyone needs the same version of the game: a different one is turned away at the door.`,
   reach: (c) => `The host's game listens on <b>UDP port ${c.port}</b> and asks the router to open
     it (UPnP); the lobby says whether that worked. A link carries every address the host might be
-    reached at -- its public address (from the router, or from a public STUN server when the router
-    will not say), its address on the local network, and any VPN adapter's -- and the joining game
+    reached at – its public address (from the router, or from a public STUN server when the router
+    will not say), its address on the local network, and any VPN adapter's – and the joining game
     tries them all at once. <b>Join from link</b> also takes a bare address someone copied by hand.`,
   networks: (c) => [
     `<b>Share a VPN</b> (no router settings): both players install a free gaming VPN such as
@@ -932,7 +695,7 @@ export const COOP = {
   ],
   stats: `When a co-op run ends, the game-over screen opens on <b>the party board</b>: every wizard's
     kills, score, damage dealt and taken, how often they went down and for how long, the revives they
-    gave and their cards, with a title for what each did most -- <i>MVP</i>, <i>Medic</i>,
+    gave and their cards, with a title for what each did most – <i>MVP</i>, <i>Medic</i>,
     <i>Heavy Hitter</i>, <i>Punching Bag</i>, <i>Professional Spectator</i>, <i>Hoarder</i>,
     <i>Shrine Keeper</i>, or <i>Along for the Ride</i>. <b>PARTY</b> on that screen shows it again.
     Co-op runs keep their own bests, shown on the Multiplayer menu: the furthest wave for each party

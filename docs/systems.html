@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Systems · Ricochet Ritual</title>
-<meta name="description" content="The machinery underneath: how damage resolves, how score is earned, how the audio tracks a run, and how these pages are generated.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#128302;</text></svg>">
+<title>The fine print · Ricochet Ritual</title>
+<meta name="description" content="How damage, score and sound are worked out, for those who want to know.">
+<link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
 /* Applied before first paint so the page never flashes the wrong scheme. */
@@ -14,211 +14,95 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 </head>
 <body data-page="systems-html">
 
-<header class="topbar">
-  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-  <a class="brand" href="index.html"><b>Ricochet Ritual</b><span>wiki</span></a>
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
   <div class="search-wrap">
-    <input id="site-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search the wiki">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
     <div id="search-results" role="listbox"></div>
   </div>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">◐</button>
-</header>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-        <a href="index.html"><em>◆</em>Home</a>
-        <a href="guide.html"><em>▶</em>How to play</a>
-        <a href="coop.html"><em>⚇</em>Co-op</a>
-        <a href="bestiary.html"><em>☠</em>Bestiary</a>
-        <a href="bosses.html"><em>♛</em>Bosses</a>
-        <a href="cards.html"><em>🂠</em>Upgrade cards</a>
-        <a href="families.html"><em>❂</em>Families</a>
-        <a href="builds.html"><em>✧</em>Builds &amp; shop</a>
-        <a href="abilities.html"><em>✦</em>Abilities</a>
-        <a href="waves.html"><em>≋</em>Waves</a>
-        <a href="achievements.html"><em>★</em>Achievements</a>
-        <a href="systems.html" aria-current="page"><em>⚙</em>Systems</a>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html">Families</a>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html" aria-current="page">The fine print</a><div class="toc"><a href="#combat">Combat</a><a href="#combo">Combo</a><a href="#score">Score</a><a href="#sound">Sound</a></div>
     </nav>
-    <div class="side-head">On this page</div>
-        <div class="toc"><a href="#combat">Combat</a><a href="#combo">The combo ladder</a><a href="#score">Score</a><a href="#sound">Sound</a><a href="#tooling">How this wiki is built</a></div>
   </aside>
 
   <main>
+    <div class="banner" style="background-image:url(assets/img/maps/graveyard.png)"></div>
+    <div class="sheet">
     <div class="page-head" id="top">
-      <h1>Systems</h1>
-      <p>The machinery underneath: how damage resolves, how score is earned, how the audio tracks a run, and how these pages are generated.</p>
+      <h1>The fine print</h1>
+      <p>How damage, score and sound are worked out, for those who want to know.</p>
     </div>
     <h2 id="combat">Combat</h2>
-    <h3 id="two-damage-entry-points">Two damage entry points</h3>
-    <p><code>takeDamage</code> is the one every weapon uses: it respects invulnerability frames,
-        shields, mitigation and the shield enemy's guard arc, and it <b>returns whether the hit
-        landed</b>. <code>takeDamageRaw</code> skips all of it and is for damage-over-time ticks
-        that have already been gated elsewhere. Anything that rewards you for hitting — life
-        steal, combo, on-hit procs — has to check the return value, or it pays out on hits that
-        were refused.</p>
-    <h3 id="invulnerability-frames-are-shared">Invulnerability frames are shared</h3>
-    <p>An enemy that has just been hit ignores further hits for a moment. This is what stops a
-        multi-hit effect from deleting a boss in one frame, and it is also why an orb passing
-        through a crowd does not double-dip on the enemy it is touching.</p>
-    <h3 id="every-status-ticks-in-one-place">Every status ticks in one place</h3>
-    <p>Burn, bleed, freeze, chill, stun, curse and root all tick in a single function on the base
-        enemy, so every status a card applies is guaranteed to run.</p>
-    <h3 id="telegraphs-match-their-hitboxes">Telegraphs match their hitboxes</h3>
-    <p>Ground circles are drawn flattened for perspective, and every one is drawn at the radius
-        its damage actually uses, so a boss slam or a meteor never hits outside the circle it
-        drew.</p>
-    <h3 id="enemies-go-round-trees-by-how-much-room-there-is">Enemies go round trees by how much room there is</h3>
-    <p>Everything rests on one number, <b>clearance</b>: how far a point is from the nearest solid
-        box.
-        <br><br>
-        <b>Routes are planned for each body size.</b> One distance-to-you map per size of body on
-        the field, over a 32px grid round you, where a cell is open only if a body that size fits
-        there and costs more the tighter it is. So a Brute is never sent at a gap only a Mushroom
-        fits through: it goes round. If you are somewhere it cannot reach at all, it waits in open
-        ground until you come out, rather than wedging itself in the mouth of the gap and corking
-        it for everything behind. A step between two cells only counts if the straight line
-        between them has room all the way along, so the front of a queue never backs in and out
-        of a gap it cannot take.
-        <br><br>
-        <b>Steering keeps its distance.</b> Every frame the body scores the headings round the one
-        it wants by how well they point and how much room they leave, so it swings wide of a trunk
-        early instead of meeting it and sliding.
-        <br><br>
-        Bodies are tested at their <b>feet</b> against the real obstacle boxes, not at the sprite
-        origin (which sits on the creature's head). Knockback and the drag of a Black Hole,
-        Singularity or Gravity Snap go through the same collision, so nothing is thrown through a
-        tree either.
-        <br><br>
-        <b>The horde keeps its shape.</b> Bodies ease apart rather than stacking, bigger ones
-        shouldering smaller ones aside, so a crowd forms a ring round you instead of a single pile
-        an orb could clear in one strike. Anything dashing is exempt, anything frozen or holding
-        you stands firm, and whatever a crowd-control card is dragging is left to be piled up.
-        Enemies arrive from just outside the camera's view — the real view, which stops at the
-        map's edge — and one left far out of sight for a few seconds is brought back to just off
-        screen ahead of you. Bosses are never moved. Once the wave has nothing left to send and
-        three or fewer remain, arrows at the screen edge point to them.</p>
-    <h3 id="an-orb-that-gets-stuck-lets-itself-out">An orb that gets stuck lets itself out</h3>
-    <p>Two obstacles with a narrow gap between them can hold a thrown orb indefinitely, because
-        nothing damps a wall bounce enough to end it. So the orb frees itself: if it has not
-        travelled more than a short distance for about a second and a half, it checks whether it is
-        in a <em>pocket</em>, and phases out through the scenery if it is.
-        <br><br>
-        <b>Confinement is what marks a pocket, not speed</b>, since a slow trapped orb comes to rest
-        <em>inside</em> the gap. It samples a ring round the orb: a flat wall the orb has rolled up
-        against blocks at most half of it and is reachable on foot; a gap or an inside corner blocks
-        more. An orb already at rest is nudged toward you as well, since phasing alone does nothing
-        for something with no momentum.
-        <br><br>
-        <b>Recall does not phase.</b> A recalled orb comes home round the scenery, bouncing and
-        sliding off it, and if a tree catches it you can step aside, since the pull comes from
-        wherever you stand. A pull that cannot arrive gives up after five seconds and the orb flies
-        on at the speed the pull gave it. The escape above stands down while the orb is being
-        recalled.</p>
-    <h3 id="hits-land-with-weight-not-lag">Hits land with weight, not lag</h3>
-    <p>Each hit on an enemy freezes the game for a few hundredths of a second. Every freeze adds
-        heat that drains over time and scales the next one down: a lone hit, or hits a second or
-        more apart, get the full freeze; a rally goes 0.12, 0.06, 0.03, 0.01s and then nothing, and
-        the punch comes back after a short breather. Screen shake fades the same way under rapid
-        hits. Hitting a tree freezes and shakes nothing.</p>
+    <h3 id="being-hit">Being hit</h3>
+    <p>After a hit you flash for a second and a half and nothing can hurt you. The exception is an enemy that holds you: the hit that
+        came with the hold does not protect you, so you can be hit once more.</p>
+    <h3 id="hitting-the-same-enemy-twice">Hitting the same enemy twice</h3>
+    <p>An enemy cannot be hit again for a moment (0.15 seconds) by the same kind of blow. Explosions, fire and other damage from your cards
+        ignore that.</p>
+    <h3 id="what-you-see-is-what-hits">What you see is what hits</h3>
+    <p>Red circles, cones and lanes on the ground are drawn at exactly the size that hurts. If you stand outside, it misses.</p>
+    <h3 id="how-enemies-walk">How enemies walk</h3>
+    <p>They go round trees and rocks, and a big one never tries a gap only a small one fits through. If they cannot reach you at all, they
+        wait in the open until you come out. They spread into a ring around you instead of standing in a heap.</p>
+    <h3 id="a-stuck-orb">A stuck orb</h3>
+    <p>If the orb gets caught between two rocks or trees, it frees itself after about a second and a half.</p>
     <h3 id="damage-numbers">Damage numbers</h3>
-    <p>Bigger hits climb a colour ladder: white under 20, yellow 20+, orange 50+, red 100+,
-        magenta 200+, purple 350+, cyan 500+, blue 700+, gold 1,000+, white-hot with a red glow from
-        1,500, and cycling through the rainbow from 2,000. Each step is also drawn a little larger.
-        Crits add a "!" and a star beside the number. Burn ticks, heals and damage you take keep their own fixed colours.</p>
+    <p>The colour shows how big the hit was: white is small, then yellow from 20, orange from 50, red from 100, and on through pink, purple and blue to gold at 1000. From 2000 it is a rainbow. A star and an exclamation mark mean a critical hit.</p>
 
-    <h2 id="combo">The combo ladder</h2>
+    <h2 id="combo">Combo</h2>
     <p>
-      Consecutive hits inside a window. Several cards scale off it, and the audio tracks it — every
-      kill fires a confirm pitched to your current tier, so the sound of a run climbing is
-      information rather than decoration.
+      Every hit with the orb adds to your combo, and it runs out if you do not hit anything for a while. Several cards get stronger
+      with it.
     </p>
     <table>
-      <thead><tr><th>Tier</th><th>At</th><th></th></tr></thead>
+      <thead><tr><th>Step</th><th>From</th></tr></thead>
       <tbody>
-        <tr><td>COMBO</td><td><code>×1</code></td><td>where every combo starts — nothing is promoted into it</td></tr>
-        <tr><td>NICE</td><td><code>×5</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
-        <tr><td>SLICK</td><td><code>×12</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
-        <tr><td>WICKED</td><td><code>×25</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
-        <tr><td>SAVAGE</td><td><code>×45</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
-        <tr><td>RUTHLESS</td><td><code>×75</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
-        <tr><td>BRUTAL</td><td><code>×120</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
-        <tr><td>UNREAL</td><td><code>×190</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
-        <tr><td>LEGENDARY</td><td><code>×300</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
-        <tr><td>GODLIKE</td><td><code>×500</code></td><td>promotes here: a banner, and the next rung of the streak</td></tr>
+        <tr><td>COMBO</td><td>1 hit</td></tr>
+        <tr><td>NICE</td><td>5 hits</td></tr>
+        <tr><td>SLICK</td><td>12 hits</td></tr>
+        <tr><td>WICKED</td><td>25 hits</td></tr>
+        <tr><td>SAVAGE</td><td>45 hits</td></tr>
+        <tr><td>RUTHLESS</td><td>75 hits</td></tr>
+        <tr><td>BRUTAL</td><td>120 hits</td></tr>
+        <tr><td>UNREAL</td><td>190 hits</td></tr>
+        <tr><td>LEGENDARY</td><td>300 hits</td></tr>
+        <tr><td>GODLIKE</td><td>500 hits</td></tr>
       </tbody>
     </table>
 
     <h2 id="score">Score</h2>
-    <p>Score comes from kills, weighted by what died and multiplied by the wave's
-  modifier and composition, plus a survival term. An elite is worth more than the trash it spawned
-  among; a boss is worth more again. Records persist between runs, and the difficulty a run was
-  played on is recorded with it — a HARD score and an EASY score are not the same number and are
-  not stored as though they were.</p>
+    <p>Every kill gives score: more for a stronger enemy, more on a later wave and more with a high combo. Clearing a wave
+  gives some too, and a twist or an event on it multiplies what it is worth. Records are kept for each difficulty.</p>
 
     <h2 id="sound">Sound</h2>
-    <div class="note"><b>What a kill sounds like.</b> Every orb kill fires a short confirm
-  pitched to your current combo tier, several voices deep and rate-limited — short enough that a
-  double kill is two sounds, long enough that an effect wiping eight bodies on one frame is not
-  eight. Dropping the combo fires the only sound in the set that falls in pitch.
-  <br><br>
-  <b>Crossing a tier fires the next rung of the streak ladder</b>, built the way a Valorant kill
-  streak is: one instrument, and every rung a clear step higher and a little bigger than the one
-  before. Each is a quick run up to its note, from C5 at the first tier to C7 at the last, and the
-  last one is an event of its own, with a chord that blooms underneath and sparkle off the top.
-  There are six rungs and ten tiers: the first five promotions climb the first five rungs, BRUTAL,
-  UNREAL and LEGENDARY replay the fifth pitched up to G6, A6 and B6 so the climb keeps rising, and
-  GODLIKE keeps the last rung to itself.
-  <br><br>
-  <b>Voices and rate limits are central, not per-caller.</b> A pool of sources per sound key lets
-  one overlap itself where that overlap <em>is</em> the feedback, and pins announcements to exactly
-  one, since two wave-clears at once is always a mistake. Minimum spacing is enforced in one place,
-  because the callers that get this wrong are exactly the ones that never think about audio — a
-  per-frame branch in an enemy update, a damage tick in a crowd.
-  <br><br>
-  <b>Sounds are placed where they happen</b> — against the middle of the camera's view, with a
-  gentle fade: full volume anywhere on screen, easing to about a third a screen or so beyond it,
-  and a soft pan that never puts a sound hard in one ear. Your own orb's sounds keep a floor, so
-  your weapon connecting is always audible. Every effect is made mono when it loads so this
-  applies to all of them.
-  <br><br>
-  Nearly every sound effect is <b>mixed from real recordings</b> by a Lua script in the repo: foley,
-  playing cards, a harp, bells, timpani and strings, all public domain, tuned to the key and the
-  tempo of the main song.
-  <br><br>
-  <b>Two places have a song of their own</b>, the Frozen Graveyard and the Dungeon; the others play the
-  main one. While you pick cards the music sounds as if it came through a wall, and further off still
-  while the cards are flashing through their rarities.</div>
-
-    <h2 id="tooling">How this wiki is built</h2>
-    <p>
-      Two commands, run from this site's own repository against a checkout of the game.
-      <code>tools/dump_main.lua</code> runs under LÖVE, loads the game's own modules, and writes
-      every definition table to JSON — including the ones that are
-      <em>file-local</em> and therefore invisible to an ordinary dumper. Those are recovered
-      through <code>debug.getupvalue</code>, which is how unlock waves, spawn weights, stack caps
-      and prerequisites reach this site without anyone retyping them.
-    </p>
-    <p>
-      <code>tools/build.mjs</code> then renders <code>docs/</code> from that JSON plus the
-      hand-written prose in <code>content.mjs</code>. The split is the point: if a fact could have
-      been derived and was typed instead, it is a bug waiting to drift.
-    </p>
-    <p>
-      Enemy portraits are not copied out of the sprite folder. 9
-      of the 25 types borrow another one's art, so <code>tools/portraits_main.lua</code> renders each frame through
-      the same recolour shader the game uses at draw time — a hue rotation in YIQ, or a multiply
-      tint for the sprites with no chroma to rotate. Copying the PNGs would produce a bestiary in
-      which a third of the roster is the same picture repeated.
-    </p>
+    <p>Every kill with the orb makes a short sound that gets higher as your combo climbs, and reaching a new step plays a
+  bigger one. The only sound that falls is the one for losing your combo. You hear things from where they are, so you can tell where
+  something off the screen is happening. The Frozen Graveyard and the Dungeon have songs of their own.</p>
     <footer>
-      Generated by <code>Tools/wiki/build.mjs</code> from the game's own definition tables. Every
-      number on this page is dumped out of the source — nothing here is typed by hand twice.
-      The game's repository is private; this site is published from a separate public one.
-      <br>
-      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a> ·
-      <a href="index.html">Wiki home</a>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
     </footer>
+    </div>
   </main>
 </div>
 

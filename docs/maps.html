@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-page="maps-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maps · Ricochet Ritual</title>
+<meta name="description" content="Four places, each with its own ground, its own boss and its own way of getting you killed.">
+<link rel="icon" href="assets/img/family/arcane.png">
+<link rel="stylesheet" href="assets/wiki.css">
+<script>
+/* Applied before first paint so the page never flashes the wrong scheme. */
+try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+</head>
+<body data-page="maps-html">
+
+<header class="topbar"><div class="topbar-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html">Ricochet Ritual</a>
+  <div class="search-wrap">
+    <input id="site-search" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki">
+    <div id="search-results" role="listbox"></div>
+  </div>
+  <button class="theme-btn" id="theme-btn" aria-label="Light or dark">Auto</button>
+</div></header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
+      <a href="coop.html">Co-op</a>
+      <div class="nav-group">The world</div><a href="maps.html" aria-current="page">Maps</a><div class="toc"><a href="#place-forest">Mossy Forest</a><a href="#place-graveyard">Frozen Graveyard</a><a href="#place-ruins">Ember Ruins</a><a href="#place-dungeon">The Dungeon</a></div>
+      <a href="bestiary.html">Enemies</a>
+      <a href="bosses.html">Bosses</a>
+      <a href="waves.html">Waves</a>
+      <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
+      <a href="families.html">Families</a>
+      <a href="abilities.html">Abilities</a>
+      <a href="builds.html">Shop and curses</a>
+      <div class="nav-group">Extras</div><a href="skins.html">Skins</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="systems.html">The fine print</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="banner" style="background-image:url(assets/img/maps/graveyard.png)"></div>
+    <div class="sheet">
+    <div class="page-head" id="top">
+      <h1>Maps</h1>
+      <p>Four places, each with its own ground, its own boss and its own way of getting you killed.</p>
+    </div>
+    <p>
+      You pick a map after the difficulty. Beating a map's boss for the first time opens the next one, and every map
+      keeps its own best wave and score. No two runs are laid out the same.
+    </p>
+    <p>
+      Every map but the forest has one event. It fills a whole wave: the first on wave 4, then every
+      4th wave that is not a boss's. An event wave is worth ×1.3 score. Lava and spikes hurt
+      walking enemies too, but not bosses or anything that floats.
+    </p>
+
+    <h2 id="place-forest">Mossy Forest</h2>
+    <figure><img src="assets/img/maps/forest.png" width="1200" height="640" alt="A fight in Mossy Forest" loading="lazy"></figure>
+    <p>Old trees, soft ground, and nothing that bites but the horde.</p>
+    <table>
+      <tbody>
+        <tr><td>How to open it</td><td>Open from the start.</td></tr>
+        <tr><td>The ground</td><td>Nothing on the ground hurts you here. There are plenty of trees, which stop enemy shots, and your orb.</td></tr>
+        <tr><td>Boss</td><td><a href="bosses.html#elderoak">Elder Oak</a></td></tr>
+        <tr><td>Enemies</td><td>Everything, equally often.</td></tr>
+        <tr><td>Event</td><td>None. The forest leaves you alone.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="place-graveyard">Frozen Graveyard</h2>
+    <figure><img src="assets/img/maps/graveyard.png" width="1200" height="640" alt="A fight in Frozen Graveyard" loading="lazy"></figure>
+    <p>On ice the orb slides further, and so do you.</p>
+    <table>
+      <tbody>
+        <tr><td>How to open it</td><td>Beat the Elder Oak to open it.</td></tr>
+        <tr><td>The ground</td><td>On ice you slide, and the faster you walk the further. The orb slides further too.</td></tr>
+        <tr><td>Boss</td><td><a href="bosses.html#snowbeast">Snow Beast</a></td></tr>
+        <tr><td>Enemies</td><td><a href="bestiary.html#icespirit">Ice Spirits</a> come instead of Fire Spirits. More often here: <a href="bestiary.html#bonecaller">Bonecaller</a>, <a href="bestiary.html#bulwark">Bulwark</a>, <a href="bestiary.html#nosferatu">Nosferatu</a>, <a href="bestiary.html#siphon">Siphon</a>, <a href="bestiary.html#vampire">Vampire</a>.</td></tr>
+        <tr><td>Event</td><td><a href="#event-cold">The Cold</a></td></tr>
+      </tbody>
+    </table>
+    <h3 id="event-cold">Event: The Cold</h3>
+    <p>You freeze away from the campfires: slower and slower, up to 40%, and after
+    10s frozen through, which costs 3 health every 0.8s. 5 fires burn at once, each warms
+    6.8 m round it, and each burns down after 20 to 32s and is lit again somewhere else. Arrows point to them,
+    and one that is about to go out counts down its last 5s.</p>
+    <figure><img src="assets/img/maps/event-cold.png" width="1200" height="640" alt="The Cold" loading="lazy"></figure>
+
+    <h2 id="place-ruins">Ember Ruins</h2>
+    <figure><img src="assets/img/maps/ruins.png" width="1200" height="640" alt="A fight in Ember Ruins" loading="lazy"></figure>
+    <p>Pillars throw the orb back faster. Lava burns you and slows the orb.</p>
+    <table>
+      <tbody>
+        <tr><td>How to open it</td><td>Beat the Snow Beast to open it.</td></tr>
+        <tr><td>The ground</td><td>Lava takes 6 health every 0.5 seconds you stand in it, and drags at the orb while it rolls. A pillar with a glowing band throws the orb back 35% faster than it hit.</td></tr>
+        <tr><td>Boss</td><td><a href="bosses.html#dreadsovereign">Dread Sovereign</a></td></tr>
+        <tr><td>Enemies</td><td>More often here: <a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#bonecaller">Bonecaller</a>, <a href="bestiary.html#evilwizard">Evil Wizard</a>, <a href="bestiary.html#firespirit">Fire Spirit</a>, <a href="bestiary.html#witchdoctor">Witchdoctor</a>.</td></tr>
+        <tr><td>Event</td><td><a href="#event-magma">Magma Rain</a></td></tr>
+      </tbody>
+    </table>
+    <h3 id="event-magma">Event: Magma Rain</h3>
+    <p>The mountain throws a handful of rocks every 3s, 6 at first and more in later
+    waves. Red marks show where they will land 1.5s ahead. One does 14 to you, or
+    25% of its health to an enemy, and leaves a pool that burns for 4s.</p>
+    <figure><img src="assets/img/maps/event-magma.png" width="1200" height="640" alt="Magma Rain" loading="lazy"></figure>
+
+    <h2 id="place-dungeon">The Dungeon</h2>
+    <figure><img src="assets/img/maps/dungeon.png" width="1200" height="640" alt="A fight in The Dungeon" loading="lazy"></figure>
+    <p>Crypts and cells. Mind the iron plates on the floor.</p>
+    <table>
+      <tbody>
+        <tr><td>How to open it</td><td>Beat the Dread Sovereign to open it.</td></tr>
+        <tr><td>The ground</td><td>Spikes come up through every iron grate at once, every 3.8 seconds, for 12 damage. Their tips show 0.8 seconds before. Some rooms have a chest: hit it with the orb and it breaks open for at least 10 essence.</td></tr>
+        <tr><td>Boss</td><td><a href="bosses.html#collector">Collector</a></td></tr>
+        <tr><td>Enemies</td><td><a href="bestiary.html#livingcandle">Living Candles</a> come instead of Fire Spirits. More often here: <a href="bestiary.html#brute">Brute</a>, <a href="bestiary.html#bulwark">Bulwark</a>, <a href="bestiary.html#goblin">Goblin</a>, <a href="bestiary.html#plaguepriest">Plague Priest</a>, <a href="bestiary.html#slug">Slug</a>.</td></tr>
+        <tr><td>Event</td><td><a href="#event-dark">Lights Out</a></td></tr>
+      </tbody>
+    </table>
+    <h3 id="event-dark">Event: Lights Out</h3>
+    <p>Every torch and candle goes out, comes back for a moment, and goes out again: dark for
+    90% of every 20s. In the dark you see 6.3 m round you, and a little round
+    your orb and every Living Candle.</p>
+    <figure><img src="assets/img/maps/event-dark.png" width="1200" height="640" alt="Lights Out" loading="lazy"></figure>
+    <footer>
+      The numbers here are read straight from the game. The heading font is
+      <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      <a href="https://github.com/TheLepr0s/ricochet-ritual-wiki">This site on GitHub</a>.
+    </footer>
+    </div>
+  </main>
+</div>
+
+<script src="assets/search.js"></script>
+<script src="assets/wiki.js"></script>
+</body>
+</html>

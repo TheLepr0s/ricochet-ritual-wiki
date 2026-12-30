@@ -668,15 +668,15 @@ local function build()
             return a.i < b.i
         end)
         local out = arr({})
-        for _, l in ipairs(list) do out[#out + 1] = obj("n", l.n, "d", l.d, "cost", l.cost, "beat", l.beat) end
+        for _, l in ipairs(list) do out[#out + 1] = obj("id", l.id, "n", l.n, "d", l.d, "cost", l.cost, "beat", l.beat) end
         return out
     end
     local wiz, orbs = {}, {}
     for _, s in ipairs(Seats.SKINS) do
-        wiz[#wiz + 1] = { n = s.name, d = s.text, beat = s.beat, cost = s.sheets and need(RunesMod, "COSTUME_COST", "Runes") or need(RunesMod, "SKIN_COST", "Runes") }
+        wiz[#wiz + 1] = { id = s.id, n = s.name, d = s.text, beat = s.beat, cost = s.sheets and need(RunesMod, "COSTUME_COST", "Runes") or need(RunesMod, "SKIN_COST", "Runes") }
     end
     for _, b in ipairs(Seats.BALLS) do
-        orbs[#orbs + 1] = { n = b.name, d = b.text, beat = b.beat, cost = b.cost or need(RunesMod, "BALL_COST", "Runes") }
+        orbs[#orbs + 1] = { id = b.id, n = b.name, d = b.text, beat = b.beat, cost = b.cost or need(RunesMod, "BALL_COST", "Runes") }
     end
     local skins = obj("robe", need(RunesMod, "COLOR_COST", "Runes"), "dye", need(RunesMod, "ORB_COST", "Runes"),
                       "wizard", looks(wiz), "orb", looks(orbs))
