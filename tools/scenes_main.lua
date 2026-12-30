@@ -76,10 +76,11 @@ local function put(kind, dx, dy) local e = ActiveWave:spawnEnemyOfType(kind, Pla
 local WHAT = {}
 function WHAT.places()
     local PLACES = {
-        { "forest", "forest", { { "Mushroom", 260, -120 }, { "Goblin", -250, 40 }, { "Frog", 300, 130 }, { "Vampire", -330, -130 } } },
-        { "graveyard", "ice", { { "IceSpirit", 280, -110 }, { "Vampire", -270, -80 }, { "Bomber", 300, 120 }, { "Zombie", -330, 120 } } },
-        { "ruins", "lava", { { "FireSpirit", 280, -110 }, { "StoneGolem", -290, 60 }, { "EvilWizard", 320, 110 }, { "Goblin", -220, -130 } } },
-        { "dungeon", "room", { { "LivingCandle", 210, -60 }, { "Goblin", -210, 60 }, { "Orc", 230, 110 }, { "Zombie", -230, -90 } } },
+        { "forest", "forest", { { "Mushroom", 260, -120 }, { "Snake", -230, 60 }, { "Frog", 300, 130 }, { "ThornVine", -330, -110 }, { "StoneGolem", 440, 0 } } },
+        { "graveyard", "ice", { { "IceSpirit", 280, -110 }, { "Snowman", -230, -70 }, { "Bomber", 300, 120 }, { "BigSlime", -330, 120 }, { "Wisp", 450, 10 } } },
+        { "ruins", "lava", { { "FireSpirit", 280, -110 }, { "PapaMoltenRock", -290, 60 }, { "FlamingEye", 340, 110 }, { "MoltenRock", -200, -130 }, { "LivingArmor", 450, 0 } } },
+        { "dungeon", "room", { { "LivingCandle", 210, -60 }, { "Goblin", -210, 60 }, { "Orc", 230, 110 }, { "Vampire", -250, -90 }, { "EvilWizard", 400, 0 } } },
+        { "caves", "acid", { { "Zombie", 230, -110 }, { "Slug", -230, 90 }, { "InfectedArmor", 240, 100 }, { "Amalgamation", -330, -60 }, { "PlaguePriest", 420, 0 } } },
     }
     for i, p in ipairs(PLACES) do
         begin(i); stand(look(p[2])); frame(20)
@@ -92,14 +93,14 @@ function WHAT.places()
         local e = ActiveWave:spawnEnemyOfType("Mushroom", 300, 300, true); e.update = function() end
         ActiveWave:startPlaceEvent(PE.byId(id)); return ActiveWave.place_event
     end
-    event(3, "magma", "lava"); put("Goblin", 230, 90); frame(200); shot("maps/event-magma", 1200, 640)
+    event(3, "magma", "lava"); put("MoltenRock", 230, 90); frame(200); shot("maps/event-magma", 1200, 640)
     event(4, "dark", "room"); put("Goblin", 200, 60); put("LivingCandle", -220, -70); frame(230); shot("maps/event-dark", 1200, 640)
     local c = event(2, "cold", "ice"); frame(40)
     local q = c.fires[1]; stand({ q.x - 150, q.y - 30 }); Player.cold = .6; frame(40); shot("maps/event-cold", 1200, 640)
 end
 
 function WHAT.bosses()
-    for i, b in ipairs({ { "ElderOak", "forest", "roots", 105 }, { "SnowBeast", "ice", "spikes", 62 }, { "DreadSovereign", "lava" }, { "Collector", "room" } }) do
+    for i, b in ipairs({ { "ElderOak", "forest", "roots", 105 }, { "SnowBeast", "ice", "spikes", 62 }, { "FireWizard", "lava" }, { "Collector", "room" }, { "Glutton", "acid", "spew", 70 } }) do
         begin(i, 3); stand(look(b[2]))
         for _, list in ipairs({ PhysicalObjects, GameRunner.activeObjects }) do for k = #list, 1, -1 do
             local o = list[k]
@@ -147,7 +148,7 @@ local share = { 1, 1 }
 local turn = 0
 local function mine() turn = turn + 1; return (turn - 1) % share[2] + 1 == share[1] end
 
-local GROUND = { "forest", "ice", "lava", "room" }
+local GROUND = { "forest", "ice", "lava", "room", "acid" }
 function WHAT.abilities()
     local Utility = require("Utilities/systems/cards/UtilityAbility")
     local LONG = { nuke = 2.8, sentry = 4.5, storm = 4.5, singularity = 4.6, overload = 4.5, decoy = 4.5, rewind = 4.4, cryo = 4.2, dilation = 4.5 }
@@ -195,8 +196,9 @@ function WHAT.moves()
     local function call(k) return function(e) e[k](e) end end
     boss("ElderOak", 1, { { "roots", go = act("roots"), secs = 5 }, { "leaves", go = act("leaves"), secs = 4 }, { "thorns", go = act("thorns"), secs = 4, w = 760, h = 580 }, { "sweep", go = act("sweep"), far = 200, secs = 2.6 } })
     boss("SnowBeast", 2, { { "snowballs", go = act("snowballs"), secs = 3.6 }, { "spikes", go = act("spikes"), secs = 3.6 }, { "leap", go = act("leap"), secs = 3 }, { "roar", go = act("roar"), secs = 3.6 } })
-    boss("DreadSovereign", 3, { { "slam", go = function(e) e.slam_cd, e.slam_cooldown = 0, 0; e:_slam() end, far = 190, secs = 2.6 }, { "bolt-ring", go = call("_barrage"), secs = 2.6, far = 330 }, { "alternating-rings", go = call("_alternate"), secs = 3.4, far = 330 },
-        { "wall", go = call("_wall"), secs = 3, far = 330 }, { "volley", go = call("_volley"), secs = 3, far = 330 }, { "spiral", go = call("_spiral"), secs = 3.4, far = 330 } })
+    boss("FireWizard", 3, { { "slam", go = function(e) e.slam_cd, e.slam_cooldown = 0, 0; e:_slam() end, far = 190, secs = 2.6 }, { "bolt-ring", go = call("_barrage"), secs = 2.6, far = 330 }, { "alternating-rings", go = call("_alternate"), secs = 3.4, far = 330 },
+        { "wall", go = call("_wall"), secs = 3, far = 330 }, { "volley", go = call("_volley"), secs = 3, far = 330 }, { "spiral", go = call("_spiral"), secs = 3.4, far = 330 }, { "pillars", go = call("_pillars"), secs = 3.4, far = 330 } })
+    boss("Glutton", 5, { { "tongue", go = act("tongue"), secs = 4.4, far = 330 }, { "spew", go = act("spew"), secs = 3.6 }, { "flop", go = act("flop"), secs = 3 }, { "inhale", go = act("inhale"), secs = 4, phase = 3 } })
     boss("PaleRevenant", 4, { { "dash-combo", go = call("_beginCombo"), secs = 4 }, { "leap", go = call("_beginLeap"), secs = 3 }, { "phantom-cross", go = call("_beginPhantom"), secs = 4, w = 800, h = 520 }, { "reaper-s-wheel", go = call("_beginReap"), far = 150, secs = 4 } })
     boss("Collector", 4, { { "coin-fan", go = call("_fan"), secs = 3 }, { "snatch", go = call("_beginSnatch"), secs = 2.6 }, { "vault", go = call("_vault"), secs = 4 }, { "bags", go = call("_bags"), secs = 3.6 },
         { "spill", go = call("_spill"), secs = 4 }, { "hoard", go = call("_hoard"), far = 170, secs = 2.6 }, { "blink", go = call("_blink"), secs = 2, w = 900, h = 700 },
@@ -206,9 +208,10 @@ end
 -- What each enemy does to you. It is played through once to see when it first attacks, and
 -- then again, the same, with the camera on.
 function WHAT.attacks()
-    local PLACE = { IceSpirit = 2, LivingCandle = 4, FireSpirit = 3, EvilWizard = 3 }
-    local FAR = { EvilWizard = 210, Zombie = 180, FloatingEye = 190, FireSpirit = 200, IceSpirit = 200, Wisp = 200, Frog = 210, Slug = 190, LivingCandle = 190, PlaguePriest = 180 }
-    local WITH = { Zombie = { "StoneGolem", 130, 70 } }
+    local PLACE = { SmallSlime = 2 }
+    for i, p in ipairs(require("Utilities/systems/maps/Places").DEFS) do for _, k in ipairs(p.roster) do PLACE[k] = i end end
+    local FAR = { EvilWizard = 210, Zombie = 180, FlamingEye = 190, ThornVine = 210, Snake = 210, MoltenRock = 210, FireSpirit = 200, IceSpirit = 200, Wisp = 200, Frog = 210, Slug = 190, LivingCandle = 190, PlaguePriest = 180 }
+    local WITH = { Zombie = { "InfectedArmor", 130, 70 } }
     local ANIMTP = require("ENUMS/ANIMTP")
     for _, kind in ipairs(WaveManager and WaveManager.SPAWNABLE or require("Utilities/systems/waves/WaveManager").SPAWNABLE) do
         local row = require("Objects/Entities/Enemies/Base/EnemyTypes")[kind]
@@ -217,9 +220,11 @@ function WHAT.attacks()
             local function set()
                 clock = 100
                 begin(PLACE[kind] or 1, 9); stand(look(GROUND[PLACE[kind] or 1])); clearing(520, 360)
-                local e = put(kind, FAR[kind] or 150, 10)
+                local e = put(kind, FAR[kind] or 150, 10); if WITH[kind] then e.stats.speed = 0 end          -- stays in the picture
                 if WITH[kind] then local b = put(WITH[kind][1], WITH[kind][2], WITH[kind][3]); b.stats.health = b.stats.max_health * .3 end
                 Player.orbs[1].x = Player.x - 60
+                -- It holds nobody it cannot hurt.
+                GOD_MODE = kind ~= "Snake"; Player.stats.max_health, Player.stats.health = 5000, 5000
                 return e
             end
             local e = set()

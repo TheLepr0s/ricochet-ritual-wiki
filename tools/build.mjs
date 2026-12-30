@@ -28,7 +28,7 @@ const esc = (s) =>
 
 // An id that is stable across rebuilds and safe in a URL fragment, so a link
 // someone shared six months ago still lands on the same row.
-// "DreadSovereign" as "Dread Sovereign".
+// "FireWizard" as "Fire Wizard".
 const spaced = (k) => k.replace(/([a-z])([A-Z])/g, "$1 $2");
 const slug = (s) =>
   String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -188,7 +188,7 @@ const EMPTY = `<div class="empty" id="page-empty" hidden>Nothing matches the cur
 function homePage() {
   const groups = [...new Set(C.NAV.map((n) => n.group))];
   const lineup = D.enemies.filter((e) => !e.x.is_boss).sort((a, b) => a.unlock - b.unlock || a.k.localeCompare(b.k)).slice(0, 12);
-  const body = `    <h2 id="maps">Four places to die in</h2>
+  const body = `    <h2 id="maps">Five worlds to die in</h2>
     ${mapTiles()}
 
     <h2 id="contents">What is in here</h2>
@@ -223,6 +223,31 @@ function mapTiles() {
       ${D.places.map((q) => `<a href="maps.html#place-${slug(q.id)}"><img src="assets/img/maps/${q.id}.png" width="1200" height="640" alt="${esc(placeName(q))}" loading="lazy"><b>${esc(placeName(q))}</b><span>${esc(q.d)}</span></a>`).join("\n      ")}
     </div>`;
 }
+function storyPage() {
+  const para = (s) => s.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("\n    ");
+  const pages = D.story.map((p) => {
+    idx(p.n, "Story", "story.html", slug(p.n), p.god || "", p.riddle || p.d);
+    if (!p.god) return `    <h2 id="${slug(p.n)}">${esc(placeName(p))}</h2>
+    ${para(p.d)}`;
+    const q = D.places.find((x) => x.boss === p.god);
+    return `    <h2 id="${slug(p.n)}">${esc(placeName(p))}</h2>
+    <p><em>"${esc(p.riddle)}"</em></p>
+    <details><summary>What the page says once the <a href="bosses.html#${slug(p.god)}">${esc(spaced(p.god))}</a> of the <a href="maps.html#place-${slug(q.id)}">${esc(placeName(q).replace(/^The /, ""))}</a> is beaten</summary>
+    ${para(p.d)}
+    </details>`;
+  }).join("\n\n");
+  return page({
+    file: "story.html", title: "The story",
+    lead: "What is written in THE BOOK on the main menu. The first four pages are open from the start. The rest are riddles, until the god each one is about has fallen.",
+    toc: D.story.map((p) => ({ id: slug(p.n), label: placeName(p) })),
+    body: `${pages}
+
+    <h2 id="mages">The mages</h2>
+    <p>Every god but the one in the forest keeps mages. When it falls, one of them walks out, says something, and goes home.</p>
+    <h2 id="skull">The Skull knows something</h2>
+    <p>The <a href="skins.html#orb-skull">Skull orb</a> has something to say about every world, and now and then about whoever else is in there with him.</p>`,
+  });
+}
 function mapsPage() {
   const G = D.consts.ground;
   // What each has that the others do not.
@@ -230,14 +255,14 @@ function mapsPage() {
     forest: "Nothing on the ground hurts you here. There are plenty of trees, which stop enemy shots, and your orb.",
     graveyard: "On ice you slide, and the faster you walk the further. The orb slides further too.",
     ruins: `Lava takes ${G.lavaHurt} health every ${G.lavaEvery} seconds you stand in it, and drags at the orb while it rolls. A pillar with a glowing band throws the orb back ${Math.round((G.bounce - 1) * 100)}% faster than it hit.`,
+    caves: `Acid lies about in pools. It slows you to ${share(G.acidPace)} of your pace, and creeps up your robe while you stand in it. After ${G.acidGrace} seconds it takes ${G.acidHurt} health every ${G.acidEvery} seconds until you step out. The enemies here do not mind it.`,
     dungeon: `Spikes come up through every iron grate at once, every ${+G.spikeBeat.toFixed(1)} seconds, for ${G.spikeHurt} damage. Their tips show ${G.spikeWarn} seconds before. Some rooms have a chest: hit it with the orb and it breaks open for at least ${D.consts.chest.least} essence.`,
   };
   const sections = D.places.map((q) => {
     idx(placeName(q), "Maps", "maps.html", `place-${slug(q.id)}`, q.id, q.d);
     const v = D.events.find((x) => x.place === q.id);
     if (v) idx(v.n, "Map event", "maps.html", `event-${slug(v.id)}`, v.id, v.d);
-    const swaps = Object.entries(q.swap || {}).map(([a, b]) => `<a href="bestiary.html#${slug(b)}">${esc(spaced(b))}s</a> come instead of ${esc(spaced(a))}s`);
-    const more = (q.favor || []).map((k) => (q.swap || {})[k] || k).map((k) => `<a href="bestiary.html#${slug(k)}">${esc(spaced(k))}</a>`);
+    const lives = q.roster.map((k) => `<a href="bestiary.html#${slug(k)}">${esc(spaced(k))}</a>`);
     return `    <h2 id="place-${slug(q.id)}">${esc(placeName(q))}</h2>
     <figure><img src="assets/img/maps/${q.id}.png" width="1200" height="640" alt="A fight in ${esc(placeName(q))}" loading="lazy"></figure>
     <p>${esc(q.d)}</p>
@@ -246,8 +271,8 @@ function mapsPage() {
         <tr><td>How to open it</td><td>${esc(q.opens || "Open from the start.")}</td></tr>
         <tr><td>The ground</td><td>${DANGER[q.id]}</td></tr>
         <tr><td>Boss</td><td><a href="bosses.html#${slug(q.boss)}">${esc(spaced(q.boss))}</a></td></tr>
-        <tr><td>Enemies</td><td>${[swaps.join(". "), more.length ? `More often here: ${more.join(", ")}` : swaps.length ? "" : "Everything, equally often"].filter(Boolean).join(". ")}.</td></tr>
-        <tr><td>Event</td><td>${v ? `<a href="#event-${slug(v.id)}">${esc(placeName(v))}</a>` : "None. The forest leaves you alone."}</td></tr>
+        <tr><td>Enemies</td><td>${lives.join(", ")}. They live nowhere else.</td></tr>
+        <tr><td>Event</td><td>${v ? `<a href="#event-${slug(v.id)}">${esc(placeName(v))}</a>` : "None."}</td></tr>
       </tbody>
     </table>${v ? `
     <h3 id="event-${slug(v.id)}">Event: ${esc(placeName(v))}</h3>
@@ -259,15 +284,15 @@ function mapsPage() {
       keeps its own best wave and score. No two runs are laid out the same.
     </p>
     <p>
-      Every map but the forest has one event. It fills a whole wave: the first on wave ${D.consts.eventEvery}, then every
+      Three of the maps have an event. It fills a whole wave: the first on wave ${D.consts.eventEvery}, then every
       ${D.consts.eventEvery}th wave that is not a boss's. An event wave is worth ×${D.events[0].score} score. Lava and spikes hurt
-      walking enemies too, but not bosses or anything that floats.
+      walking enemies too, but not bosses, anything that floats, or whatever was born in it.
     </p>
 
 ${sections}`;
   return page({
     file: "maps.html", title: "Maps",
-    lead: "Four places, each with its own ground, its own boss and its own way of getting you killed.",
+    lead: "Five worlds, each with its own ground, its own enemies, its own god and its own way of getting you killed.",
     toc: D.places.map((q) => ({ id: `place-${slug(q.id)}`, label: placeName(q) })), body,
   });
 }
@@ -480,13 +505,8 @@ function bestiaryPage() {
   const ordinary = D.enemies.filter((e) => !e.x.is_boss).sort((a, b) => (a.unlock ?? 99) - (b.unlock ?? 99) || a.k.localeCompare(b.k));
   const bosses = D.enemies.filter((e) => e.x.is_boss);
 
-  // The maps it is found on: a map can swap one enemy for its own (Places.lua).
-  const swapped = new Set(D.places.flatMap((q) => Object.values(q.swap || {})));
-  const on = (e) => e.x.is_boss ? D.places.filter((q) => q.boss === e.k) : D.places.filter((q) => {
-    const sw = q.swap || {};
-    return swapped.has(e.k) ? Object.values(sw).includes(e.k) : !(e.k in sw);
-  });
-  const everywhere = (e) => on(e).length === D.places.length;
+  // The map it lives on (Places.roster); a Small Slime lives where the Big one does.
+  const on = (e) => D.places.filter((q) => q.boss === e.k || q.roster.includes(e.k) || q.roster.some((k) => ENEMY_BY_KEY[k].x.splits_into === e.k));
 
   function beast(e) {
     const ai = C.AI[e.ai] || { label: "", tone: "common", p: "" };
@@ -498,13 +518,13 @@ function bestiaryPage() {
     if (e.unlock) facts.push(["First seen", `wave ${e.unlock}`]);
     if (e.ess) facts.push(["Essence", `${e.ess[0]} to ${e.ess[1]}`]);
     if (e.cap) facts.push(["At once", `${e.cap} at most`]);
-    facts.push(["Found", everywhere(e) ? "every map" : on(e).map(placeName).join(", ") || "no map yet"]);
+    facts.push(["Found", on(e).map(placeName).join(", ") || "no map yet"]);
     const p = PIC["enemies/" + e.k];
     const extra = C.ENEMY_EXTRA[e.k] ? `<p>${C.ENEMY_EXTRA[e.k]}</p>` : "";
     const wide = p.w > 160;
     return `<div class="beast" id="${slug(e.k)}"${wide ? ' style="grid-template-columns:276px 1fr"' : ""}
         data-hay="${hay(e.k, enemyName(e.k), ai.label, C.ENEMY_NOTE[e.k], "wave " + e.unlock)}"
-        data-boss="${e.x.is_boss ? 1 : 0}" data-everywhere="${everywhere(e) ? 1 : 0}" ${D.places.map((q) => `data-${q.id}="${on(e).includes(q) ? 1 : 0}"`).join(" ")} data-ranged="${e.range >= 200 ? 1 : 0}">
+        data-boss="${e.x.is_boss ? 1 : 0}" ${D.places.map((q) => `data-${q.id}="${on(e).includes(q) ? 1 : 0}"`).join(" ")} data-ranged="${e.range >= 200 ? 1 : 0}">
         <div class="portrait">${sprite("enemies/" + e.k, enemyName(e.k), p.w * 2 <= 160 ? 2 : 1)}</div>
         <div>
           <h3 data-anchor><span>${esc(enemyName(e.k))}</span></h3>
@@ -542,7 +562,6 @@ function bestiaryPage() {
 
   const body = `    ${toolbar("Filter enemies…", [
       { attr: "", set: "where", label: "All", on: true },
-      { attr: "everywhere", set: "where", label: "On every map" },
       ...D.places.map((q) => ({ attr: q.id, set: "where", label: placeName(q) })),
       { attr: "boss", set: "where", label: "Bosses" },
       { attr: "ranged", label: "Ranged" },
@@ -552,12 +571,10 @@ function bestiaryPage() {
       ${ordinary.map(lineupLink).join("\n      ")}
     </div>
 
-    <p>The numbers are for wave 1 on normal; everything gets tougher as the waves go on. In each group they come in the order they start showing up.</p>
+    <p>The numbers are for wave 1 on normal; everything gets tougher as the waves go on. Every enemy lives on one map only, and on each map they are listed in the order they start showing up.</p>
     <div class="rows">
-      <h2 class="group-label" id="everywhere">On every map</h2>
-      ${ordinary.filter(everywhere).map(beast).join("\n      ")}
-      <h2 class="group-label" id="some-maps">Only on some maps</h2>
-      ${ordinary.filter((e) => !everywhere(e)).map(beast).join("\n      ")}
+      ${D.places.map((q) => `<h2 class="group-label" id="in-${slug(q.id)}">${esc(placeName(q))}</h2>
+      ${ordinary.filter((e) => on(e).includes(q)).map(beast).join("\n      ")}`).join("\n      ")}
       <h2 class="group-label" id="bosses">Bosses</h2>
       ${bosses.map(beast).join("\n      ")}
     </div>
@@ -574,8 +591,7 @@ function bestiaryPage() {
     title: "Enemies",
     lead: `${ordinary.length} kinds of enemy and ${bosses.length} bosses, standing here about as big as they are next to each other.`,
     toc: [
-      { id: "everywhere", label: "On every map" },
-      { id: "some-maps", label: "Only on some maps" },
+      ...D.places.map((q) => ({ id: `in-${slug(q.id)}`, label: placeName(q) })),
       { id: "bosses", label: "Bosses" },
       { id: "behaviour", label: "How each kind fights" },
     ],
@@ -1367,7 +1383,7 @@ function wavesPage() {
         <div class="r-desc">
           <div>${esc(c.d)}</div>
           <div class="tot"><b>Answer:</b> ${esc(C.COMP_ANSWER[c.id] || "")}</div>
-          <div class="per">${pool}</div>
+          <div class="per">In the ${esc(placeName(D.places.find((q) => q.id === c.place)).replace(/^The /, ""))}: ${pool}</div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">${pct(c.countMult)}</span></div>
@@ -1713,6 +1729,7 @@ function joinPage() {
 
 const PAGES = {
   "index.html": homePage,
+  "story.html": storyPage,
   "maps.html": mapsPage,
   "skins.html": skinsPage,
   "guide.html": guidePage,

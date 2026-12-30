@@ -29,7 +29,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <nav>
       <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
       <a href="coop.html">Co-op</a>
-      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <div class="nav-group">The world</div><a href="story.html">The story</a>
+      <a href="maps.html">Maps</a>
       <a href="bestiary.html">Enemies</a>
       <a href="bosses.html">Bosses</a>
       <a href="waves.html">Waves</a>
@@ -50,18 +51,19 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <h1>Ricochet Ritual</h1>
       <p>You are a wizard with one orb. Throw it at the horde, pull it back through them, and see how many waves you last.</p>
     </div>
-    <h2 id="maps">Four places to die in</h2>
+    <h2 id="maps">Five worlds to die in</h2>
     <div class="maps">
-      <a href="maps.html#place-forest"><img src="assets/img/maps/forest.png" width="1200" height="640" alt="Mossy Forest" loading="lazy"><b>Mossy Forest</b><span>Old trees, soft ground, and nothing that bites but the horde.</span></a>
-      <a href="maps.html#place-graveyard"><img src="assets/img/maps/graveyard.png" width="1200" height="640" alt="Frozen Graveyard" loading="lazy"><b>Frozen Graveyard</b><span>On ice the orb slides further, and so do you.</span></a>
-      <a href="maps.html#place-ruins"><img src="assets/img/maps/ruins.png" width="1200" height="640" alt="Ember Ruins" loading="lazy"><b>Ember Ruins</b><span>Pillars throw the orb back faster. Lava burns you and slows the orb.</span></a>
-      <a href="maps.html#place-dungeon"><img src="assets/img/maps/dungeon.png" width="1200" height="640" alt="The Dungeon" loading="lazy"><b>The Dungeon</b><span>Crypts and cells. Mind the iron plates on the floor.</span></a>
+      <a href="maps.html#place-forest"><img src="assets/img/maps/forest.png" width="1200" height="640" alt="Mossy Forest" loading="lazy"><b>Mossy Forest</b><span>Our own world. A god has come down into it, looking for you.</span></a>
+      <a href="maps.html#place-graveyard"><img src="assets/img/maps/graveyard.png" width="1200" height="640" alt="Frozen Graveyard" loading="lazy"><b>Frozen Graveyard</b><span>A cold god's world. On ice the orb slides further, and so do you.</span></a>
+      <a href="maps.html#place-ruins"><img src="assets/img/maps/ruins.png" width="1200" height="640" alt="Ember Ruins" loading="lazy"><b>Ember Ruins</b><span>A burning god's world. Pillars throw the orb back faster. Lava burns you and slows the orb.</span></a>
+      <a href="maps.html#place-dungeon"><img src="assets/img/maps/dungeon.png" width="1200" height="640" alt="The Dungeon" loading="lazy"><b>The Dungeon</b><span>A greedy god's world, all crypts and cells. Mind the iron plates on the floor.</span></a>
+      <a href="maps.html#place-caves"><img src="assets/img/maps/caves.png" width="1200" height="640" alt="Infected Caves" loading="lazy"><b>Infected Caves</b><span>A rotting god's world. The acid slows you, and hurts if you stay in it.</span></a>
     </div>
 
     <h2 id="contents">What is in here</h2>
     <div class="contents">
       <section><h3>Playing</h3><dl><dt><a href="guide.html">How to play</a></dt><dd>Controls, how a run goes, hearts, Runes and difficulty.</dd><dt><a href="coop.html">Co-op</a></dt><dd>Up to four wizards: inviting friends, and bringing them back.</dd></dl></section>
-      <section><h3>The world</h3><dl><dt><a href="maps.html">Maps</a></dt><dd>The four places, what is dangerous in each, and their events.</dd><dt><a href="bestiary.html">Enemies</a></dt><dd>Everything that wants you dead.</dd><dt><a href="bosses.html">Bosses</a></dt><dd>Every attack, and how to get out of its way.</dd><dt><a href="waves.html">Waves</a></dt><dd>When enemies show up, wave twists, special waves and elites.</dd></dl></section>
+      <section><h3>The world</h3><dl><dt><a href="story.html">The story</a></dt><dd>The orb, the thief who took it, and the gods who want it back.</dd><dt><a href="maps.html">Maps</a></dt><dd>The five worlds, what is dangerous in each, and their events.</dd><dt><a href="bestiary.html">Enemies</a></dt><dd>Everything that wants you dead.</dd><dt><a href="bosses.html">Bosses</a></dt><dd>Every attack, and how to get out of its way.</dd><dt><a href="waves.html">Waves</a></dt><dd>When enemies show up, wave twists, special waves and elites.</dd></dl></section>
       <section><h3>Your build</h3><dl><dt><a href="cards.html">Cards</a></dt><dd>Every upgrade card in the game.</dd><dt><a href="families.html">Families</a></dt><dd>The twelve families and their traits.</dd><dt><a href="abilities.html">Abilities</a></dt><dd>The one you bring along and cast with F.</dd><dt><a href="builds.html">Shop and curses</a></dt><dd>What essence buys, and what a build is called.</dd></dl></section>
       <section><h3>Extras</h3><dl><dt><a href="skins.html">Skins</a></dt><dd>Every wizard and orb, with pictures and prices.</dd><dt><a href="achievements.html">Achievements</a></dt><dd>All of them, the hidden ones too.</dd><dt><a href="systems.html">The fine print</a></dt><dd>How damage, drops, score and sound are worked out.</dd></dl></section>
     </div>
@@ -90,20 +92,20 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="horde">Who you will meet first</h2>
     <div class="lineup">
+      <a href="bestiary.html#smallslime"><span class="sprite" role="img" aria-label="Small Slime" style="--w:52;--h:43;--n:10;--s:1;background-image:url(assets/img/enemies/SmallSlime.png)"></span>Small Slime</a>
+      <a href="bestiary.html#goblin"><span class="sprite" role="img" aria-label="Goblin" style="--w:70;--h:74;--n:10;--s:1;background-image:url(assets/img/enemies/Goblin.png)"></span>Goblin</a>
+      <a href="bestiary.html#infectedarmor"><span class="sprite" role="img" aria-label="Infected Armor" style="--w:69;--h:101;--n:10;--s:1;background-image:url(assets/img/enemies/InfectedArmor.png)"></span>Infected Armor</a>
+      <a href="bestiary.html#livingarmor"><span class="sprite" role="img" aria-label="Living Armor" style="--w:82;--h:123;--n:10;--s:1;background-image:url(assets/img/enemies/LivingArmor.png)"></span>Living Armor</a>
+      <a href="bestiary.html#mushroom"><span class="sprite" role="img" aria-label="Mushroom" style="--w:83;--h:92;--n:10;--s:1;background-image:url(assets/img/enemies/Mushroom.png)"></span>Mushroom</a>
+      <a href="bestiary.html#snowman"><span class="sprite" role="img" aria-label="Snowman" style="--w:93;--h:103;--n:10;--s:1;background-image:url(assets/img/enemies/Snowman.png)"></span>Snowman</a>
+      <a href="bestiary.html#firespirit"><span class="sprite" role="img" aria-label="Fire Spirit" style="--w:51;--h:64;--n:8;--s:1;background-image:url(assets/img/enemies/FireSpirit.png)"></span>Fire Spirit</a>
       <a href="bestiary.html#icespirit"><span class="sprite" role="img" aria-label="Ice Spirit" style="--w:78;--h:94;--n:24;--s:1;background-image:url(assets/img/enemies/IceSpirit.png)"></span>Ice Spirit</a>
       <a href="bestiary.html#livingcandle"><span class="sprite" role="img" aria-label="Living Candle" style="--w:88;--h:114;--n:16;--s:1;background-image:url(assets/img/enemies/LivingCandle.png)"></span>Living Candle</a>
-      <a href="bestiary.html#smallslime"><span class="sprite" role="img" aria-label="Small Slime" style="--w:52;--h:43;--n:10;--s:1;background-image:url(assets/img/enemies/SmallSlime.png)"></span>Small Slime</a>
-      <a href="bestiary.html#mushroom"><span class="sprite" role="img" aria-label="Mushroom" style="--w:83;--h:76;--n:10;--s:1;background-image:url(assets/img/enemies/Mushroom.png)"></span>Mushroom</a>
-      <a href="bestiary.html#firespirit"><span class="sprite" role="img" aria-label="Fire Spirit" style="--w:51;--h:64;--n:8;--s:1;background-image:url(assets/img/enemies/FireSpirit.png)"></span>Fire Spirit</a>
+      <a href="bestiary.html#slug"><span class="sprite" role="img" aria-label="Slug" style="--w:83;--h:64;--n:8;--s:1;background-image:url(assets/img/enemies/Slug.png)"></span>Slug</a>
+      <a href="bestiary.html#thornvine"><span class="sprite" role="img" aria-label="Thorn Vine" style="--w:75;--h:82;--n:10;--s:1;background-image:url(assets/img/enemies/ThornVine.png)"></span>Thorn Vine</a>
       <a href="bestiary.html#bomber"><span class="sprite" role="img" aria-label="Bomber" style="--w:54;--h:105;--n:10;--s:1;background-image:url(assets/img/enemies/Bomber.png)"></span>Bomber</a>
-      <a href="bestiary.html#goblin"><span class="sprite" role="img" aria-label="Goblin" style="--w:71;--h:57;--n:10;--s:1;background-image:url(assets/img/enemies/Goblin.png)"></span>Goblin</a>
-      <a href="bestiary.html#vampire"><span class="sprite" role="img" aria-label="Vampire" style="--w:43;--h:83;--n:12;--s:1;background-image:url(assets/img/enemies/Vampire.png)"></span>Vampire</a>
-      <a href="bestiary.html#evilwizard"><span class="sprite" role="img" aria-label="Evil Wizard" style="--w:77;--h:91;--n:10;--s:1;background-image:url(assets/img/enemies/EvilWizard.png)"></span>Evil Wizard</a>
-      <a href="bestiary.html#frog"><span class="sprite" role="img" aria-label="Frog" style="--w:64;--h:63;--n:8;--s:1;background-image:url(assets/img/enemies/Frog.png)"></span>Frog</a>
-      <a href="bestiary.html#bigslime"><span class="sprite" role="img" aria-label="Big Slime" style="--w:90;--h:73;--n:10;--s:1;background-image:url(assets/img/enemies/BigSlime.png)"></span>Big Slime</a>
-      <a href="bestiary.html#wisp"><span class="sprite" role="img" aria-label="Wisp" style="--w:67;--h:96;--n:12;--s:1;background-image:url(assets/img/enemies/Wisp.png)"></span>Wisp</a>
     </div>
-    <p><a href="bestiary.html">All 23 enemies and bosses</a></p>
+    <p><a href="bestiary.html">All 32 enemies and bosses</a></p>
     <footer>
       The numbers here are read straight from the game. The heading font is
       <a href="https://yukipixels.itch.io/boldpixels">BoldPixels by YukiPixels</a>

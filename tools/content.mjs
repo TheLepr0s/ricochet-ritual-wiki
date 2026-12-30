@@ -25,7 +25,8 @@ export const SITE = {
 export const NAV = [
   { group: "Playing", file: "guide.html",  label: "How to play", d: "Controls, how a run goes, hearts, Runes and difficulty." },
   { group: "Playing", file: "coop.html",   label: "Co-op", d: "Up to four wizards: inviting friends, and bringing them back." },
-  { group: "The world", file: "maps.html",     label: "Maps", d: "The four places, what is dangerous in each, and their events." },
+  { group: "The world", file: "story.html",    label: "The story", d: "The orb, the thief who took it, and the gods who want it back." },
+  { group: "The world", file: "maps.html",     label: "Maps", d: "The five worlds, what is dangerous in each, and their events." },
   { group: "The world", file: "bestiary.html", label: "Enemies", d: "Everything that wants you dead." },
   { group: "The world", file: "bosses.html",   label: "Bosses", d: "Every attack, and how to get out of its way." },
   { group: "The world", file: "waves.html",    label: "Waves", d: "When enemies show up, wave twists, special waves and elites." },
@@ -41,9 +42,9 @@ export const NAV = [
 // The picture at the top of each page (docs/assets/img/maps).
 export const BANNER = {
   "index.html": "forest", "guide.html": "forest", "coop.html": "event-cold", "maps.html": "graveyard", "bestiary.html": "dungeon",
-  "bosses.html": "boss-DreadSovereign", "waves.html": "event-magma", "cards.html": "ruins", "families.html": "ruins",
+  "bosses.html": "boss-FireWizard", "waves.html": "event-magma", "cards.html": "ruins", "families.html": "ruins",
   "abilities.html": "boss-SnowBeast", "builds.html": "dungeon", "skins.html": "boss-Collector", "achievements.html": "boss-ElderOak",
-  "systems.html": "graveyard", "join.html": "event-cold",
+  "systems.html": "graveyard", "story.html": "boss-ElderOak", "join.html": "event-cold",
 };
 
 /* ── Controls ──────────────────────────────────────────────────────────────
@@ -99,14 +100,14 @@ export const GOOD_TO_KNOW = [
   { h: "Your first run", p: `The first time you play, a short lesson comes before wave one. Hold Enter to skip it. TUTORIAL,
         under PLAY on the main menu, plays it again.` },
   { h: "Use the trees", p: `Shooters only fire when they can see you, and their shots stop at the first tree. They do fly over rocks and
-        stumps. A Floating Eye's beam breaks as soon as something stands between you. On easy and normal there is always room for
+        stumps. A Flaming Eye's beam breaks as soon as something stands between you. On easy and normal there is always room for
         two orbs between any two obstacles; on hard the woods are tight.` },
   { h: "Arrows at the edge", p: `A big arrow points to your orb when it is off the screen, with how far away it is. A red one points to
         the boss. When three or fewer enemies are left, arrows point to them too.` },
   { h: "When you die", p: `The end screen shows what killed you, who hurt you most, which cards did the most damage and your biggest hit.
         <b>See Upgrades</b> shows every card you had. Your build gets a name too, like <i>Frost Juggernaut</i>, and each name
         keeps its own records.` },
-  { h: "Old runs", p: `Your last 60 runs are under MATCH HISTORY on the main menu. Click one to see its end screen again.` },
+  { h: "Old runs", p: `Your last 60 runs are under HISTORY on the main menu. Click one to see its end screen again.` },
 ];
 
 /* ── AI classes ─────────────────────────────────────────────────────────────
@@ -114,6 +115,18 @@ export const GOOD_TO_KNOW = [
    that gets renamed shows up as an unstyled row rather than silently keeping
    the old description. `label` is the friendly name for the badge. */
 export const AI = {
+  SnakeEnemy: {
+    label: "Constrictor", tone: "warn",
+    p: `Slithers at you, coils on the spot and springs along the lane it marks. If it lands on you it winds itself round you: you walk slower and it bites every 0.6 seconds, and <b>it does not let go until you blink</b> or it dies. Step out of the lane, or keep a blink ready.`,
+  },
+  MoltenRockEnemy: {
+    label: "Out of the lava", tone: "warn",
+    p: `Comes up through the nearest lava: the bubbles are the warning. Then it jumps at you, lands, and runs. With no lava about, it walks in like anyone else.`,
+  },
+  GluttonBoss: {
+    label: "Boss", tone: "legendary",
+    p: `A belly with a mouth in it. A tongue that hauls you in, acid that stays where it lands, and a jump. The whole fight is on the bosses page.`,
+  },
   MeleeEnemy: {
     label: "Melee", tone: "common",
     p: `Walks straight at you and swings once in reach. The first swing lands almost at once, so treat its reach as something you never step into. If you stay in reach, the swings after that take their full wind-up.`,
@@ -154,9 +167,9 @@ export const AI = {
     label: "Hazard", tone: "uncommon",
     p: `The floor is its weapon. It leaves small pools of rot behind it as it walks. From 3 to 8.8 m away it also throws a ball of poison every 3.4s at the spot where you stand. The spot is marked while the ball flies, and the ball bursts there into a big pool. Standing in a pool hurts you again and again. The pools stay for a while after the slug is dead.`,
   },
-  FloatingEyeEnemy: {
-    label: "Drain", tone: "epic",
-    p: `It keeps its distance, winds up for a moment, then ties a beam to you that hurts you about once a second and heals it. The beam needs to see you: put a tree or a rock between you and it snaps, and it has to start over.`,
+  FlamingEyeEnemy: {
+    label: "Burning stare", tone: "epic",
+    p: `It keeps its distance, winds up for a moment, then stares, and you burn. It starts small and gets three times as hot in 4 seconds. It needs to see you: put a pillar or a wall between you, or walk out of its 7.6 m, and it starts over from the bottom.`,
   },
   CandleEnemy: {
     label: "Hopper", tone: "uncommon",
@@ -172,9 +185,9 @@ export const AI = {
     p: `Everything he does lands somewhere you were shown first: lobbed snowballs, lanes of ice
         that stay standing, a leap, and a cone of freezing breath that follows you.`,
   },
-  BossEnemy: {
+  FireWizardBoss: {
     label: "Boss", tone: "legendary",
-    p: `Three phases, with a flash as each new one begins. From far away it uses five patterns of bolts in a fixed order, so you can learn the fight.`,
+    p: `Three phases, with a flash as each new one begins. From far away it uses patterns of fire in a fixed order, so you can learn the fight.`,
   },
   RevenantBoss: {
     label: "Boss", tone: "legendary",
@@ -188,6 +201,15 @@ export const AI = {
 
 /* ── One line each on what a type is FOR ────────────────────────────────── */
 export const ENEMY_NOTE = {
+  Snake:      "Slithers up fast, coils and jumps at you. If it lands it wraps itself round you, slows you and keeps biting. Blink to shake it off.",
+  ThornVine:  "The forest's shooter. It creeps along on its roots, and spits one thorn at a time.",
+  Snowman:    "Drags himself up to you, then brings his head and both arms down on you. He only fights up close, so keep walking.",
+  LivingArmor: "A suit of armor with nobody in it, half melted and kept standing by the lava inside. It swings its big sword slowly.",
+  MoltenRock: "Jumps out of the lava at you. Bubbles come up where it is about to. Fast, and it falls apart at a touch.",
+  PapaMoltenRock: "What the little ones call when they are losing. Rocks with lava between them: a lot of health, a very heavy hit, and slow feet.",
+  InfectedArmor: "Whoever wore this armor is gone, and it is full of acid now. Slow, and only dangerous up close, but its spiked club poisons you.",
+  Amalgamation: "Several bodies that became one. It has too many arms and hits with all of them. The heaviest thing in the caves: never let it get close.",
+  Glutton:        "The Infected Caves' boss. A god that never stopped eating. The mouth is on his belly, and so is the tongue.",
   Mushroom:   "The first thing you meet. It walks up to you, leans back and brings its cap down on you. Two hits with a plain orb kill it.",
   Goblin:     "Small, quick and easy to kill. It crouches and its dagger glints just before it stabs, so you can step back.",
   StoneGolem: "Boulders and moss with a lot of health. Its fist hits hard, but you can always outwalk it.",
@@ -202,13 +224,13 @@ export const ENEMY_NOTE = {
   BigSlime:   "Hops at you and throws its weight around. When it dies it comes apart into two Small Slimes, so kill it with some room around you.",
   SmallSlime: "Half of a Big Slime: quicker, weaker and in a hurry. It never comes by itself.",
   Orc:        "Holds up a shield that turns to face you and throws your orb back. Hit him from behind, or hit him very fast. His axe hits hard.",
-  Zombie:     "The blue core in its back heals the most hurt enemies near it. When the arms of light come out, it is healing. Kill it first. There are never more than two at once.",
+  Zombie:     "The blue core in its chest heals the most hurt enemies near it. When the arms of light come out, it is healing. Kill it first. There are never more than two at once.",
   Slug:       "Everything it does poisons you: its bite, the ball it throws, and the slime it leaves behind it. Poison hurts once a second for three seconds. While you have it, your health bar is green.",
-  FloatingEye:"Stays back and drains you with a beam while it stares, healing itself. The beam breaks as soon as a tree is between you.",
+  FlamingEye: "Stays back and stares, and its stare burns. The longer it looks at you, the more it burns. Put something between you and it starts over.",
   PlaguePriest: "While you stand in its ring you heal only half as much. It also throws a cloud that poisons you. The game says HEALING HALVED next to your health bar.",
   ElderOak:       "The Mossy Forest's boss. Slow, and it warns you well ahead, but the ground itself fights for it.",
   SnowBeast:      "The Frozen Graveyard's boss. Every attack is shown first, and each one covers a different shape.",
-  DreadSovereign: "The Ember Ruins' boss. It walks slowly and fights from far away.",
+  FireWizard: "The Ember Ruins' boss. A burning robe with a beard of fire. It walks slowly and fights from far away.",
   PaleRevenant:   "Belongs to no map: it only comes from the F3 developer menu. It is fast and dashes in straight lines.",
   Collector:      "The Dungeon's boss. It takes your three best cards and keeps them until it dies.",
 };
@@ -337,10 +359,27 @@ export const BOSSES = {
     close: `Beating him for the first time opens the Ember Ruins, and gives you the <b>Yeti</b> skin and
             the <b>Snowbeast</b> orb, which are not for sale.`,
   },
-  DreadSovereign: {
+  Glutton: {
+    sub: "The Infected Caves' boss",
+    lead: `The god the others threw their mistakes to. He is slow and he is enormous, and the mouth to watch is the one on his belly.`,
+    moves: [
+      { n: "Tongue", d: `A lane is marked on the ground for 0.8 seconds, and then the tongue goes down it, 12 metres of it. If it
+                        touches you it sticks, and hauls you in. Blink to tear loose. If you do not, he lets go at the mouth, and you
+                        have a moment to walk out before it shuts. He throws it once, twice or three times as the phases go on.` },
+      { n: "Spew", d: `Gobs of acid out of the belly onto marked spots: 4, 6, then 8 of them. Each one leaves a pool where it lands,
+                      so step out towards clean ground.` },
+      { n: "Flop", d: `He jumps, and comes down on a marked circle belly first. From phase two it also splashes gobs all round him,
+                      with gaps between them.` },
+      { n: "Inhale", d: `Phase three. The belly breathes in and drags everyone near towards it, and then it bites. Turn round and walk
+                        away from him the whole time.` },
+    ],
+    close: `Keep a blink for the tongue. The pools he leaves are the real clock of this fight: lead him away from where he has already
+            been. Beating him for the first time opens the last page of <a href="story.html">the book</a>.`,
+  },
+  FireWizard: {
     sub: "The Ember Ruins' boss",
-    lead: `A siege engine. It moves at a walking pace and the whole fight is read from a
-           distance — every attack announces itself long before it lands, and every one of them
+    lead: `A robe of charred cloth that never stops burning, with two embers and a beard of fire in its hood. It moves
+           at a walking pace and the whole fight is read from a distance — every attack announces itself long before it lands, and every one of them
            is survivable by moving.`,
     moves: [
       { n: "Slam", d: `A wide ground telegraph, then a shockwave. The radius and the wind-up are
@@ -365,8 +404,11 @@ export const BOSSES = {
       { n: "Spiral", d: `Phase two onwards. Two arms of bolts wound out over a second and a half.
                          The space between shots widens as they fly, so the way through is a little
                          way out, not up close.` },
+      { n: "Pillars", d: `Fire comes up out of the ground in a line that walks towards you, nine pillars to a line: one line at
+                          first, three from phase two. Every spot is marked 0.75 seconds before it burns, and a step to
+                          the side is enough.` },
     ],
-    close: `The telegraph lengths are the design. At nearly a second of wind-up, the Sovereign is
+    close: `The telegraph lengths are the design. At nearly a second of wind-up, the Fire Wizard is
             asking you to read it.
             The ranged patterns come in a <b>fixed order per phase</b> — ring, wall, volley,
             alternating rings in phase one — so the fight can be learned, and each new phase
@@ -376,7 +418,7 @@ export const BOSSES = {
   },
   PaleRevenant: {
     sub: "No place's boss",
-    lead: `Only the F3 developer menu brings this one. The opposite of the Sovereign: nearly three times the Sovereign's
+    lead: `Only the F3 developer menu brings this one. The opposite of the Fire Wizard: nearly three times the Fire Wizard's
            speed, not one projectile, and every move a commitment you beat by moving rather than
            by standing somewhere clever.`,
     moves: [
@@ -429,7 +471,7 @@ export const BOSSES = {
                             and your <b>[U] upgrade list</b> keeps them, dimmed and chained, marked
                             <em>held by the Collector</em>, until it dies.` },
       { n: "Coin fan", d: `Aimed fans of gold coins — 4, 5 then 6 wide, two or three rounds, each
-                           round shifted half a gap. There is room to stand between two coins. Unlike the Sovereign's patterns these die on
+                           round shifted half a gap. There is room to stand between two coins. Unlike the Fire Wizard's patterns these die on
                            whatever they hit: cover is a real answer here.` },
       { n: "Snatch", d: `A grab lane locked on you, drawn for 0.8s. Still inside it when it closes
                          and you are hit and yanked across the floor to its feet. Measured from the
@@ -451,7 +493,7 @@ export const BOSSES = {
   },
 };
 
-export const BOSS_SHARED = `All four have the same health and damage; what sets them apart is how they fight. A dead boss heals you a lot on
+export const BOSS_SHARED = `All five have the same health and damage; what sets them apart is how they fight. A dead boss heals you a lot on
   the spot and adds one extra card to your next pick. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
   <br><br>
   Only a few enemies come with a boss: there are never more than five alive at once, the boss included. Bosses can hardly be pushed
@@ -491,7 +533,8 @@ export const ABI_NOTE = `<b>The five damaging abilities are measured against eac
 
 /* ── Designed waves ─────────────────────────────────────────────────────── */
 export const COMP_ANSWER = {
-  siege:        "Anything that flanks, pierces or ignores a guard. Four of them is a wave.",
+  siege:        "Kill the Goblins first: they are quick and die to anything. Then go round the shields.",
+  eruption:     "Watch the lava for bubbles and stand well back from it. They die to a single hit, so keep the orb moving.",
   murmuration:  "Close the distance, or swat the shots out of the air.",
   thehunt:      "Footwork. Nothing here can be out-damaged from a standstill.",
   congregation: "Target priority. Kill the Zombies and the Priests first, or the rest will not die.",
@@ -500,7 +543,7 @@ export const COMP_ANSWER = {
 };
 
 export const COMP_NOTE = `<b>Every entry pays for its roster.</b> A wave of nothing but Orcs
-  and Stone Golems at the normal count is not a themed wave, it is a wall — so THE SIEGE runs at a
+  at the normal count is not a themed wave, it is a wall — so THE SIEGE runs at a
   fraction of the usual number with a tighter concurrent cap, while MURMURATION, built from things
   that die to a glance, runs above it. A composition is a different <b>shape</b> of wave, not a
   harder one, and the score multiplier is what it pays you for the trouble.

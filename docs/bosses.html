@@ -29,9 +29,10 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <nav>
       <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
       <a href="coop.html">Co-op</a>
-      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <div class="nav-group">The world</div><a href="story.html">The story</a>
+      <a href="maps.html">Maps</a>
       <a href="bestiary.html">Enemies</a>
-      <a href="bosses.html" aria-current="page">Bosses</a><div class="toc"><a href="#rotation">Who comes where</a><a href="#elderoak">Elder Oak</a><a href="#snowbeast">Snow Beast</a><a href="#dreadsovereign">Dread Sovereign</a><a href="#collector">Collector</a><a href="#palerevenant">Pale Revenant</a></div>
+      <a href="bosses.html" aria-current="page">Bosses</a><div class="toc"><a href="#rotation">Who comes where</a><a href="#elderoak">Elder Oak</a><a href="#snowbeast">Snow Beast</a><a href="#firewizard">Fire Wizard</a><a href="#collector">Collector</a><a href="#glutton">Glutton</a><a href="#palerevenant">Pale Revenant</a></div>
       <a href="waves.html">Waves</a>
       <div class="nav-group">Your build</div><a href="cards.html">Cards</a>
       <a href="families.html">Families</a>
@@ -44,13 +45,13 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
   </aside>
 
   <main>
-    <div class="banner" style="background-image:url(assets/img/maps/boss-DreadSovereign.png)"></div>
+    <div class="banner" style="background-image:url(assets/img/maps/boss-FireWizard.png)"></div>
     <div class="sheet">
     <div class="page-head" id="top">
       <h1>Bosses</h1>
       <p>One for each map, every tenth wave. They are equally strong, and each fights in its own way.</p>
     </div>
-    <div class="note">All four have the same health and damage; what sets them apart is how they fight. A dead boss heals you a lot on
+    <div class="note">All five have the same health and damage; what sets them apart is how they fight. A dead boss heals you a lot on
   the spot and adds one extra card to your next pick. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
   <br><br>
   Only a few enemies come with a boss: there are never more than five alive at once, the boss included. Bosses can hardly be pushed
@@ -66,16 +67,18 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <div class="lineup stone">
       <a href="#elderoak"><span class="sprite" role="img" aria-label="Elder Oak" style="--w:246;--h:218;--n:10;--s:1;background-image:url(assets/img/enemies/ElderOak.png)"></span>Elder Oak</a>
       <a href="#snowbeast"><span class="sprite" role="img" aria-label="Snow Beast" style="--w:207;--h:178;--n:10;--s:1;background-image:url(assets/img/enemies/SnowBeast.png)"></span>Snow Beast</a>
-      <a href="#dreadsovereign"><span class="sprite" role="img" aria-label="Dread Sovereign" style="--w:77;--h:91;--n:10;--s:2;background-image:url(assets/img/enemies/DreadSovereign.png)"></span>Dread Sovereign</a>
+      <a href="#firewizard"><span class="sprite" role="img" aria-label="Fire Wizard" style="--w:142;--h:222;--n:10;--s:1;background-image:url(assets/img/enemies/FireWizard.png)"></span>Fire Wizard</a>
       <a href="#collector"><span class="sprite" role="img" aria-label="Collector" style="--w:46;--h:98;--n:12;--s:2;background-image:url(assets/img/enemies/Collector.png)"></span>Collector</a>
+      <a href="#glutton"><span class="sprite" role="img" aria-label="Glutton" style="--w:167;--h:176;--n:10;--s:1;background-image:url(assets/img/enemies/Glutton.png)"></span>Glutton</a>
     </div>
     <table>
       <thead><tr><th>Map</th><th>Boss</th><th></th></tr></thead>
       <tbody>
         <tr><td>Mossy Forest</td><td><a href="#elderoak">Elder Oak</a></td><td>The Mossy Forest's boss. Slow, and it warns you well ahead, but the ground itself fights for it.</td></tr>
         <tr><td>Frozen Graveyard</td><td><a href="#snowbeast">Snow Beast</a></td><td>The Frozen Graveyard's boss. Every attack is shown first, and each one covers a different shape.</td></tr>
-        <tr><td>Ember Ruins</td><td><a href="#dreadsovereign">Dread Sovereign</a></td><td>The Ember Ruins' boss. It walks slowly and fights from far away.</td></tr>
+        <tr><td>Ember Ruins</td><td><a href="#firewizard">Fire Wizard</a></td><td>The Ember Ruins' boss. A burning robe with a beard of fire. It walks slowly and fights from far away.</td></tr>
         <tr><td>The Dungeon</td><td><a href="#collector">Collector</a></td><td>The Dungeon's boss. It takes your three best cards and keeps them until it dies.</td></tr>
+        <tr><td>Infected Caves</td><td><a href="#glutton">Glutton</a></td><td>The Infected Caves' boss. A god that never stopped eating. The mouth is on his belly, and so is the tongue.</td></tr>
       </tbody>
     </table>
 
@@ -120,38 +123,41 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p>Beating him for the first time opens the Ember Ruins, and gives you the <b>Yeti</b> skin and
             the <b>Snowbeast</b> orb, which are not for sale.</p>
 
-    <h2 id="dreadsovereign">Dread Sovereign</h2>
-    <figure><img src="assets/img/maps/boss-DreadSovereign.png" width="1200" height="640" alt="Dread Sovereign in Ember Ruins" loading="lazy"><figcaption>In <a href="maps.html#place-ruins">Ember Ruins</a></figcaption></figure>
+    <h2 id="firewizard">Fire Wizard</h2>
+    <figure><img src="assets/img/maps/boss-FireWizard.png" width="1200" height="640" alt="Fire Wizard in Ember Ruins" loading="lazy"><figcaption>In <a href="maps.html#place-ruins">Ember Ruins</a></figcaption></figure>
     <h3>The Ember Ruins' boss</h3>
-    <p>A siege engine. It moves at a walking pace and the whole fight is read from a
-           distance — every attack announces itself long before it lands, and every one of them
+    <p>A robe of charred cloth that never stops burning, with two embers and a beard of fire in its hood. It moves
+           at a walking pace and the whole fight is read from a distance — every attack announces itself long before it lands, and every one of them
            is survivable by moving.</p>
     <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>0.8 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
     <div class="moves">
-      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-slam.gif" width="640" height="380" alt="Dread Sovereign: Slam" loading="lazy"><h4>Slam</h4><div>A wide ground telegraph, then a shockwave. The radius and the wind-up are
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-slam.gif" width="640" height="380" alt="Fire Wizard: Slam" loading="lazy"><h4>Slam</h4><div>A wide ground telegraph, then a shockwave. The radius and the wind-up are
                        tuned together against one rule: running must work. From the edge of its
                        own trigger range you can clear the circle on foot, without blink, in its
                        0.9s wind-up.</div></div>
-      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-bolt-ring.gif" width="640" height="380" alt="Dread Sovereign: Bolt ring" loading="lazy"><h4>Bolt ring</h4><div>A full ring of oversized bolts, one aimed at you — 8, 11 then 15 as
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-bolt-ring.gif" width="640" height="380" alt="Fire Wizard: Bolt ring" loading="lazy"><h4>Bolt ring</h4><div>A full ring of oversized bolts, one aimed at you — 8, 11 then 15 as
                             phases fall. Big enough to walk between: a movement puzzle, not a
                             damage check. The bolts fly at 495px/s, fast enough that a ring has to
                             be read rather than strolled through.</div></div>
-      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-alternating-rings.gif" width="640" height="380" alt="Dread Sovereign: Alternating rings" loading="lazy"><h4>Alternating rings</h4><div>Three to five rings in quick succession, each turned half a
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-alternating-rings.gif" width="640" height="380" alt="Fire Wizard: Alternating rings" loading="lazy"><h4>Alternating rings</h4><div>Three to five rings in quick succession, each turned half a
                                     gap from the one before, so the lane you stood in for one ring
                                     is a bolt for the next. You step sideways every ring.</div></div>
-      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-wall.gif" width="640" height="380" alt="Dread Sovereign: Wall" loading="lazy"><h4>Wall</h4><div>A line of bolts fifteen wide, aimed at you, with a two-bolt hole in
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-wall.gif" width="640" height="380" alt="Fire Wizard: Wall" loading="lazy"><h4>Wall</h4><div>A line of bolts fifteen wide, aimed at you, with a two-bolt hole in
                        it. The line and its hole are drawn on the ground first and it fires exactly
                        as drawn. The hole is never where you stand and never further than you can
                        walk before it arrives, even from slam range. Two walls back to back in
                        phase three.</div></div>
-      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-volley.gif" width="640" height="380" alt="Dread Sovereign: Volley" loading="lazy"><h4>Volley</h4><div>A fast stream of five to nine single bolts, each re-aimed at you as it
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-volley.gif" width="640" height="380" alt="Fire Wizard: Volley" loading="lazy"><h4>Volley</h4><div>A fast stream of five to nine single bolts, each re-aimed at you as it
                          fires. Standing still eats every one; a steady sideways walk makes each
                          miss behind you.</div></div>
-      <div class="move"><img class="film" src="assets/gif/move-dreadsovereign-spiral.gif" width="640" height="380" alt="Dread Sovereign: Spiral" loading="lazy"><h4>Spiral</h4><div>Phase two onwards. Two arms of bolts wound out over a second and a half.
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-spiral.gif" width="640" height="380" alt="Fire Wizard: Spiral" loading="lazy"><h4>Spiral</h4><div>Phase two onwards. Two arms of bolts wound out over a second and a half.
                          The space between shots widens as they fly, so the way through is a little
                          way out, not up close.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-pillars.gif" width="640" height="380" alt="Fire Wizard: Pillars" loading="lazy"><h4>Pillars</h4><div>Fire comes up out of the ground in a line that walks towards you, nine pillars to a line: one line at
+                          first, three from phase two. Every spot is marked 0.75 seconds before it burns, and a step to
+                          the side is enough.</div></div>
     </div>
-    <p>The telegraph lengths are the design. At nearly a second of wind-up, the Sovereign is
+    <p>The telegraph lengths are the design. At nearly a second of wind-up, the Fire Wizard is
             asking you to read it.
             The ranged patterns come in a <b>fixed order per phase</b> — ring, wall, volley,
             alternating rings in phase one — so the fight can be learned, and each new phase
@@ -180,7 +186,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
                             and your <b>[U] upgrade list</b> keeps them, dimmed and chained, marked
                             <em>held by the Collector</em>, until it dies.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-collector-coin-fan.gif" width="640" height="380" alt="Collector: Coin fan" loading="lazy"><h4>Coin fan</h4><div>Aimed fans of gold coins — 4, 5 then 6 wide, two or three rounds, each
-                           round shifted half a gap. There is room to stand between two coins. Unlike the Sovereign's patterns these die on
+                           round shifted half a gap. There is room to stand between two coins. Unlike the Fire Wizard's patterns these die on
                            whatever they hit: cover is a real answer here.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-collector-snatch.gif" width="640" height="380" alt="Collector: Snatch" loading="lazy"><h4>Snatch</h4><div>A grab lane locked on you, drawn for 0.8s. Still inside it when it closes
                          and you are hit and yanked across the floor to its feet. Measured from the
@@ -200,9 +206,28 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <p>It keeps its distance and strafes, like a merchant behind a counter: the other bosses
             come to you, so this one makes you do the chasing.</p>
 
+    <h2 id="glutton">Glutton</h2>
+    <figure><img src="assets/img/maps/boss-Glutton.png" width="1200" height="640" alt="Glutton in Infected Caves" loading="lazy"><figcaption>In <a href="maps.html#place-caves">Infected Caves</a></figcaption></figure>
+    <h3>The Infected Caves' boss</h3>
+    <p>The god the others threw their mistakes to. He is slow and he is enormous, and the mouth to watch is the one on his belly.</p>
+    <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>1.1 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>
+    <div class="moves">
+      <div class="move"><img class="film" src="assets/gif/move-glutton-tongue.gif" width="640" height="380" alt="Glutton: Tongue" loading="lazy"><h4>Tongue</h4><div>A lane is marked on the ground for 0.8 seconds, and then the tongue goes down it, 12 metres of it. If it
+                        touches you it sticks, and hauls you in. Blink to tear loose. If you do not, he lets go at the mouth, and you
+                        have a moment to walk out before it shuts. He throws it once, twice or three times as the phases go on.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-glutton-spew.gif" width="640" height="380" alt="Glutton: Spew" loading="lazy"><h4>Spew</h4><div>Gobs of acid out of the belly onto marked spots: 4, 6, then 8 of them. Each one leaves a pool where it lands,
+                      so step out towards clean ground.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-glutton-flop.gif" width="640" height="380" alt="Glutton: Flop" loading="lazy"><h4>Flop</h4><div>He jumps, and comes down on a marked circle belly first. From phase two it also splashes gobs all round him,
+                      with gaps between them.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-glutton-inhale.gif" width="640" height="380" alt="Glutton: Inhale" loading="lazy"><h4>Inhale</h4><div>Phase three. The belly breathes in and drags everyone near towards it, and then it bites. Turn round and walk
+                        away from him the whole time.</div></div>
+    </div>
+    <p>Keep a blink for the tongue. The pools he leaves are the real clock of this fight: lead him away from where he has already
+            been. Beating him for the first time opens the last page of <a href="story.html">the book</a>.</p>
+
     <h2 id="palerevenant">Pale Revenant</h2>
     <h3>No place's boss</h3>
-    <p>Only the F3 developer menu brings this one. The opposite of the Sovereign: nearly three times the Sovereign's
+    <p>Only the F3 developer menu brings this one. The opposite of the Fire Wizard: nearly three times the Fire Wizard's
            speed, not one projectile, and every move a commitment you beat by moving rather than
            by standing somewhere clever.</p>
     <div class="facts"><div><span>Health at first</span><b>2000</b></div><div><span>Damage on touch</span><b>20</b></div><div><span>Speed</span><b>2.4 m/s</b></div><div><span>Essence</span><b>30 to 45</b></div></div>

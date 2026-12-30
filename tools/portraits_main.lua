@@ -6,7 +6,7 @@
 --   tools/pictures.sh     (see README.md)
 --
 -- ── Why this is not just a file copy ─────────────────────────────────────────
--- An enemy can share its art with another one (the Dread Sovereign and the Evil Wizard do):
+-- An enemy can share its art with another one (the Fire Wizard and the Evil Wizard do):
 -- what tells them apart is `hue`, `tint` and `scale` in its row.
 --
 -- So the shader here is the same one, character for character, lifted from
@@ -178,7 +178,7 @@ local function build()
         if walk and walk.sprite then
             local img = assert(imageFromDisk(ROOT .. walk.sprite))
             strip(walk.sprite, "enemies/" .. key, walk.frames or 1, math.floor(img:getWidth() / (walk.frames or 1)), e.hue, e.tint,
-                  key == "Orc" and { "Sprites/Enemy/All/Orc/orc_shield_16.png", walk.xoffset, 0, cols = 16, col = 1 } or nil)     -- his shield is a sheet of its own
+                  key == "Orc" and { "Sprites/Enemy/Maps/Dungeon/Orc/orc_shield_16.png", walk.xoffset, 0, cols = 16, col = 1 } or nil)     -- his shield is a sheet of its own
         else say("!! no walk sheet: " .. key) end
     end
     local P = "Sprites/Pets/"

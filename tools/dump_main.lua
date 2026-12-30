@@ -321,13 +321,14 @@ local function build()
     --
     -- A type whose module is not in this list dumps with ai = nil and the page
     -- shows it with no behaviour at all -- which is what happened to the
-    -- Slug and the Floating Eye for a day. So an unresolved constructor is
+    -- Slug and the Flaming Eye for a day. So an unresolved constructor is
     -- recorded as MISSING below and fails the dump, the same as a renamed local.
     local AI_FILES = {
-        "Base/MeleeEnemy", "Base/RangedEnemy", "All/BomberEnemy", "All/VampireEnemy",
-        "All/FrogEnemy", "All/SplitterEnemy", "All/ShieldEnemy", "All/SupportEnemy",
-        "All/EvilWizardEnemy", "All/SlugEnemy", "All/FloatingEyeEnemy", "Maps/Dungeon/CandleEnemy",
-        "Bosses/BossEnemy", "Bosses/RevenantBoss", "Bosses/CollectorBoss", "Bosses/ElderOakBoss", "Bosses/SnowBeastBoss",
+        "Base/MeleeEnemy", "Base/RangedEnemy", "Maps/Graveyard/BomberEnemy", "Maps/Dungeon/VampireEnemy",
+        "Maps/Forest/FrogEnemy", "Maps/Graveyard/SplitterEnemy", "Maps/Dungeon/ShieldEnemy", "Maps/Caves/SupportEnemy",
+        "Maps/Dungeon/EvilWizardEnemy", "Maps/Caves/SlugEnemy", "Maps/Ruins/FlamingEyeEnemy", "Maps/Dungeon/CandleEnemy",
+        "Maps/Forest/SnakeEnemy", "Maps/Ruins/MoltenRockEnemy",
+        "Bosses/FireWizardBoss", "Bosses/RevenantBoss", "Bosses/CollectorBoss", "Bosses/ElderOakBoss", "Bosses/SnowBeastBoss", "Bosses/GluttonBoss",
         "Base/BaseEnemy",
     }
     local aiName = {}
@@ -430,7 +431,7 @@ local function build()
         for _, k in ipairs(sortedKeys(c.pool)) do
             pool[#pool + 1] = obj("k", k, "w", c.pool[k])
         end
-        comps[#comps + 1] = obj("id", c.id, "n", c.name, "d", c.desc,
+        comps[#comps + 1] = obj("id", c.id, "n", c.name, "d", c.desc, "place", c.place,
                                 "minWave", c.minWave, "pool", pool,
                                 "countMult", c.countMult,
                                 "maxAliveMult", c.maxAliveMult,
@@ -629,15 +630,17 @@ local function build()
     -- ── Places and Runes ─────────────────────────────────────────────────────
     local PlacesMod, places = require("Utilities/systems/maps/Places"), arr({})
     for _, p in ipairs(PlacesMod.DEFS) do
-        local favor = {}
-        for k in pairs(p.favor or {}) do favor[#favor + 1] = k end
-        table.sort(favor)
-        places[#places + 1] = obj("id", p.id, "n", p.name, "d", p.blurb, "opens", p.opensText, "favor", arr(favor),
-                                    "boss", p.boss, "swap", scalarMap(p.swap or {}))
+        places[#places + 1] = obj("id", p.id, "n", p.name, "d", p.blurb, "opens", p.opensText, "roster", arr(p.roster),
+                                    "boss", p.boss)
+        for _, k in ipairs(p.roster) do assert(EnemyTypes[k], k) end
     end
     put(consts, "ground", obj("lavaHurt", need(PlacesMod, "LAVA_HURT", "Places"), "lavaEvery", need(PlacesMod, "LAVA_EVERY", "Places"),
                               "spikeHurt", need(PlacesMod, "SPIKE_HURT", "Places"), "bounce", need(PlacesMod, "BOUNCE", "Places"),
-                              "spikeBeat", PlacesMod.SPIKE_DOWN + PlacesMod.SPIKE_WARN + PlacesMod.SPIKE_UP, "spikeWarn", PlacesMod.SPIKE_WARN))
+                              "spikeBeat", PlacesMod.SPIKE_DOWN + PlacesMod.SPIKE_WARN + PlacesMod.SPIKE_UP, "spikeWarn", PlacesMod.SPIKE_WARN,
+                              "acidPace", PlacesMod.ACID_PACE, "acidGrace", PlacesMod.ACID_GRACE, "acidHurt", PlacesMod.ACID_HURT, "acidEvery", PlacesMod.ACID_EVERY))
+    -- the book on the main menu
+    local story = arr({})
+    for _, p in ipairs(require("Utilities/ui/Book").PAGES) do story[#story + 1] = obj("n", p.title, "d", p.text, "riddle", p.riddle, "god", p.god) end
     -- Each place's own event: its tuning is the capitals on its row.
     local PE, events = require("Utilities/systems/maps/PlaceEvents"), arr({})
     for _, d in ipairs(PE.DEFS) do
@@ -687,7 +690,7 @@ local function build()
                      "abilities", abis, "modifiers", mods, "enemies", ens,
                      "compositions", comps,
                      "difficulties", diffs, "families", fams, "curses", curses,
-                     "consts", consts, "pets", pets, "coop", coop, "places", places, "runes", runes, "events", events, "skins", skins)
+                     "consts", consts, "pets", pets, "coop", coop, "places", places, "story", story, "runes", runes, "events", events, "skins", skins)
 
     local fh = assert(io.open(OUT, "wb"))
     fh:write(enc(root))

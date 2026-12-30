@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achievements · Ricochet Ritual</title>
-<meta name="description" content="All 163, the hidden ones too.">
+<meta name="description" content="All 172, the hidden ones too.">
 <link rel="icon" href="assets/img/family/arcane.png">
 <link rel="stylesheet" href="assets/wiki.css">
 <script>
@@ -29,7 +29,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <nav>
       <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
       <a href="coop.html">Co-op</a>
-      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <div class="nav-group">The world</div><a href="story.html">The story</a>
+      <a href="maps.html">Maps</a>
       <a href="bestiary.html">Enemies</a>
       <a href="bosses.html">Bosses</a>
       <a href="waves.html">Waves</a>
@@ -48,7 +49,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <div class="sheet">
     <div class="page-head" id="top">
       <h1>Achievements</h1>
-      <p>All 163, the hidden ones too.</p>
+      <p>All 172, the hidden ones too.</p>
     </div>
     <div class="toolbar">
       <input class="filter" id="page-filter" type="search" placeholder="Filter achievements…" autocomplete="off" aria-label="Filter this page">
@@ -459,7 +460,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         data-hidden="0" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>Full Bestiary</span></div>
         <div class="r-desc">Kill at least one of every enemy type, bosses aside.</div>
-        <div class="r-meta"><div class="per">18</div><div class="tot">lifetime</div></div>
+        <div class="r-meta"><div class="per">26</div><div class="tot">lifetime</div></div>
       </div>
       <div class="row" id="ach-seeker-chain" style="--stripe:var(--rare)"
         data-hay="ach_seeker_chain chain reaction redirect a single throw through 5 enemies. seekchain"
@@ -770,10 +771,10 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-meta"><div class="per">100</div><div class="tot">single run</div></div>
       </div>
       <div class="row" id="ach-boss-first" style="--stripe:var(--uncommon)"
-        data-hay="ach_boss_first kingslayer kill your first dread sovereign. kills_sovereign"
+        data-hay="ach_boss_first extinguished kill your first fire wizard. kills_sovereign"
         data-hidden="0" data-run="0" data-hard="0">
-        <div class="r-name" data-anchor><span>Kingslayer</span></div>
-        <div class="r-desc">Kill your first Dread Sovereign.</div>
+        <div class="r-name" data-anchor><span>Extinguished</span></div>
+        <div class="r-desc">Kill your first Fire Wizard.</div>
         <div class="r-meta"><div class="tot">lifetime</div></div>
       </div>
       <div class="row" id="ach-boss-5" style="--stripe:var(--uncommon)"
@@ -818,6 +819,13 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-desc">Kill The Collector and take your cards back.</div>
         <div class="r-meta"><div class="tot">lifetime</div></div>
       </div>
+      <div class="row" id="ach-boss-glutton" style="--stripe:var(--uncommon)"
+        data-hay="ach_boss_glutton indigestion kill your first glutton. kills_glutton"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Indigestion</span></div>
+        <div class="r-desc">Kill your first Glutton.</div>
+        <div class="r-meta"><div class="tot">lifetime</div></div>
+      </div>
       <div class="row" id="ach-boss-both" style="--stripe:var(--rare)"
         data-hay="ach_boss_both both crowns kill two bosses in a single run. bossbrace"
         data-hidden="0" data-run="1" data-hard="0">
@@ -844,7 +852,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         data-hidden="0" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>Order of Battle</span></div>
         <div class="r-desc">Clear every kind of special wave.</div>
-        <div class="r-meta"><div class="per">6</div><div class="tot">lifetime</div></div>
+        <div class="r-meta"><div class="per">7</div><div class="tot">lifetime</div></div>
       </div>
       <div class="row" id="ach-siege-clean" style="--stripe:var(--uncommon)"
         data-hay="ach_siege_clean immovable clear a siege without being hit. cleansiege"
@@ -917,11 +925,67 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <div class="r-meta"><div class="per">15</div><div class="tot">lifetime</div></div>
       </div>
       <div class="row" id="ach-kill-siphon" style="--stripe:var(--uncommon)"
-        data-hay="ach_kill_siphon do not blink kill 25 floating eyes. kills_siphon"
+        data-hay="ach_kill_siphon do not blink kill 25 flaming eyes. kills_siphon"
         data-hidden="0" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>Do Not Blink</span></div>
-        <div class="r-desc">Kill 25 floating eyes.</div>
+        <div class="r-desc">Kill 25 flaming eyes.</div>
         <div class="r-meta"><div class="per">25</div><div class="tot">lifetime</div></div>
+      </div>
+      <div class="row" id="ach-kill-snake" style="--stripe:var(--uncommon)"
+        data-hay="ach_kill_snake not a scarf kill 25 snakes. kills_snake"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Not a Scarf</span></div>
+        <div class="r-desc">Kill 25 snakes.</div>
+        <div class="r-meta"><div class="per">25</div><div class="tot">lifetime</div></div>
+      </div>
+      <div class="row" id="ach-kill-vine" style="--stripe:var(--uncommon)"
+        data-hay="ach_kill_vine weed killer kill 25 thorn vines. kills_thornvine"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Weed Killer</span></div>
+        <div class="r-desc">Kill 25 thorn vines.</div>
+        <div class="r-meta"><div class="per">25</div><div class="tot">lifetime</div></div>
+      </div>
+      <div class="row" id="ach-kill-snowman" style="--stripe:var(--uncommon)"
+        data-hay="ach_kill_snowman early thaw kill 40 snowmen. kills_snowman"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Early Thaw</span></div>
+        <div class="r-desc">Kill 40 snowmen.</div>
+        <div class="r-meta"><div class="per">40</div><div class="tot">lifetime</div></div>
+      </div>
+      <div class="row" id="ach-kill-molten" style="--stripe:var(--uncommon)"
+        data-hay="ach_kill_molten back in the pot kill 50 molten rocks. kills_moltenrock"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Back in the Pot</span></div>
+        <div class="r-desc">Kill 50 molten rocks.</div>
+        <div class="r-meta"><div class="per">50</div><div class="tot">lifetime</div></div>
+      </div>
+      <div class="row" id="ach-kill-papa" style="--stripe:var(--uncommon)"
+        data-hay="ach_kill_papa father's day kill 15 papa molten rocks. kills_papamoltenrock"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Father's Day</span></div>
+        <div class="r-desc">Kill 15 Papa Molten Rocks.</div>
+        <div class="r-meta"><div class="per">15</div><div class="tot">lifetime</div></div>
+      </div>
+      <div class="row" id="ach-kill-armor" style="--stripe:var(--uncommon)"
+        data-hay="ach_kill_armor nobody home kill 40 living armors. kills_livingarmor"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Nobody Home</span></div>
+        <div class="r-desc">Kill 40 living armors.</div>
+        <div class="r-meta"><div class="per">40</div><div class="tot">lifetime</div></div>
+      </div>
+      <div class="row" id="ach-kill-infected" style="--stripe:var(--uncommon)"
+        data-hay="ach_kill_infected rust remover kill 40 infected armors. kills_infectedarmor"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Rust Remover</span></div>
+        <div class="r-desc">Kill 40 infected armors.</div>
+        <div class="r-meta"><div class="per">40</div><div class="tot">lifetime</div></div>
+      </div>
+      <div class="row" id="ach-kill-amalgam" style="--stripe:var(--uncommon)"
+        data-hay="ach_kill_amalgam some assembly required kill 15 amalgamations. kills_amalgamation"
+        data-hidden="0" data-run="0" data-hard="0">
+        <div class="r-name" data-anchor><span>Some Assembly Required</span></div>
+        <div class="r-desc">Kill 15 amalgamations.</div>
+        <div class="r-meta"><div class="per">15</div><div class="tot">lifetime</div></div>
       </div>
       <div class="row" id="ach-kill-slug" style="--stripe:var(--uncommon)"
         data-hay="ach_kill_slug pass the salt kill 40 slugs. kills_blightspore"
@@ -935,14 +999,14 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         data-hidden="0" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>Grand Tour</span></div>
         <div class="r-desc">Reach wave 10 in every place.</div>
-        <div class="r-meta"><div class="per">4</div><div class="tot">lifetime</div></div>
+        <div class="r-meta"><div class="per">5</div><div class="tot">lifetime</div></div>
       </div>
       <div class="row" id="ach-bosses-all" style="--stripe:var(--uncommon)"
         data-hay="ach_bosses_all under new management kill the boss of every place. bosskinds"
         data-hidden="0" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>Under New Management</span></div>
         <div class="r-desc">Kill the boss of every place.</div>
-        <div class="r-meta"><div class="per">4</div><div class="tot">lifetime</div></div>
+        <div class="r-meta"><div class="per">5</div><div class="tot">lifetime</div></div>
       </div>
       <div class="row" id="ach-event-first" style="--stripe:var(--uncommon)"
         data-hay="ach_event_first local weather clear a wave with a place's own event on it. eventwaves"
@@ -1075,7 +1139,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         data-hidden="0" data-run="0" data-hard="0">
         <div class="r-name" data-anchor><span>He Never Shuts Up</span></div>
         <div class="r-desc">Hear everything the Skull ball has to say, special days aside.</div>
-        <div class="r-meta"><div class="per">485</div><div class="tot">lifetime</div></div>
+        <div class="r-meta"><div class="per">540</div><div class="tot">lifetime</div></div>
       </div>
       <div class="row" id="ach-skull-secret" style="--stripe:var(--epic)"
         data-hay="ach_skull_secret between you and me have the skull ball tell you a secret. skull_secrets"

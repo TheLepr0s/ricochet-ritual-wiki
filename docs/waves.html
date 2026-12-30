@@ -29,7 +29,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <nav>
       <div class="nav-group">Playing</div><a href="guide.html">How to play</a>
       <a href="coop.html">Co-op</a>
-      <div class="nav-group">The world</div><a href="maps.html">Maps</a>
+      <div class="nav-group">The world</div><a href="story.html">The story</a>
+      <a href="maps.html">Maps</a>
       <a href="bestiary.html">Enemies</a>
       <a href="bosses.html">Bosses</a>
       <a href="waves.html" aria-current="page">Waves</a><div class="toc"><a href="#shape">How a wave works</a><a href="#unlocks">When each enemy appears</a><a href="#modifiers">Wave modifiers</a><a href="#compositions">Special waves</a><a href="#elites">Elites</a><a href="#bossrot">Boss waves</a></div>
@@ -86,17 +87,15 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <table>
       <thead><tr><th>From</th><th>You can meet</th></tr></thead>
       <tbody>
-        <tr><td>Wave 1</td><td><a href="bestiary.html#mushroom">Mushroom</a></td></tr>
-        <tr><td>Wave 2</td><td><a href="bestiary.html#firespirit">Fire Spirit</a></td></tr>
-        <tr><td>Wave 3</td><td><a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#goblin">Goblin</a></td></tr>
-        <tr><td>Wave 4</td><td><a href="bestiary.html#vampire">Vampire</a></td></tr>
-        <tr><td>Wave 5</td><td><a href="bestiary.html#evilwizard">Evil Wizard</a>, <a href="bestiary.html#frog">Frog</a></td></tr>
-        <tr><td>Wave 6</td><td><a href="bestiary.html#bigslime">Big Slime</a>, <a href="bestiary.html#wisp">Wisp</a></td></tr>
-        <tr><td>Wave 7</td><td><a href="bestiary.html#slug">Slug</a>, <a href="bestiary.html#stonegolem">Stone Golem</a></td></tr>
+        <tr><td>Wave 1</td><td><a href="bestiary.html#goblin">Goblin</a>, <a href="bestiary.html#infectedarmor">Infected Armor</a>, <a href="bestiary.html#livingarmor">Living Armor</a>, <a href="bestiary.html#mushroom">Mushroom</a>, <a href="bestiary.html#snowman">Snowman</a></td></tr>
+        <tr><td>Wave 2</td><td><a href="bestiary.html#firespirit">Fire Spirit</a>, <a href="bestiary.html#icespirit">Ice Spirit</a>, <a href="bestiary.html#livingcandle">Living Candle</a>, <a href="bestiary.html#slug">Slug</a>, <a href="bestiary.html#thornvine">Thorn Vine</a></td></tr>
+        <tr><td>Wave 3</td><td><a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#moltenrock">Molten Rock</a>, <a href="bestiary.html#snake">Snake</a></td></tr>
+        <tr><td>Wave 4</td><td><a href="bestiary.html#bigslime">Big Slime</a>, <a href="bestiary.html#vampire">Vampire</a></td></tr>
+        <tr><td>Wave 5</td><td><a href="bestiary.html#evilwizard">Evil Wizard</a>, <a href="bestiary.html#flamingeye">Flaming Eye</a>, <a href="bestiary.html#frog">Frog</a>, <a href="bestiary.html#zombie">Zombie</a></td></tr>
+        <tr><td>Wave 6</td><td><a href="bestiary.html#wisp">Wisp</a></td></tr>
+        <tr><td>Wave 7</td><td><a href="bestiary.html#amalgamation">Amalgamation</a>, <a href="bestiary.html#papamoltenrock">Papa Molten Rock</a>, <a href="bestiary.html#stonegolem">Stone Golem</a></td></tr>
         <tr><td>Wave 8</td><td><a href="bestiary.html#orc">Orc</a></td></tr>
-        <tr><td>Wave 9</td><td><a href="bestiary.html#floatingeye">Floating Eye</a></td></tr>
-        <tr><td>Wave 10</td><td><a href="bestiary.html#zombie">Zombie</a></td></tr>
-        <tr><td>Wave 14</td><td><a href="bestiary.html#plaguepriest">Plague Priest</a></td></tr>
+        <tr><td>Wave 9</td><td><a href="bestiary.html#plaguepriest">Plague Priest</a></td></tr>
       </tbody>
     </table>
 
@@ -127,77 +126,29 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       eligible wave, so they stay an event rather than a rotation.
     </p>
     <div class="rows">
-      <div class="row" id="siege" style="--stripe:var(--epic)"
-        data-hay="siege the siege armour, and plenty of it. few, slow, and very hard to move. orc stonegolem">
-        <div class="r-name" data-anchor><span>THE SIEGE</span></div>
-        <div class="r-desc">
-          <div>Armour, and plenty of it. Few, slow, and very hard to move.</div>
-          <div class="tot"><b>Answer:</b> Anything that flanks, pierces or ignores a guard. Four of them is a wave.</div>
-          <div class="per"><a href="bestiary.html#orc">Orc</a>, <a href="bestiary.html#stonegolem">Stone Golem</a></div>
-        </div>
-        <div class="r-meta">
-          <div class="per">wave size <span class="tot">-60%</span></div>
-          <div class="per">concurrent cap <span class="tot">-45%</span></div>
-          <div class="per">score <span class="tot">+35%</span></div>
-          
-          <div class="dep">from <b>wave 9</b></div>
-        </div>
-      </div>
-      <div class="row" id="murmuration" style="--stripe:var(--epic)"
-        data-hay="murmuration murmuration all of it is airborne, all of it shoots, and none of it will come to you. firespirit wisp">
-        <div class="r-name" data-anchor><span>MURMURATION</span></div>
-        <div class="r-desc">
-          <div>All of it is airborne, all of it shoots, and none of it will come to you.</div>
-          <div class="tot"><b>Answer:</b> Close the distance, or swat the shots out of the air.</div>
-          <div class="per"><a href="bestiary.html#firespirit">Fire Spirit</a>, <a href="bestiary.html#wisp">Wisp</a></div>
-        </div>
-        <div class="r-meta">
-          <div class="per">wave size <span class="tot">+25%</span></div>
-          <div class="per">concurrent cap <span class="tot">+15%</span></div>
-          <div class="per">score <span class="tot">+25%</span></div>
-          
-          <div class="dep">from <b>wave 12</b></div>
-        </div>
-      </div>
       <div class="row" id="thehunt" style="--stripe:var(--epic)"
-        data-hay="thehunt the hunt everything here is faster than you and none of it stops. bigslime frog goblin">
+        data-hay="thehunt the hunt everything here is faster than you and none of it stops. frog snake">
         <div class="r-name" data-anchor><span>THE HUNT</span></div>
         <div class="r-desc">
           <div>Everything here is faster than you and none of it stops.</div>
           <div class="tot"><b>Answer:</b> Footwork. Nothing here can be out-damaged from a standstill.</div>
-          <div class="per"><a href="bestiary.html#bigslime">Big Slime</a>, <a href="bestiary.html#frog">Frog</a>, <a href="bestiary.html#goblin">Goblin</a></div>
+          <div class="per">In the Mossy Forest: <a href="bestiary.html#frog">Frog</a>, <a href="bestiary.html#snake">Snake</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-15%</span></div>
           <div class="per">concurrent cap <span class="tot">0%</span></div>
           <div class="per">score <span class="tot">+30%</span></div>
-          <div class="per">speed <span class="tot">+60%</span></div>
+          <div class="per">speed <span class="tot">+40%</span></div>
           <div class="dep">from <b>wave 6</b></div>
         </div>
       </div>
-      <div class="row" id="congregation" style="--stripe:var(--epic)"
-        data-hay="congregation the congregation they are keeping each other alive. decide what dies first. mushroom plaguepriest vampire zombie">
-        <div class="r-name" data-anchor><span>THE CONGREGATION</span></div>
-        <div class="r-desc">
-          <div>They are keeping each other alive. Decide what dies first.</div>
-          <div class="tot"><b>Answer:</b> Target priority. Kill the Zombies and the Priests first, or the rest will not die.</div>
-          <div class="per"><a href="bestiary.html#mushroom">Mushroom</a>, <a href="bestiary.html#plaguepriest">Plague Priest</a>, <a href="bestiary.html#vampire">Vampire</a>, <a href="bestiary.html#zombie">Zombie</a></div>
-        </div>
-        <div class="r-meta">
-          <div class="per">wave size <span class="tot">-10%</span></div>
-          <div class="per">concurrent cap <span class="tot">0%</span></div>
-          <div class="per">score <span class="tot">+40%</span></div>
-          
-          <div class="dep">from <b>wave 14</b></div>
-        </div>
-      </div>
       <div class="row" id="demolition" style="--stripe:var(--epic)"
-        data-hay="demolition demolition everything on this wave either explodes or divides. mind where you stand. bigslime bomber mushroom">
+        data-hay="demolition demolition everything on this wave either explodes or divides. mind where you stand. bigslime bomber snowman">
         <div class="r-name" data-anchor><span>DEMOLITION</span></div>
         <div class="r-desc">
           <div>Everything on this wave either explodes or divides. Mind where you stand.</div>
           <div class="tot"><b>Answer:</b> Spacing. Everything on the field punishes killing it up close.</div>
-          <div class="per"><a href="bestiary.html#bigslime">Big Slime</a>, <a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#mushroom">Mushroom</a></div>
+          <div class="per">In the Frozen Graveyard: <a href="bestiary.html#bigslime">Big Slime</a>, <a href="bestiary.html#bomber">Bomber</a>, <a href="bestiary.html#snowman">Snowman</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-20%</span></div>
@@ -207,13 +158,61 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
           <div class="dep">from <b>wave 7</b></div>
         </div>
       </div>
+      <div class="row" id="murmuration" style="--stripe:var(--epic)"
+        data-hay="murmuration murmuration all of it is airborne, all of it shoots, and none of it will come to you. icespirit wisp">
+        <div class="r-name" data-anchor><span>MURMURATION</span></div>
+        <div class="r-desc">
+          <div>All of it is airborne, all of it shoots, and none of it will come to you.</div>
+          <div class="tot"><b>Answer:</b> Close the distance, or swat the shots out of the air.</div>
+          <div class="per">In the Frozen Graveyard: <a href="bestiary.html#icespirit">Ice Spirit</a>, <a href="bestiary.html#wisp">Wisp</a></div>
+        </div>
+        <div class="r-meta">
+          <div class="per">wave size <span class="tot">+25%</span></div>
+          <div class="per">concurrent cap <span class="tot">+15%</span></div>
+          <div class="per">score <span class="tot">+25%</span></div>
+          
+          <div class="dep">from <b>wave 12</b></div>
+        </div>
+      </div>
+      <div class="row" id="eruption" style="--stripe:var(--epic)"
+        data-hay="eruption eruption the lava is full of them, and they all want out. moltenrock papamoltenrock">
+        <div class="r-name" data-anchor><span>ERUPTION</span></div>
+        <div class="r-desc">
+          <div>The lava is full of them, and they all want out.</div>
+          <div class="tot"><b>Answer:</b> Watch the lava for bubbles and stand well back from it. They die to a single hit, so keep the orb moving.</div>
+          <div class="per">In the Ember Ruins: <a href="bestiary.html#moltenrock">Molten Rock</a>, <a href="bestiary.html#papamoltenrock">Papa Molten Rock</a></div>
+        </div>
+        <div class="r-meta">
+          <div class="per">wave size <span class="tot">+15%</span></div>
+          <div class="per">concurrent cap <span class="tot">+10%</span></div>
+          <div class="per">score <span class="tot">+30%</span></div>
+          
+          <div class="dep">from <b>wave 8</b></div>
+        </div>
+      </div>
+      <div class="row" id="siege" style="--stripe:var(--epic)"
+        data-hay="siege the siege shields in front, knives behind them. goblin orc">
+        <div class="r-name" data-anchor><span>THE SIEGE</span></div>
+        <div class="r-desc">
+          <div>Shields in front, knives behind them.</div>
+          <div class="tot"><b>Answer:</b> Kill the Goblins first: they are quick and die to anything. Then go round the shields.</div>
+          <div class="per">In the Dungeon: <a href="bestiary.html#goblin">Goblin</a>, <a href="bestiary.html#orc">Orc</a></div>
+        </div>
+        <div class="r-meta">
+          <div class="per">wave size <span class="tot">-35%</span></div>
+          <div class="per">concurrent cap <span class="tot">-25%</span></div>
+          <div class="per">score <span class="tot">+35%</span></div>
+          
+          <div class="dep">from <b>wave 9</b></div>
+        </div>
+      </div>
       <div class="row" id="coven" style="--stripe:var(--epic)"
         data-hay="coven the coven nothing but casters. every one of them is reaching for your feet. evilwizard">
         <div class="r-name" data-anchor><span>THE COVEN</span></div>
         <div class="r-desc">
           <div>Nothing but casters. Every one of them is reaching for your feet.</div>
           <div class="tot"><b>Answer:</b> Do not get chained. Every one of them is a root somewhere on the map.</div>
-          <div class="per"><a href="bestiary.html#evilwizard">Evil Wizard</a></div>
+          <div class="per">In the Dungeon: <a href="bestiary.html#evilwizard">Evil Wizard</a></div>
         </div>
         <div class="r-meta">
           <div class="per">wave size <span class="tot">-55%</span></div>
@@ -223,9 +222,25 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
           <div class="dep">from <b>wave 13</b></div>
         </div>
       </div>
+      <div class="row" id="congregation" style="--stripe:var(--epic)"
+        data-hay="congregation the congregation they are keeping each other alive. decide what dies first. infectedarmor plaguepriest zombie">
+        <div class="r-name" data-anchor><span>THE CONGREGATION</span></div>
+        <div class="r-desc">
+          <div>They are keeping each other alive. Decide what dies first.</div>
+          <div class="tot"><b>Answer:</b> Target priority. Kill the Zombies and the Priests first, or the rest will not die.</div>
+          <div class="per">In the Infected Caves: <a href="bestiary.html#infectedarmor">Infected Armor</a>, <a href="bestiary.html#plaguepriest">Plague Priest</a>, <a href="bestiary.html#zombie">Zombie</a></div>
+        </div>
+        <div class="r-meta">
+          <div class="per">wave size <span class="tot">-10%</span></div>
+          <div class="per">concurrent cap <span class="tot">0%</span></div>
+          <div class="per">score <span class="tot">+40%</span></div>
+          
+          <div class="dep">from <b>wave 10</b></div>
+        </div>
+      </div>
     </div>
     <div class="note"><b>Every entry pays for its roster.</b> A wave of nothing but Orcs
-  and Stone Golems at the normal count is not a themed wave, it is a wall — so THE SIEGE runs at a
+  at the normal count is not a themed wave, it is a wall — so THE SIEGE runs at a
   fraction of the usual number with a tighter concurrent cap, while MURMURATION, built from things
   that die to a glance, runs above it. A composition is a different <b>shape</b> of wave, not a
   harder one, and the score multiplier is what it pays you for the trouble.
@@ -257,7 +272,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="bossrot">Boss waves</h2>
     <p>
-      Every tenth wave, and always the place's own: <b>Mossy Forest</b> has the <a href="bosses.html#elderoak">Elder Oak</a>, <b>Frozen Graveyard</b> has the <a href="bosses.html#snowbeast">Snow Beast</a>, <b>Ember Ruins</b> has the <a href="bosses.html#dreadsovereign">Dread Sovereign</a>, <b>The Dungeon</b> has the <a href="bosses.html#collector">Collector</a>.
+      Every tenth wave, and always the place's own: <b>Mossy Forest</b> has the <a href="bosses.html#elderoak">Elder Oak</a>, <b>Frozen Graveyard</b> has the <a href="bosses.html#snowbeast">Snow Beast</a>, <b>Ember Ruins</b> has the <a href="bosses.html#firewizard">Fire Wizard</a>, <b>The Dungeon</b> has the <a href="bosses.html#collector">Collector</a>, <b>Infected Caves</b> has the <a href="bosses.html#glutton">Glutton</a>.
     </p>
     <div class="empty" id="page-empty" hidden>Nothing matches the current filters.</div>
     <footer>
