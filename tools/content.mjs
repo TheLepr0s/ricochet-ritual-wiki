@@ -177,8 +177,8 @@ export const AI = {
   },
   BomberEnemy: {
     label: "Bomber", tone: "warn",
-    p: `No attack at all: it sprints at you and detonates on contact, after a 0.45s flashing
-        warning. Its health is deliberately low enough that a base-damage orb one-shots it, so
+    p: `No attack at all: it sprints at you, lights its fuse 1.8 m away, and goes off after a 0.45s
+        flashing warning. The blast reaches 2.7 m. Its health is deliberately low enough that a base-damage orb one-shots it, so
         popping it early is always a clean single hit. Frozen or stunned, even a lit fuse stops.`,
   },
   VampireEnemy: {
@@ -348,16 +348,16 @@ export const CARD_NOTE = {
   Overflow:      "Only half of any overheal becomes shield. Shields hold at most 30 (Guardian's Steadfast boost adds 15) and never drain — see Staying alive on How to play.",
   IronSkin:      "On top of the 2s everyone gets after a hit, up to three stacks.",
   SafeHands:     "0.6s of invulnerability on every catch, without having to be hit for it.",
-  GoatCompanion: "Its numbers above are read from the game. It rams whatever comes near you — always whatever is closest to you, switching mid-charge if something else gets nearer — and shoves the target hard, straight away from you; everything beside it is shoved the same way by the same share it takes of the damage. Between rams it never stands still, ambling from spot to spot around you and trotting to catch up if you outrun it. It has no daze of its own: Concussion adds one, and the shove plays under the daze rather than after it. It walks round trees, not through them.",
+  GoatCompanion: "Its numbers above are read from the game. It rams whatever comes near you — always whatever is closest to you, switching mid-charge if something else gets nearer — and shoves the target hard, straight away from you; everything beside it is shoved the same way by the same share it takes of the damage. Between rams it walks beside you, and stands when you stand. It has no daze of its own: Concussion adds one, and the shove plays under the daze rather than after it. It walks round trees, not through them.",
   AngelCompanion: "Its numbers above are read from the game. It keeps to your right shoulder, goes round with you as you turn, and throws its halo at the nearest enemy without one; another lights up over its head. A haloed enemy hits you softer, its shots included. In all it is worth as much as the Demon: the Demon makes everything you do hit harder, the Angel strikes by itself and softens what hits you.",
   AngelPass:     "The nearest three without a halo, and each of them is struck as its halo lands, so a crowd of the nearly dead can go down one after another.",
   GoatDamage:    "+7 is a wave-1 figure and rides the wave like the ram itself. Each stack also gives 20% more rams, down to a 0.4s floor between them.",
   GoatDaze:      "The goat's only daze. Everything a ram reaches is dazed, the target and the splash, 0.5s a stack up to 1.5s; bosses stay capped at 0.2s. A dazed enemy takes 15% more damage for as long as the daze lasts.",
   Boomerang:     "The return cannot be cancelled, and a throw that has not come home sets off again by itself. The return counts as a recall — Static Charge lets go when it starts, Tether and Gravity Snap work on the way, Volatile Core goes off on its first hit — but it does not spend the recall cooldown.",
-  RaiseDead:     "A risen enemy with nothing to fight within 6.4 m walks back to you rather than standing where it rose.",
+  RaiseDead:     "A risen enemy fights the way it did alive: a Slug lobs its ball and leaves pools, a Fire Spirit shoots, an Evil Wizard sends its hands, a Bonecaller raises more, a Witchdoctor heals you. None of it can hurt you. With nothing to fight near it, it walks back to you.",
   WreckingBall:  "The 20% slow applies to the throw and the recall alike (a recall tops out at 6.1 m/s instead of 7.6).",
   Shatter:       "A freeze is not the rare state it sounds: Freezing Shot re-freezes on every second hit, so a body you keep hitting stays frozen.",
-  Bowling:       "What a thrown body strikes takes the full hit, and the thrown body hurts itself once: the hit again, off scenery or off another enemy.",
+  Bowling:       "The orb shoves twice as hard with it. What a thrown body strikes takes the full hit, and the thrown body hurts itself once: the hit again, off scenery or off another enemy.",
   DeathNova:     "18 is a wave-1 figure: it grows with the waves like enemy health, as the companions and abilities do.",
   VolatileCore:  "20 is a wave-1 figure that grows with the waves. It goes off on the first enemy the returning orb hits, once a recall; a recall that hits nothing does nothing. A Boomerang return sets it off too.",
   StaticCharge:  "A recall spends only the charges it actually fires — one per enemy within 6.4 m of the orb — and keeps the rest.",

@@ -572,11 +572,10 @@ local function build()
     -- need(), so a rename breaks the dump rather than blanking a number.
     local PET_FILES = {
         { "OwlCompanion",   "Owl",   { "BOSS_STUN" } },
-        { "SpiderCompanion", "Spider", { "CHASE", "SPEED", "BOSS_SLOW" } },
+        { "SpiderCompanion", "Spider", { "CHASE", "BOSS_SLOW" } },
         { "DemonCompanion", "Demon", { "CHASE_RANGE", "CLEAVE_RADIUS", "CLEAVE_MULT" } },
         { "AngelCompanion", "Angel", {} },
-        { "GoatCompanion",  "Goat",  { "GUARD", "SPLASH", "SPLASH_MULT", "DASH_SPEED", "TROT_SPEED",
-                                       "WANDER_SPEED", "WANDER_MIN", "WANDER_MAX" } },
+        { "GoatCompanion",  "Goat",  { "GUARD", "SPLASH", "SPLASH_MULT", "DASH_SPEED" } },
     }
     local ANIM = "Utilities/core/Animation"
     local realAnim = cache[ANIM]
