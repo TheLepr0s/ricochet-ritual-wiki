@@ -1,5 +1,5 @@
 {
-  "enemies/Amalgamation": { "w": 159, "h": 189, "n": 10 },
+  "enemies/Amalgamation": { "w": 173, "h": 157, "n": 10 },
   "enemies/BigSlime": { "w": 90, "h": 73, "n": 10 },
   "enemies/Bomber": { "w": 54, "h": 105, "n": 10 },
   "enemies/Collector": { "w": 46, "h": 98, "n": 12 },
@@ -28,7 +28,7 @@
   "enemies/Snowman": { "w": 93, "h": 103, "n": 10 },
   "enemies/StoneGolem": { "w": 125, "h": 103, "n": 10 },
   "enemies/ThornVine": { "w": 75, "h": 82, "n": 10 },
-  "enemies/Vampire": { "w": 103, "h": 128, "n": 12 },
+  "enemies/Vampire": { "w": 109, "h": 132, "n": 12 },
   "enemies/Wisp": { "w": 67, "h": 96, "n": 12 },
   "enemies/Zombie": { "w": 77, "h": 107, "n": 10 },
   "pets/OwlCompanion": { "w": 59, "h": 64, "n": 4 },
