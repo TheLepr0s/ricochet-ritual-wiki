@@ -182,6 +182,9 @@ end
 -- Every attack of every boss, the wizard standing off to the left of it.
 function WHAT.moves()
     local function boss(kind, place, moves)
+        if kind ~= "PaleRevenant" then
+            moves[#moves + 1] = { "the-end", go = function(e) e.stats.health = 1; e:takeDamageRaw(40, "big", "Orb") end, secs = ({ Glutton = 4.6, ElderOak = 3.6, SnowBeast = 2.4 })[kind] or 3, far = 130, w = 760, h = 520 }
+        end
         for _, m in ipairs(moves) do if mine() then
             begin(place, 3); stand(look(GROUND[place])); clearing(700, 460)
             local far = m.far or 270
@@ -212,7 +215,7 @@ end
 function WHAT.attacks()
     local PLACE = { SmallSlime = 2 }
     for i, p in ipairs(require("Utilities/systems/maps/Places").DEFS) do for _, k in ipairs(p.roster) do PLACE[k] = i end end
-    local FAR = { EvilWizard = 210, Zombie = 180, FlamingEye = 190, ThornVine = 210, Snake = 210, MoltenRock = 210, FireSpirit = 200, IceSpirit = 200, Wisp = 200, Frog = 210, Slug = 190, LivingCandle = 190, PlaguePriest = 180 }
+    local FAR = { EvilWizard = 210, Zombie = 180, FlamingEye = 190, ThornVine = 210, Snake = 210, MoltenRock = 210, FireSpirit = 200, IceSpirit = 200, Wisp = 200, Frog = 210, Slug = 190, Amalgamation = 215, LivingCandle = 190, PlaguePriest = 180 }
     local WITH = { Zombie = { "InfectedArmor", 130, 70 } }
     local ANIMTP = require("ENUMS/ANIMTP")
     for _, kind in ipairs(WaveManager and WaveManager.SPAWNABLE or require("Utilities/systems/waves/WaveManager").SPAWNABLE) do
@@ -224,6 +227,8 @@ function WHAT.attacks()
                 begin(PLACE[kind] or 1, 9); stand(look(GROUND[PLACE[kind] or 1])); clearing(520, 360)
                 local e = put(kind, FAR[kind] or 150, 10); if WITH[kind] then e.stats.speed = 0 end          -- stays in the picture
                 if WITH[kind] then local b = put(WITH[kind][1], WITH[kind][2], WITH[kind][3]); b.stats.health = b.stats.max_health * .3 end
+                -- its ribs first, seldom as that is, and then the claw
+                if kind == "Amalgamation" then e.burst_cd, e.stats.speed = .4, 70 end
                 Player.orbs[1].x = Player.x - 60
                 -- It holds nobody it cannot hurt.
                 GOD_MODE = kind ~= "Snake" and kind ~= "Vampire"; Player.stats.max_health, Player.stats.health = 5000, 5000
@@ -239,7 +244,7 @@ function WHAT.attacks()
             e = set()
             local skip = math.max(0, (at or 60) - 42)
             for _ = 1, skip do tick(); draw() end
-            film("attack-" .. kind:lower(), 3.4, 480, 280, nil, 60, 0)
+            film("attack-" .. kind:lower(), kind == "Amalgamation" and 5 or 3.4, 480, 280, nil, 60, 0)
         end
     end
 end

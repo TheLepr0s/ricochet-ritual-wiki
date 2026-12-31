@@ -141,7 +141,7 @@ export const AI = {
   },
   VampireEnemy: {
     label: "Vampire", tone: "epic",
-    p: `Its bite hurts you and <b>it does not let go</b>: for a second it backs away with you in its teeth and drinks, and every pull heals it a little. Kill it during the bite and you are free at once. After any hold ends, nothing can hold you again for 3s.`,
+    p: `Its bite hurts you and <b>it does not let go</b>: for a second it wraps its arms round you, backs away with you in its teeth and drinks, and every pull heals it a little. Kill it during the bite and you are free at once. After any hold ends, nothing can hold you again for 3s.`,
   },
   EvilWizardEnemy: {
     label: "Caster", tone: "legendary",
@@ -161,11 +161,15 @@ export const AI = {
   },
   ZombieEnemy: {
     label: "Mender", tone: "uncommon",
-    p: `Walks up to you and claws at you. But when something near it is hurt, it stops every few seconds, bends over backwards into an arch, and its ribs swing open and let small blue motes out of its chest. They fly to the most wounded and give each a little health. After 2.6 seconds it gets up and comes at you again. <b>A hit while it stands like that ends it.</b>`,
+    p: `It knows it is soft. While an Infected Armor or an Amalgamation is near, it stays behind it, on the far side from you, and comes no faster than its cover does. With no one to hide behind, or when you get round to it, it walks up to you and claws at you. When something near it is hurt, it stops every few seconds, bends over backwards into an arch, and its ribs swing open and let small blue motes out of its chest. They fly to the most wounded and give each a little health. After 2.6 seconds it gets up and comes at you again. <b>A hit while it stands like that ends it.</b>`,
   },
   PlaguePriestEnemy: {
     label: "Plague", tone: "uncommon",
     p: `It never comes close. It stays at middle distance and halves your healing while you stand in its ring, and every few seconds it stops and shoots three gobs of acid at you, one after another. Trees and walls stop them, and a steady walk sideways makes them miss.`,
+  },
+  AmalgamationEnemy: {
+    label: "Heavy", tone: "legendary",
+    p: `Crawls at you and brings its claw down in front of it. Once in a long while, when you are between 3.4 and 10.8 m away and nothing stands between you, it stops and tears its own chest open. A red line shows where, and most of a second later a spine shoots out along it, straight and very fast. Step off the line, or put rock between you.`,
   },
   SlugEnemy: {
     label: "Hazard", tone: "uncommon",
@@ -210,9 +214,9 @@ export const ENEMY_NOTE = {
   Snowman:    "Drags himself up to you, then brings his head and both arms down on you. He only fights up close, so keep walking.",
   LivingArmor: "A suit of armor with nobody in it, half melted and kept standing by the lava inside. It winds up behind itself and sweeps its sword right across the front of it.",
   MoltenRock: "Jumps out of the lava at you. Bubbles come up where it is about to. Fast, and it falls apart at a touch.",
-  PapaMoltenRock: "What the little ones call when they are losing. Rocks with lava between them. It rears up on its hind legs and drops both fists, and the ground splits: a lot of health, a very heavy hit, and slow feet.",
-  InfectedArmor: "Whoever wore this armor is gone, and it is full of acid now. Slow, and only dangerous up close, but its spiked club poisons you.",
-  Amalgamation: "Several bodies that became one. It has too many arms and hits with all of them. The heaviest thing in the caves: never let it get close. An elite one swings slower.",
+  PapaMoltenRock: "What the little ones call when they are losing. Slabs of rock with lava between them and a small volcano on its back. It rears up on its hind legs and drops both fists, and the ground splits: a lot of health, a very heavy hit, and slow feet.",
+  InfectedArmor: "Whoever wore this armor is gone, and it is full of acid now. Slow, and only dangerous up close: it swings its spiked club right round with both hands and brings it down, and what is on it poisons you. Then it needs a second to lift it again.",
+  Amalgamation: "A dozen bodies that became one, and it did not stop when it was done. It walks on five legs that were never its own, with more eyes than anyone has counted, and it is full of acid that runs out of all of it. The heaviest thing in the caves: never let it get close. An elite one swings slower. Very rarely, from a distance, it tears its chest open and shoots a spine at you: a red line shows where.",
   Glutton:        "The Infected Caves' boss. A god that never stopped eating, with a crown, a halo and tentacles of its own infection. The mouth is on his belly, and so is the tongue.",
   Mushroom:   "The first thing you meet. It walks up to you, leans back and brings its cap down on you. Two hits with a plain orb kill it.",
   Goblin:     "Small, quick and easy to kill. It crouches and its dagger glints just before it stabs, so you can step back.",
@@ -228,8 +232,8 @@ export const ENEMY_NOTE = {
   BigSlime:   "Hops at you and throws its weight around. When it dies it comes apart into two Small Slimes, so kill it with some room around you.",
   SmallSlime: "Half of a Big Slime: quicker, weaker and in a hurry. It never comes by itself.",
   Orc:        "Holds up a shield that turns to face you and throws your orb back. Hit him from behind, or hit him very fast. His axe hits hard.",
-  Zombie:     "Claws at you, and now and then bends over backwards, opens its ribs and sends blue motes out of its chest to mend whoever is hurt near it. Hit it then. There are never more than two at once.",
-  Slug:       "It never bites. It keeps its distance and throws balls of poison at you, and leaves a trail of slime behind it that poisons you too. Poison hurts once a second for three seconds. While you have it, your health bar is green.",
+  Zombie:     "Hides behind Infected Armors and Amalgamations and comes on slowly with them. Alone, it claws at you. Now and then it bends over backwards, opens its ribs and sends blue motes out of its chest to mend whoever is hurt near it. Hit it then. There are never more than two at once.",
+  Slug:       "It never bites. It keeps its distance and throws balls of poison at you, and leaves a trail of slime behind it that poisons you too. Poison hurts once a second for three seconds. While you have it, your health bar is purple.",
   FlamingEye: "Stays back and stares, and its stare burns. The longer it looks at you, the more it burns. Put something between you and it starts over.",
   PlaguePriest: "While you stand in its ring you heal only half as much. It also shoots acid at you, three gobs one after another, and they poison. The game says HEALING HALVED next to your health bar.",
   ElderOak:       "The Mossy Forest's boss. Slow, and it warns you well ahead, but the ground itself fights for it.",
@@ -347,6 +351,7 @@ export const BOSSES = {
                        phase two.` },
       { n: "Sweep", d: `Stand too close and a long arm comes right across the front of it, and throws
                         you back.` },
+      { n: "The end", d: `It sinks into the ground, and what is left is a bush with its dead face in it. Anyone standing there is pushed out of the way, and from then on it blocks the way like any other tree.` },
     ],
     close: `Beating it for the first time opens the Frozen Graveyard.`,
   },
@@ -370,6 +375,7 @@ export const BOSSES = {
       { n: "Roar", d: `Phase two onwards. A cone of freezing breath that turns after you while he walks
                        slowly behind it. Stay in it for two thirds of a second and you freeze solid for
                        a moment.` },
+      { n: "The end", d: `It throws its hands up and runs for its life on all fours.` },
     ],
     close: `Beating him for the first time opens the Ember Ruins, and gives you the <b>Yeti</b> skin and
             the <b>Snowbeast</b> orb, which are not for sale.`,
@@ -392,6 +398,7 @@ export const BOSSES = {
                       with gaps between them.` },
       { n: "Inhale", d: `Phase three. The belly breathes in and drags everyone near towards it, and then it bites. Turn round and walk
                         away from him the whole time.` },
+      { n: "The end", d: `It swells for three seconds, its skin splits, and it bursts into acid. That acid hurts nobody.` },
     ],
     close: `Keep a blink for the tongue. The pools he leaves are the real clock of this fight: lead him away from where he has already
             been. Beating him for the first time opens the last page of <a href="story.html">the book</a>.`,
@@ -429,6 +436,7 @@ export const BOSSES = {
       { n: "Pillars", d: `Fire comes up out of the ground in a line that walks towards you, nine pillars to a line: one line at
                           first, three from phase two. Every spot is marked at least 1.1 seconds before it burns, and a step to
                           the side is enough.` },
+      { n: "The end", d: `His own fire climbs him, until there is only fire, and then not even that.` },
     ],
     close: `The telegraph lengths are the design. At a second or so of warning for every attack, the Fire Wizard is
             asking you to read it.
@@ -509,6 +517,7 @@ export const BOSSES = {
       { n: "Blink", d: `It steps away to somewhere at range and clear of scenery, and the next
                         attack follows quickly. It also blinks out if it is stuck against
                         something.` },
+      { n: "The end", d: `He goes off in a cloud of smoke. His hat comes down after him.` },
     ],
     close: `It keeps its distance and strafes, like a merchant behind a counter: the other bosses
             come to you, so this one makes you do the chasing.`,
@@ -516,7 +525,8 @@ export const BOSSES = {
 };
 
 export const BOSS_SHARED = `All five have the same health and damage; what sets them apart is how they fight. A dead boss heals you a lot on
-  the spot and adds one extra card to your next pick. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
+  the spot and adds one extra card to your next pick. Each one goes in its own way, and the wave ends when it has gone. It leaves a <a href="guide.html#portals">portal</a>
+  to the next map, and the first time also its <a href="guide.html#relics">relic</a>. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
   <br><br>
   Only a few enemies come with a boss: there are never more than five alive at once, the boss included. Bosses can hardly be pushed
   around, but they are slow enough that you can always outrun them.
@@ -731,7 +741,7 @@ export const COOP = {
     <b>Copy invite link</b>. Paste the link to your friends: clicking it opens the game and
     drops them into your lobby, or they can copy it and press <b>Join from link</b> on the same
     screen, which reads it off the clipboard. Each player picks their own colour from the
-    palette on their seat and their starting family with the arrows; the host picks the
+    palette on their seat, or a skin they have bought under <b>Skins</b>, and their starting family with the arrows; the host picks the
     difficulty and presses <b>Start run</b>. A host still alone in the lobby gets
     <b>Play solo</b> there instead, an ordinary single-player run on that difficulty and family.
     Everyone needs the same version of the game: a different one is turned away at the door.`,

@@ -27,7 +27,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <nav>
-      <div class="nav-group">Playing</div><a href="guide.html" aria-current="page">How to play</a><div class="toc"><a href="#controls">Controls</a><a href="#loop">The run</a><a href="#know">Good to know</a><a href="#upgrades">Picking a card</a><a href="#drops">Staying alive</a><a href="#places">Where you play</a><a href="#runes">Runes</a><a href="#glossary">Words the game uses</a><a href="#difficulty">Difficulty</a></div>
+      <div class="nav-group">Playing</div><a href="guide.html" aria-current="page">How to play</a><div class="toc"><a href="#controls">Controls</a><a href="#loop">The run</a><a href="#know">Good to know</a><a href="#upgrades">Picking a card</a><a href="#drops">Staying alive</a><a href="#places">Where you play</a><a href="#portals">Portals</a><a href="#relics">Relics</a><a href="#runes">Runes</a><a href="#glossary">Words the game uses</a><a href="#difficulty">Difficulty</a></div>
       <a href="coop.html">Co-op</a>
       <div class="nav-group">The world</div><a href="story.html">The story</a>
       <a href="maps.html">Maps</a>
@@ -174,9 +174,35 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
 
     <h2 id="places">Where you play</h2>
     <p>
-      A run happens on one of <b>5</b> <a href="maps.html">maps</a>, picked after the difficulty. Beating a
+      A run starts on one of <b>5</b> <a href="maps.html">maps</a>, picked after the difficulty. Beating a
       map's boss opens the next.
     </p>
+
+    <h2 id="portals">Portals</h2>
+    <p>
+      A fallen boss leaves a portal open, to the next map this run has not been on. Stand in it for a moment to go through, whenever
+      you like, or stay where you are for the rest of the run. An arrow at the edge of the screen shows the way to it. You keep your cards, your
+      orbs and your companions, and the wave you were on starts again on the other side. If you leave a boss wave after
+      killing the boss, that wave counts as won: you get its cards on arrival and go on to the next wave. Enemies walk around a portal and never go through it.
+      In co-op one wizard going in takes the whole party along. On the last map there is nowhere left to go.
+    </p>
+
+    <h2 id="relics">Relics and the freed mages</h2>
+    <p>
+      The first time you beat a boss, its relic is yours for good. <b>One</b> relic can lie on the tree stump on the main menu, and every run
+      starts with what it gives. Click the stump to swap it. Relics do not count in Today's run. The mages you free from the bosses' worlds stand on the main menu
+      too: click one for a tip, and they will have something to say about whatever killed you last.
+    </p>
+    <table>
+      <thead><tr><th>Relic</th><th>What it gives</th><th>From</th></tr></thead>
+      <tbody>
+        <tr><td>Old Acorn</td><td>Start with 30 more max HP.</td><td><a href="bosses.html#elderoak">Elder Oak</a></td></tr>
+        <tr><td>Runaway's Horn</td><td>Walk 8% faster. Blink is back 0.6s sooner.</td><td><a href="bosses.html#snowbeast">Snow Beast</a></td></tr>
+        <tr><td>Last Ember</td><td>The orb hits 15% harder.</td><td><a href="bosses.html#firewizard">Fire Wizard</a></td></tr>
+        <tr><td>The Collector's Hat</td><td>25% more essence, and 2 more rerolls.</td><td><a href="bosses.html#collector">Collector</a></td></tr>
+        <tr><td>The Glutton's Halo</td><td>Every 12th kill heals you for 3.</td><td><a href="bosses.html#glutton">Glutton</a></td></tr>
+      </tbody>
+    </table>
 
     <h2 id="runes">Runes and the Ritual Circle</h2>
     <p>

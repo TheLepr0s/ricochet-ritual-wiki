@@ -52,7 +52,8 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <p>One for each map, every tenth wave. They are equally strong, and each fights in its own way.</p>
     </div>
     <div class="note">All five have the same health and damage; what sets them apart is how they fight. A dead boss heals you a lot on
-  the spot and adds one extra card to your next pick. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
+  the spot and adds one extra card to your next pick. Each one goes in its own way, and the wave ends when it has gone. It leaves a <a href="guide.html#portals">portal</a>
+  to the next map, and the first time also its <a href="guide.html#relics">relic</a>. On <b>Nightmare</b> a boss comes every seventh wave instead of every tenth.
   <br><br>
   Only a few enemies come with a boss: there are never more than five alive at once, the boss included. Bosses can hardly be pushed
   around, but they are slow enough that you can always outrun them.
@@ -67,7 +68,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
     <div class="lineup stone">
       <a href="#elderoak"><span class="sprite" role="img" aria-label="Elder Oak" style="--w:246;--h:218;--n:10;--s:1;background-image:url(assets/img/enemies/ElderOak.png)"></span>Elder Oak</a>
       <a href="#snowbeast"><span class="sprite" role="img" aria-label="Snow Beast" style="--w:207;--h:178;--n:10;--s:1;background-image:url(assets/img/enemies/SnowBeast.png)"></span>Snow Beast</a>
-      <a href="#firewizard"><span class="sprite" role="img" aria-label="Fire Wizard" style="--w:142;--h:222;--n:10;--s:1;background-image:url(assets/img/enemies/FireWizard.png)"></span>Fire Wizard</a>
+      <a href="#firewizard"><span class="sprite" role="img" aria-label="Fire Wizard" style="--w:151;--h:222;--n:10;--s:1;background-image:url(assets/img/enemies/FireWizard.png)"></span>Fire Wizard</a>
       <a href="#collector"><span class="sprite" role="img" aria-label="Collector" style="--w:46;--h:98;--n:12;--s:2;background-image:url(assets/img/enemies/Collector.png)"></span>Collector</a>
       <a href="#glutton"><span class="sprite" role="img" aria-label="Glutton" style="--w:253;--h:219;--n:10;--s:1;background-image:url(assets/img/enemies/Glutton.png)"></span>Glutton</a>
     </div>
@@ -105,6 +106,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
                        phase two.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-elderoak-sweep.gif" width="640" height="380" alt="Elder Oak: Sweep" loading="lazy"><h4>Sweep</h4><div>Stand too close and a long arm comes right across the front of it, and throws
                         you back.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-elderoak-the-end.gif" width="760" height="520" alt="Elder Oak: The end" loading="lazy"><h4>The end</h4><div>It sinks into the ground, and what is left is a bush with its dead face in it. Anyone standing there is pushed out of the way, and from then on it blocks the way like any other tree.</div></div>
     </div>
     <p>Beating it for the first time opens the Frozen Graveyard.</p>
 
@@ -130,6 +132,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <div class="move"><img class="film" src="assets/gif/move-snowbeast-roar.gif" width="640" height="380" alt="Snow Beast: Roar" loading="lazy"><h4>Roar</h4><div>Phase two onwards. A cone of freezing breath that turns after you while he walks
                        slowly behind it. Stay in it for two thirds of a second and you freeze solid for
                        a moment.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-snowbeast-the-end.gif" width="760" height="520" alt="Snow Beast: The end" loading="lazy"><h4>The end</h4><div>It throws its hands up and runs for its life on all fours.</div></div>
     </div>
     <p>Beating him for the first time opens the Ember Ruins, and gives you the <b>Yeti</b> skin and
             the <b>Snowbeast</b> orb, which are not for sale.</p>
@@ -169,6 +172,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <div class="move"><img class="film" src="assets/gif/move-firewizard-pillars.gif" width="640" height="380" alt="Fire Wizard: Pillars" loading="lazy"><h4>Pillars</h4><div>Fire comes up out of the ground in a line that walks towards you, nine pillars to a line: one line at
                           first, three from phase two. Every spot is marked at least 1.1 seconds before it burns, and a step to
                           the side is enough.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-the-end.gif" width="760" height="520" alt="Fire Wizard: The end" loading="lazy"><h4>The end</h4><div>His own fire climbs him, until there is only fire, and then not even that.</div></div>
     </div>
     <p>The telegraph lengths are the design. At a second or so of warning for every attack, the Fire Wizard is
             asking you to read it.
@@ -215,6 +219,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <div class="move"><img class="film" src="assets/gif/move-collector-blink.gif" width="900" height="700" alt="Collector: Blink" loading="lazy"><h4>Blink</h4><div>It steps away to somewhere at range and clear of scenery, and the next
                         attack follows quickly. It also blinks out if it is stuck against
                         something.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-collector-the-end.gif" width="760" height="520" alt="Collector: The end" loading="lazy"><h4>The end</h4><div>He goes off in a cloud of smoke. His hat comes down after him.</div></div>
     </div>
     <p>It keeps its distance and strafes, like a merchant behind a counter: the other bosses
             come to you, so this one makes you do the chasing.</p>
@@ -239,6 +244,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
                       with gaps between them.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-glutton-inhale.gif" width="640" height="380" alt="Glutton: Inhale" loading="lazy"><h4>Inhale</h4><div>Phase three. The belly breathes in and drags everyone near towards it, and then it bites. Turn round and walk
                         away from him the whole time.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-glutton-the-end.gif" width="760" height="520" alt="Glutton: The end" loading="lazy"><h4>The end</h4><div>It swells for three seconds, its skin splits, and it bursts into acid. That acid hurts nobody.</div></div>
     </div>
     <p>Keep a blink for the tongue. The pools he leaves are the real clock of this fight: lead him away from where he has already
             been. Beating him for the first time opens the last page of <a href="story.html">the book</a>.</p>

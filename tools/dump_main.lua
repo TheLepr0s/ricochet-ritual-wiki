@@ -325,7 +325,7 @@ local function build()
     -- recorded as MISSING below and fails the dump, the same as a renamed local.
     local AI_FILES = {
         "Base/MeleeEnemy", "Base/RangedEnemy", "Maps/Graveyard/BomberEnemy", "Maps/Dungeon/VampireEnemy",
-        "Maps/Forest/FrogEnemy", "Maps/Graveyard/SplitterEnemy", "Maps/Dungeon/ShieldEnemy", "Maps/Caves/ZombieEnemy", "Maps/Caves/PlaguePriestEnemy",
+        "Maps/Forest/FrogEnemy", "Maps/Graveyard/SplitterEnemy", "Maps/Dungeon/ShieldEnemy", "Maps/Caves/ZombieEnemy", "Maps/Caves/AmalgamationEnemy", "Maps/Caves/PlaguePriestEnemy",
         "Maps/Dungeon/EvilWizardEnemy", "Maps/Caves/SlugEnemy", "Maps/Ruins/FlamingEyeEnemy", "Maps/Dungeon/CandleEnemy",
         "Maps/Forest/SnakeEnemy", "Maps/Ruins/MoltenRockEnemy",
         "Bosses/FireWizardBoss", "Bosses/RevenantBoss", "Bosses/CollectorBoss", "Bosses/ElderOakBoss", "Bosses/SnowBeastBoss", "Bosses/GluttonBoss",
@@ -662,6 +662,8 @@ local function build()
     local runes = obj("base", RunesMod.BASE, "wave", RunesMod.PER_WAVE, "boss", RunesMod.PER_BOSS, "best", RunesMod.NEW_BEST,
                       "ability", RunesMod.ABILITY_COST, "color", RunesMod.COLOR_COST, "curse", RunesMod.CURSE_COST,
                       "packs", packs, "curses", rcurses)
+    local relics = arr({})
+    for _, r in ipairs(require("Utilities/systems/progress/Relics").DEFS) do relics[#relics + 1] = obj("n", r.name, "d", r.text, "boss", r.boss) end
 
     -- ── The shop's looks, cheapest first, a boss's gift last ─────────────────
     local function looks(list)
@@ -690,7 +692,7 @@ local function build()
                      "abilities", abis, "modifiers", mods, "enemies", ens,
                      "compositions", comps,
                      "difficulties", diffs, "families", fams, "curses", curses,
-                     "consts", consts, "pets", pets, "coop", coop, "places", places, "story", story, "runes", runes, "events", events, "skins", skins)
+                     "consts", consts, "pets", pets, "coop", coop, "places", places, "story", story, "runes", runes, "relics", relics, "events", events, "skins", skins)
 
     local fh = assert(io.open(OUT, "wb"))
     fh:write(enc(root))

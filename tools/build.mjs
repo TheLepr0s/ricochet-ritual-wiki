@@ -312,7 +312,7 @@ function skinsPage() {
   }).join("\n      ");
   const body = `    <p>
       The SHOP sign on the main menu sells these for Runes, which every finished run pays. A skin only changes how you look. You
-      wear them when you play alone; in co-op everyone picks a colour in the lobby.
+      wear them when you play alone, and in co-op too: pick one under SKINS in the lobby. Only one wizard to a skin.
     </p>
     <h2 id="wizards">Wizards</h2>
     <p>A plain robe colour costs ${D.skins.robe} Runes. Some skins bring an orb of their own, unless you pick another.</p>
@@ -377,6 +377,8 @@ function guidePage() {
     })
     .join("\n      ");
 
+  idx("Portals", "System", "guide.html", "portals", "portals", "The way to the next map, once its boss has fallen.");
+  for (const q of D.relics) idx(q.n, "Relic", "guide.html", "relics", "relics", q.d);
   idx("Runes and the Ritual Circle", "System", "guide.html", "runes", "runes", "What a finished run pays, and what it buys.");
   for (const d of D.difficulties) idx(d.n, "Difficulty", "guide.html", `diff-${slug(d.id)}`, d.id, d.d);
 
@@ -438,9 +440,31 @@ function guidePage() {
 
     <h2 id="places">Where you play</h2>
     <p>
-      A run happens on one of <b>${D.places.length}</b> <a href="maps.html">maps</a>, picked after the difficulty. Beating a
+      A run starts on one of <b>${D.places.length}</b> <a href="maps.html">maps</a>, picked after the difficulty. Beating a
       map's boss opens the next.
     </p>
+
+    <h2 id="portals">Portals</h2>
+    <p>
+      A fallen boss leaves a portal open, to the next map this run has not been on. Stand in it for a moment to go through, whenever
+      you like, or stay where you are for the rest of the run. An arrow at the edge of the screen shows the way to it. You keep your cards, your
+      orbs and your companions, and the wave you were on starts again on the other side. If you leave a boss wave after
+      killing the boss, that wave counts as won: you get its cards on arrival and go on to the next wave. Enemies walk around a portal and never go through it.
+      In co-op one wizard going in takes the whole party along. On the last map there is nowhere left to go.
+    </p>
+
+    <h2 id="relics">Relics and the freed mages</h2>
+    <p>
+      The first time you beat a boss, its relic is yours for good. <b>One</b> relic can lie on the tree stump on the main menu, and every run
+      starts with what it gives. Click the stump to swap it. Relics do not count in Today's run. The mages you free from the bosses' worlds stand on the main menu
+      too: click one for a tip, and they will have something to say about whatever killed you last.
+    </p>
+    <table>
+      <thead><tr><th>Relic</th><th>What it gives</th><th>From</th></tr></thead>
+      <tbody>
+        ${D.relics.map((q) => `<tr><td>${esc(q.n)}</td><td>${esc(q.d)}</td><td><a href="bosses.html#${slug(q.boss)}">${esc(spaced(q.boss))}</a></td></tr>`).join("\n        ")}
+      </tbody>
+    </table>
 
     <h2 id="runes">Runes and the Ritual Circle</h2>
     <p>
@@ -490,6 +514,8 @@ function guidePage() {
       { id: "upgrades", label: "Picking a card" },
       { id: "drops", label: "Staying alive" },
       { id: "places", label: "Where you play" },
+      { id: "portals", label: "Portals" },
+      { id: "relics", label: "Relics" },
       { id: "runes", label: "Runes" },
       { id: "glossary", label: "Words the game uses" },
       { id: "difficulty", label: "Difficulty" },
@@ -1625,8 +1651,9 @@ function coopPage() {
     </ul>
 
     <h2 id="colours">Who is who</h2>
-    <p>Each player picks a colour in the lobby, from the palette on their own seat; no two in a
-    party can wear the same one, and the game remembers your pick for the next party. It is worn
+    <p>Each player picks a colour in the lobby, from the palette on their own seat, or one of their
+    <a href="skins.html">skins</a> under SKINS there. No two in a party can wear the same one: what somebody else has on is
+    locked. The game remembers your pick for the next party. A colour is worn
     on the wizard's robe, its orb, the ring at its feet, its name over its head and its bar in the
     party list at the bottom left. An arrow at the edge of the screen points at a teammate, or a
     shrine, that is out of sight.</p>
