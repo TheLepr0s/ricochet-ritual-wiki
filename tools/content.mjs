@@ -141,7 +141,7 @@ export const AI = {
   },
   VampireEnemy: {
     label: "Vampire", tone: "epic",
-    p: `Its bite hurts you, heals it and <b>holds you in place</b> for 0.6s. Kill it during the bite and you are free at once. After any hold ends, nothing can hold you again for 3s.`,
+    p: `Its bite hurts you and <b>it does not let go</b>: for a second it backs away with you in its teeth and drinks, and every pull heals it a little. Kill it during the bite and you are free at once. After any hold ends, nothing can hold you again for 3s.`,
   },
   EvilWizardEnemy: {
     label: "Caster", tone: "legendary",
@@ -159,17 +159,21 @@ export const AI = {
     label: "Shield", tone: "rare",
     p: `Its shield covers a wide side of it and turns to face you. An orb that hits the shield does no damage and bounces off hard. Bring the orb in from behind, throw it fast enough to break through, or blink past: the shield turns quickly, but not at once.`,
   },
-  SupportEnemy: {
-    label: "Support", tone: "uncommon",
-    p: `It never comes close. It stays at middle distance and helps the others: the Zombie heals the most wounded near it. The Plague Priest halves your healing while you stand in its ring, and every few seconds it throws a cloud of plague at the spot where you stand, marked on the ground all the way. A small badge above the health bar shows what each one does.`,
+  ZombieEnemy: {
+    label: "Mender", tone: "uncommon",
+    p: `Walks up to you and claws at you. But when something near it is hurt, it stops every few seconds, bends over backwards into an arch, and its ribs swing open and let small blue motes out of its chest. They fly to the most wounded and give each a little health. After 2.6 seconds it gets up and comes at you again. <b>A hit while it stands like that ends it.</b>`,
+  },
+  PlaguePriestEnemy: {
+    label: "Plague", tone: "uncommon",
+    p: `It never comes close. It stays at middle distance and halves your healing while you stand in its ring, and every few seconds it stops and shoots three gobs of acid at you, one after another. Trees and walls stop them, and a steady walk sideways makes them miss.`,
   },
   SlugEnemy: {
     label: "Hazard", tone: "uncommon",
-    p: `The floor is its weapon. It leaves small pools of rot behind it as it walks. From 3 to 8.8 m away it also throws a ball of poison every 3.4s at the spot where you stand. The spot is marked while the ball flies, and the ball bursts there into a big pool. Standing in a pool hurts you again and again. The pools stay for a while after the slug is dead.`,
+    p: `The floor is its weapon. It leaves small pools of rot behind it as it walks. It stops 2.6 m short of you and never bites: from anywhere within 8.8 m it throws a ball of poison every 3 seconds at the spot where you stand. The spot is marked while the ball flies, and the ball bursts there into a big pool. Standing in a pool hurts you again and again. A pool lasts under three seconds, even after the slug is dead. It dies quickly itself.`,
   },
   FlamingEyeEnemy: {
     label: "Burning stare", tone: "epic",
-    p: `It keeps its distance, winds up for a moment, then stares, and you burn. It starts small and gets three times as hot in 4 seconds. It needs to see you: put a pillar or a wall between you, or walk out of its 7.6 m, and it starts over from the bottom.`,
+    p: `It keeps its distance, winds up for more than a second, then stares, and you burn. It starts small and gets three times as hot in 4 seconds. It needs to see you: put a pillar or a wall between you, or walk out of its 7.6 m, and it starts over from the bottom.`,
   },
   CandleEnemy: {
     label: "Hopper", tone: "uncommon",
@@ -204,30 +208,30 @@ export const ENEMY_NOTE = {
   Snake:      "Slithers up fast, coils and jumps at you. If it lands it wraps itself round you, slows you and keeps biting. Blink to shake it off.",
   ThornVine:  "The forest's shooter. It creeps along on its roots, and spits one thorn at a time.",
   Snowman:    "Drags himself up to you, then brings his head and both arms down on you. He only fights up close, so keep walking.",
-  LivingArmor: "A suit of armor with nobody in it, half melted and kept standing by the lava inside. It swings its big sword slowly.",
+  LivingArmor: "A suit of armor with nobody in it, half melted and kept standing by the lava inside. It winds up behind itself and sweeps its sword right across the front of it.",
   MoltenRock: "Jumps out of the lava at you. Bubbles come up where it is about to. Fast, and it falls apart at a touch.",
-  PapaMoltenRock: "What the little ones call when they are losing. Rocks with lava between them: a lot of health, a very heavy hit, and slow feet.",
+  PapaMoltenRock: "What the little ones call when they are losing. Rocks with lava between them. It rears up on its hind legs and drops both fists, and the ground splits: a lot of health, a very heavy hit, and slow feet.",
   InfectedArmor: "Whoever wore this armor is gone, and it is full of acid now. Slow, and only dangerous up close, but its spiked club poisons you.",
-  Amalgamation: "Several bodies that became one. It has too many arms and hits with all of them. The heaviest thing in the caves: never let it get close.",
-  Glutton:        "The Infected Caves' boss. A god that never stopped eating. The mouth is on his belly, and so is the tongue.",
+  Amalgamation: "Several bodies that became one. It has too many arms and hits with all of them. The heaviest thing in the caves: never let it get close. An elite one swings slower.",
+  Glutton:        "The Infected Caves' boss. A god that never stopped eating, with a crown, a halo and tentacles of its own infection. The mouth is on his belly, and so is the tongue.",
   Mushroom:   "The first thing you meet. It walks up to you, leans back and brings its cap down on you. Two hits with a plain orb kill it.",
   Goblin:     "Small, quick and easy to kill. It crouches and its dagger glints just before it stabs, so you can step back.",
-  StoneGolem: "Boulders and moss with a lot of health. Its fist hits hard, but you can always outwalk it.",
+  StoneGolem: "Boulders and moss with a lot of health. It lifts both fists over its head and slams them down on you. That hurts, but you can always outwalk it.",
   FireSpirit: "Throws the burning rocks that circle it. A new rock gathers beside it before each throw. It is slow, so you can simply walk away.",
   IceSpirit:  "The Frozen Graveyard's Fire Spirit. It keeps blocks of ice around it and throws them one at a time.",
   LivingCandle: "The Dungeon's Fire Spirit. It hops after you on its dish and throws the flame off its own wick, but only while it is on the ground. When the torches go out, its flame still lights the floor.",
   Wisp:       "An angry flame under an iron cap. It keeps up with you and shoots from far away. It rears back and breathes in before it spits.",
   Bomber:     "Runs at you with a bomb over its head and blows itself up. Kill it early, or get out of the red circle.",
-  Vampire:    "Holds you still and drinks from you, healing itself. He throws his cape open just before he bites. Move then.",
+  Vampire:    "Bites, holds on, and drags you along while he drinks, healing himself. He throws his cloak open into a pair of wings just before he bites. Move then.",
   EvilWizard: "Casts from far away. Standing next to him is no safer: anyone too close gets hit by his backlash.",
   Frog:       "Shows you a green lane, then leaps down it. Step out of the lane and hit it while it catches its breath.",
   BigSlime:   "Hops at you and throws its weight around. When it dies it comes apart into two Small Slimes, so kill it with some room around you.",
   SmallSlime: "Half of a Big Slime: quicker, weaker and in a hurry. It never comes by itself.",
   Orc:        "Holds up a shield that turns to face you and throws your orb back. Hit him from behind, or hit him very fast. His axe hits hard.",
-  Zombie:     "The blue core in its chest heals the most hurt enemies near it. When the arms of light come out, it is healing. Kill it first. There are never more than two at once.",
-  Slug:       "Everything it does poisons you: its bite, the ball it throws, and the slime it leaves behind it. Poison hurts once a second for three seconds. While you have it, your health bar is green.",
+  Zombie:     "Claws at you, and now and then bends over backwards, opens its ribs and sends blue motes out of its chest to mend whoever is hurt near it. Hit it then. There are never more than two at once.",
+  Slug:       "It never bites. It keeps its distance and throws balls of poison at you, and leaves a trail of slime behind it that poisons you too. Poison hurts once a second for three seconds. While you have it, your health bar is green.",
   FlamingEye: "Stays back and stares, and its stare burns. The longer it looks at you, the more it burns. Put something between you and it starts over.",
-  PlaguePriest: "While you stand in its ring you heal only half as much. It also throws a cloud that poisons you. The game says HEALING HALVED next to your health bar.",
+  PlaguePriest: "While you stand in its ring you heal only half as much. It also shoots acid at you, three gobs one after another, and they poison. The game says HEALING HALVED next to your health bar.",
   ElderOak:       "The Mossy Forest's boss. Slow, and it warns you well ahead, but the ground itself fights for it.",
   SnowBeast:      "The Frozen Graveyard's boss. Every attack is shown first, and each one covers a different shape.",
   FireWizard: "The Ember Ruins' boss. A burning robe with a beard of fire. It walks slowly and fights from far away.",
@@ -240,7 +244,7 @@ export const ENEMY_NOTE = {
 export const ENEMY_EXTRA = {
   Bomber:       "The bomb swells and glows for 0.45 seconds before it goes off.",
   PaleRevenant: "It goes straight through trees and rocks, so nothing on the map protects you from it.",
-  Slug:         "It drops slime by how far it walks, so one that is stuck does not pile it up. The pool from a thrown ball is the big one, and slime stays for a while after the Slug dies.",
+  Slug:         "It drops slime by how far it walks, so one that is stuck does not pile it up. The pool from a thrown ball is the big one, and slime stays for a moment after the Slug dies.",
 };
 
 /* ── Cards: facts that live in code rather than on the card ────────────────
@@ -290,7 +294,7 @@ export const CARD_NOTE = {
   HeadStart:     "5% rounds down, so a combo under 20 still falls to nothing.",
   Exsanguinate:  "Each stack ticks for Open Wound's 5 a second, doubled by Bloodbath (Blood III). It does not grow with the waves.",
   RiftStep:      "25 is a wave-1 figure that grows with the waves.",
-  Executioner:   "Judged on what a direct hit LEAVES: a hit that would drop an enemy under 15% of its max health kills it instead, after curses and every other multiplier.",
+  Executioner:   "Judged on what a direct hit LEAVES: a hit that would drop an enemy under 15% of its max health (a boss: 5%) kills it instead, after curses and every other multiplier.",
   Rupture:       "30 is a wave-1 figure that grows with the waves.",
   Thornmail:     "22 is a wave-1 figure that grows with the waves.",
   PhaseShot:     "Cannot be held with Juggernaut: Juggernaut already lets every enemy through.",
@@ -336,6 +340,11 @@ export const BOSSES = {
       { n: "Thorns", d: `A ring of brambles closes round you with one way out, marked a second ahead.
                          Take it, or stay in for the four or five seconds it stands and dodge what
                          comes next in there. Your orb bounces off the brambles.` },
+      { n: "Acorns", d: `Shaken out of its crown onto marked spots, one of them always on you: 5, 7, then 10.
+                         Brambles spring up for a moment where they land.` },
+      { n: "Hunt", d: `A root goes after you under the ground, breaking out behind you as you run. It is a
+                       little faster than you but turns slowly, so cut back past it. Two of them from
+                       phase two.` },
       { n: "Sweep", d: `Stand too close and a long arm comes right across the front of it, and throws
                         you back.` },
     ],
@@ -351,6 +360,12 @@ export const BOSSES = {
       { n: "Spikes", d: `Both fists into the ground, and ice runs out along marked lanes: one, three,
                          then five of them. The spikes stand for about two seconds and hurt whoever
                          touches them until they are gone.` },
+      { n: "Boulder", d: `He rolls a great ball of snow down a marked lane at you: once, twice, then three
+                          times. It breaks on the first solid thing it meets, so a grave is cover. From phase
+                          two it breaks into shards.` },
+      { n: "Rings", d: `Fists down, and ice comes up round him in two, three, then four rings, from the
+                        nearest out. Each is marked first and stands for half a second. Stand between two
+                        of them.` },
       { n: "Leap", d: `Up, and down on the circle he picked. Three in a row in phase three.` },
       { n: "Roar", d: `Phase two onwards. A cone of freezing breath that turns after you while he walks
                        slowly behind it. Stay in it for two thirds of a second and you freeze solid for
@@ -368,6 +383,11 @@ export const BOSSES = {
                         have a moment to walk out before it shuts. He throws it once, twice or three times as the phases go on.` },
       { n: "Spew", d: `Gobs of acid out of the belly onto marked spots: 4, 6, then 8 of them. Each one leaves a pool where it lands,
                       so step out towards clean ground.` },
+      { n: "Feelers", d: `The infection is in the ground too. Tentacles come up round you one after another, 3, 4, then 6 of
+                         them, and each brings itself down across where you stood. The lane it will fall on is marked from
+                         the moment the ground swells, so step out between them.` },
+      { n: "Spray", d: `A long pour of acid, swept from one side of him to the other over the wide red cone he shows
+                       first. Run round behind it. In phase three it comes back again.` },
       { n: "Flop", d: `He jumps, and comes down on a marked circle belly first. From phase two it also splashes gobs all round him,
                       with gaps between them.` },
       { n: "Inhale", d: `Phase three. The belly breathes in and drags everyone near towards it, and then it bites. Turn round and walk
@@ -385,30 +405,32 @@ export const BOSSES = {
       { n: "Slam", d: `A wide ground telegraph, then a shockwave. The radius and the wind-up are
                        tuned together against one rule: running must work. From the edge of its
                        own trigger range you can clear the circle on foot, without blink, in its
-                       0.9s wind-up.` },
+                       1.15s wind-up.` },
       { n: "Bolt ring", d: `A full ring of oversized bolts, one aimed at you — 8, 11 then 15 as
-                            phases fall. Big enough to walk between: a movement puzzle, not a
+                            phases fall. They catch fire round him nearly a second before they leave,
+                            with sparks running the way each will go. Big enough to walk between: a movement puzzle, not a
                             damage check. The bolts fly at 495px/s, fast enough that a ring has to
                             be read rather than strolled through.` },
       { n: "Alternating rings", d: `Three to five rings in quick succession, each turned half a
                                     gap from the one before, so the lane you stood in for one ring
-                                    is a bolt for the next. You step sideways every ring.` },
+                                    is a bolt for the next. You step sideways every ring. Each ring is shown
+                                    before it leaves.` },
       { n: "Wall", d: `A line of bolts fifteen wide, aimed at you, with a two-bolt hole in
                        it. The line and its hole are drawn on the ground first and it fires exactly
                        as drawn. The hole is never where you stand and never further than you can
                        walk before it arrives, even from slam range. Two walls back to back in
                        phase three.` },
-      { n: "Volley", d: `A fast stream of five to nine single bolts, each re-aimed at you as it
+      { n: "Volley", d: `A line on the ground turns after you for 0.9 seconds. Then a fast stream of five to nine single bolts, each re-aimed at you as it
                          fires. Standing still eats every one; a steady sideways walk makes each
                          miss behind you.` },
       { n: "Spiral", d: `Phase two onwards. Two arms of bolts wound out over a second and a half.
                          The space between shots widens as they fly, so the way through is a little
                          way out, not up close.` },
       { n: "Pillars", d: `Fire comes up out of the ground in a line that walks towards you, nine pillars to a line: one line at
-                          first, three from phase two. Every spot is marked 0.75 seconds before it burns, and a step to
+                          first, three from phase two. Every spot is marked at least 1.1 seconds before it burns, and a step to
                           the side is enough.` },
     ],
-    close: `The telegraph lengths are the design. At nearly a second of wind-up, the Fire Wizard is
+    close: `The telegraph lengths are the design. At a second or so of warning for every attack, the Fire Wizard is
             asking you to read it.
             The ranged patterns come in a <b>fixed order per phase</b> — ring, wall, volley,
             alternating rings in phase one — so the fight can be learned, and each new phase

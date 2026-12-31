@@ -69,7 +69,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <a href="#snowbeast"><span class="sprite" role="img" aria-label="Snow Beast" style="--w:207;--h:178;--n:10;--s:1;background-image:url(assets/img/enemies/SnowBeast.png)"></span>Snow Beast</a>
       <a href="#firewizard"><span class="sprite" role="img" aria-label="Fire Wizard" style="--w:142;--h:222;--n:10;--s:1;background-image:url(assets/img/enemies/FireWizard.png)"></span>Fire Wizard</a>
       <a href="#collector"><span class="sprite" role="img" aria-label="Collector" style="--w:46;--h:98;--n:12;--s:2;background-image:url(assets/img/enemies/Collector.png)"></span>Collector</a>
-      <a href="#glutton"><span class="sprite" role="img" aria-label="Glutton" style="--w:167;--h:176;--n:10;--s:1;background-image:url(assets/img/enemies/Glutton.png)"></span>Glutton</a>
+      <a href="#glutton"><span class="sprite" role="img" aria-label="Glutton" style="--w:253;--h:219;--n:10;--s:1;background-image:url(assets/img/enemies/Glutton.png)"></span>Glutton</a>
     </div>
     <table>
       <thead><tr><th>Map</th><th>Boss</th><th></th></tr></thead>
@@ -78,7 +78,7 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
         <tr><td>Frozen Graveyard</td><td><a href="#snowbeast">Snow Beast</a></td><td>The Frozen Graveyard's boss. Every attack is shown first, and each one covers a different shape.</td></tr>
         <tr><td>Ember Ruins</td><td><a href="#firewizard">Fire Wizard</a></td><td>The Ember Ruins' boss. A burning robe with a beard of fire. It walks slowly and fights from far away.</td></tr>
         <tr><td>The Dungeon</td><td><a href="#collector">Collector</a></td><td>The Dungeon's boss. It takes your three best cards and keeps them until it dies.</td></tr>
-        <tr><td>Infected Caves</td><td><a href="#glutton">Glutton</a></td><td>The Infected Caves' boss. A god that never stopped eating. The mouth is on his belly, and so is the tongue.</td></tr>
+        <tr><td>Infected Caves</td><td><a href="#glutton">Glutton</a></td><td>The Infected Caves' boss. A god that never stopped eating, with a crown, a halo and tentacles of its own infection. The mouth is on his belly, and so is the tongue.</td></tr>
       </tbody>
     </table>
 
@@ -98,6 +98,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <div class="move"><img class="film" src="assets/gif/move-elderoak-thorns.gif" width="760" height="580" alt="Elder Oak: Thorns" loading="lazy"><h4>Thorns</h4><div>A ring of brambles closes round you with one way out, marked a second ahead.
                          Take it, or stay in for the four or five seconds it stands and dodge what
                          comes next in there. Your orb bounces off the brambles.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-elderoak-acorns.gif" width="640" height="380" alt="Elder Oak: Acorns" loading="lazy"><h4>Acorns</h4><div>Shaken out of its crown onto marked spots, one of them always on you: 5, 7, then 10.
+                         Brambles spring up for a moment where they land.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-elderoak-hunt.gif" width="640" height="380" alt="Elder Oak: Hunt" loading="lazy"><h4>Hunt</h4><div>A root goes after you under the ground, breaking out behind you as you run. It is a
+                       little faster than you but turns slowly, so cut back past it. Two of them from
+                       phase two.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-elderoak-sweep.gif" width="640" height="380" alt="Elder Oak: Sweep" loading="lazy"><h4>Sweep</h4><div>Stand too close and a long arm comes right across the front of it, and throws
                         you back.</div></div>
     </div>
@@ -115,6 +120,12 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <div class="move"><img class="film" src="assets/gif/move-snowbeast-spikes.gif" width="640" height="380" alt="Snow Beast: Spikes" loading="lazy"><h4>Spikes</h4><div>Both fists into the ground, and ice runs out along marked lanes: one, three,
                          then five of them. The spikes stand for about two seconds and hurt whoever
                          touches them until they are gone.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-snowbeast-boulder.gif" width="800" height="380" alt="Snow Beast: Boulder" loading="lazy"><h4>Boulder</h4><div>He rolls a great ball of snow down a marked lane at you: once, twice, then three
+                          times. It breaks on the first solid thing it meets, so a grave is cover. From phase
+                          two it breaks into shards.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-snowbeast-rings.gif" width="820" height="600" alt="Snow Beast: Rings" loading="lazy"><h4>Rings</h4><div>Fists down, and ice comes up round him in two, three, then four rings, from the
+                        nearest out. Each is marked first and stands for half a second. Stand between two
+                        of them.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-snowbeast-leap.gif" width="640" height="380" alt="Snow Beast: Leap" loading="lazy"><h4>Leap</h4><div>Up, and down on the circle he picked. Three in a row in phase three.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-snowbeast-roar.gif" width="640" height="380" alt="Snow Beast: Roar" loading="lazy"><h4>Roar</h4><div>Phase two onwards. A cone of freezing breath that turns after you while he walks
                        slowly behind it. Stay in it for two thirds of a second and you freeze solid for
@@ -134,30 +145,32 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
       <div class="move"><img class="film" src="assets/gif/move-firewizard-slam.gif" width="640" height="380" alt="Fire Wizard: Slam" loading="lazy"><h4>Slam</h4><div>A wide ground telegraph, then a shockwave. The radius and the wind-up are
                        tuned together against one rule: running must work. From the edge of its
                        own trigger range you can clear the circle on foot, without blink, in its
-                       0.9s wind-up.</div></div>
+                       1.15s wind-up.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-firewizard-bolt-ring.gif" width="640" height="380" alt="Fire Wizard: Bolt ring" loading="lazy"><h4>Bolt ring</h4><div>A full ring of oversized bolts, one aimed at you — 8, 11 then 15 as
-                            phases fall. Big enough to walk between: a movement puzzle, not a
+                            phases fall. They catch fire round him nearly a second before they leave,
+                            with sparks running the way each will go. Big enough to walk between: a movement puzzle, not a
                             damage check. The bolts fly at 495px/s, fast enough that a ring has to
                             be read rather than strolled through.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-firewizard-alternating-rings.gif" width="640" height="380" alt="Fire Wizard: Alternating rings" loading="lazy"><h4>Alternating rings</h4><div>Three to five rings in quick succession, each turned half a
                                     gap from the one before, so the lane you stood in for one ring
-                                    is a bolt for the next. You step sideways every ring.</div></div>
+                                    is a bolt for the next. You step sideways every ring. Each ring is shown
+                                    before it leaves.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-firewizard-wall.gif" width="640" height="380" alt="Fire Wizard: Wall" loading="lazy"><h4>Wall</h4><div>A line of bolts fifteen wide, aimed at you, with a two-bolt hole in
                        it. The line and its hole are drawn on the ground first and it fires exactly
                        as drawn. The hole is never where you stand and never further than you can
                        walk before it arrives, even from slam range. Two walls back to back in
                        phase three.</div></div>
-      <div class="move"><img class="film" src="assets/gif/move-firewizard-volley.gif" width="640" height="380" alt="Fire Wizard: Volley" loading="lazy"><h4>Volley</h4><div>A fast stream of five to nine single bolts, each re-aimed at you as it
+      <div class="move"><img class="film" src="assets/gif/move-firewizard-volley.gif" width="640" height="380" alt="Fire Wizard: Volley" loading="lazy"><h4>Volley</h4><div>A line on the ground turns after you for 0.9 seconds. Then a fast stream of five to nine single bolts, each re-aimed at you as it
                          fires. Standing still eats every one; a steady sideways walk makes each
                          miss behind you.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-firewizard-spiral.gif" width="640" height="380" alt="Fire Wizard: Spiral" loading="lazy"><h4>Spiral</h4><div>Phase two onwards. Two arms of bolts wound out over a second and a half.
                          The space between shots widens as they fly, so the way through is a little
                          way out, not up close.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-firewizard-pillars.gif" width="640" height="380" alt="Fire Wizard: Pillars" loading="lazy"><h4>Pillars</h4><div>Fire comes up out of the ground in a line that walks towards you, nine pillars to a line: one line at
-                          first, three from phase two. Every spot is marked 0.75 seconds before it burns, and a step to
+                          first, three from phase two. Every spot is marked at least 1.1 seconds before it burns, and a step to
                           the side is enough.</div></div>
     </div>
-    <p>The telegraph lengths are the design. At nearly a second of wind-up, the Fire Wizard is
+    <p>The telegraph lengths are the design. At a second or so of warning for every attack, the Fire Wizard is
             asking you to read it.
             The ranged patterns come in a <b>fixed order per phase</b> — ring, wall, volley,
             alternating rings in phase one — so the fight can be learned, and each new phase
@@ -217,6 +230,11 @@ try { var t = localStorage.getItem("rr-theme"); if (t) document.documentElement.
                         have a moment to walk out before it shuts. He throws it once, twice or three times as the phases go on.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-glutton-spew.gif" width="640" height="380" alt="Glutton: Spew" loading="lazy"><h4>Spew</h4><div>Gobs of acid out of the belly onto marked spots: 4, 6, then 8 of them. Each one leaves a pool where it lands,
                       so step out towards clean ground.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-glutton-feelers.gif" width="640" height="380" alt="Glutton: Feelers" loading="lazy"><h4>Feelers</h4><div>The infection is in the ground too. Tentacles come up round you one after another, 3, 4, then 6 of
+                         them, and each brings itself down across where you stood. The lane it will fall on is marked from
+                         the moment the ground swells, so step out between them.</div></div>
+      <div class="move"><img class="film" src="assets/gif/move-glutton-spray.gif" width="640" height="380" alt="Glutton: Spray" loading="lazy"><h4>Spray</h4><div>A long pour of acid, swept from one side of him to the other over the wide red cone he shows
+                       first. Run round behind it. In phase three it comes back again.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-glutton-flop.gif" width="640" height="380" alt="Glutton: Flop" loading="lazy"><h4>Flop</h4><div>He jumps, and comes down on a marked circle belly first. From phase two it also splashes gobs all round him,
                       with gaps between them.</div></div>
       <div class="move"><img class="film" src="assets/gif/move-glutton-inhale.gif" width="640" height="380" alt="Glutton: Inhale" loading="lazy"><h4>Inhale</h4><div>Phase three. The belly breathes in and drags everyone near towards it, and then it bites. Turn round and walk

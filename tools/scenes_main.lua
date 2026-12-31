@@ -66,6 +66,8 @@ local function look(kind)
             if o.coll_class == COLLISION.WALL and math.abs(o.x - x * TILE_W) < 560 and math.abs(o.y - y * TILE_W) < 300 then things = things + 1 end
         end
         local s = (kind == "forest" and 0 or n) + math.min(things, 16) * 5 - own * 100
+        -- never in solid rock, nor with it where the fight will be
+        if M.rock then for v = -6, 7 do for u = -9, 14 do if M:isRock(x + u, y + v) then s = s - 40 end end end end
         if s > score then best, score = { x * TILE_W, y * TILE_W }, s end
     end
     return best
@@ -194,11 +196,11 @@ function WHAT.moves()
     end
     local function act(k) return function(e) e:begin(k) end end
     local function call(k) return function(e) e[k](e) end end
-    boss("ElderOak", 1, { { "roots", go = act("roots"), secs = 5 }, { "leaves", go = act("leaves"), secs = 4 }, { "thorns", go = act("thorns"), secs = 4, w = 760, h = 580 }, { "sweep", go = act("sweep"), far = 200, secs = 2.6 } })
-    boss("SnowBeast", 2, { { "snowballs", go = act("snowballs"), secs = 3.6 }, { "spikes", go = act("spikes"), secs = 3.6 }, { "leap", go = act("leap"), secs = 3 }, { "roar", go = act("roar"), secs = 3.6 } })
-    boss("FireWizard", 3, { { "slam", go = function(e) e.slam_cd, e.slam_cooldown = 0, 0; e:_slam() end, far = 190, secs = 2.6 }, { "bolt-ring", go = call("_barrage"), secs = 2.6, far = 330 }, { "alternating-rings", go = call("_alternate"), secs = 3.4, far = 330 },
-        { "wall", go = call("_wall"), secs = 3, far = 330 }, { "volley", go = call("_volley"), secs = 3, far = 330 }, { "spiral", go = call("_spiral"), secs = 3.4, far = 330 }, { "pillars", go = call("_pillars"), secs = 3.4, far = 330 } })
-    boss("Glutton", 5, { { "tongue", go = act("tongue"), secs = 4.4, far = 330 }, { "spew", go = act("spew"), secs = 3.6 }, { "flop", go = act("flop"), secs = 3 }, { "inhale", go = act("inhale"), secs = 4, phase = 3 } })
+    boss("ElderOak", 1, { { "roots", go = act("roots"), secs = 5 }, { "leaves", go = act("leaves"), secs = 4 }, { "thorns", go = act("thorns"), secs = 4, w = 760, h = 580 }, { "acorns", go = act("acorns"), secs = 4 }, { "hunt", go = act("hunt"), secs = 5 }, { "sweep", go = act("sweep"), far = 200, secs = 2.6 } })
+    boss("SnowBeast", 2, { { "snowballs", go = act("snowballs"), secs = 3.6 }, { "spikes", go = act("spikes"), secs = 3.6 }, { "boulder", go = act("boulder"), secs = 4, w = 800 }, { "rings", go = act("rings"), secs = 4, w = 820, h = 600 }, { "leap", go = act("leap"), secs = 3 }, { "roar", go = act("roar"), secs = 3.6 } })
+    boss("FireWizard", 3, { { "slam", go = function(e) e.slam_cd, e.slam_cooldown = 0, 0; e:_slam() end, far = 190, secs = 2.6 }, { "bolt-ring", go = call("_barrage"), secs = 3.4, far = 330 }, { "alternating-rings", go = call("_alternate"), secs = 4.6, far = 330 },
+        { "wall", go = call("_wall"), secs = 3.6, far = 330 }, { "volley", go = call("_volley"), secs = 3.8, far = 330 }, { "spiral", go = call("_spiral"), secs = 4.4, far = 330 }, { "pillars", go = call("_pillars"), secs = 3.4, far = 330 } })
+    boss("Glutton", 5, { { "tongue", go = act("tongue"), secs = 4.4, far = 330 }, { "spew", go = act("spew"), secs = 3.6 }, { "feelers", go = act("feelers"), secs = 5 }, { "spray", go = act("spray"), secs = 4.4 }, { "flop", go = act("flop"), secs = 3 }, { "inhale", go = act("inhale"), secs = 4, phase = 3 } })
     boss("PaleRevenant", 4, { { "dash-combo", go = call("_beginCombo"), secs = 4 }, { "leap", go = call("_beginLeap"), secs = 3 }, { "phantom-cross", go = call("_beginPhantom"), secs = 4, w = 800, h = 520 }, { "reaper-s-wheel", go = call("_beginReap"), far = 150, secs = 4 } })
     boss("Collector", 4, { { "coin-fan", go = call("_fan"), secs = 3 }, { "snatch", go = call("_beginSnatch"), secs = 2.6 }, { "vault", go = call("_vault"), secs = 4 }, { "bags", go = call("_bags"), secs = 3.6 },
         { "spill", go = call("_spill"), secs = 4 }, { "hoard", go = call("_hoard"), far = 170, secs = 2.6 }, { "blink", go = call("_blink"), secs = 2, w = 900, h = 700 },
@@ -224,13 +226,13 @@ function WHAT.attacks()
                 if WITH[kind] then local b = put(WITH[kind][1], WITH[kind][2], WITH[kind][3]); b.stats.health = b.stats.max_health * .3 end
                 Player.orbs[1].x = Player.x - 60
                 -- It holds nobody it cannot hurt.
-                GOD_MODE = kind ~= "Snake"; Player.stats.max_health, Player.stats.health = 5000, 5000
+                GOD_MODE = kind ~= "Snake" and kind ~= "Vampire"; Player.stats.max_health, Player.stats.health = 5000, 5000
                 return e
             end
             local e = set()
             for i = 1, 60 * 9 do
                 tick(); draw()
-                local hit = e.animation.type == ANIMTP.ATTACK or not e.stats.alive
+                local hit = e.animation.type == ANIMTP.ATTACK or e.mending or not e.stats.alive
                 for _, o in ipairs(PhysicalObjects) do if o.coll_class == COLLISION.PROJECTILE_ENEMY then hit = true end end
                 if hit then at = i break end
             end

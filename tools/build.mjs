@@ -255,7 +255,7 @@ function mapsPage() {
     forest: "Nothing on the ground hurts you here. There are plenty of trees, which stop enemy shots, and your orb.",
     graveyard: "On ice you slide, and the faster you walk the further. The orb slides further too.",
     ruins: `Lava takes ${G.lavaHurt} health every ${G.lavaEvery} seconds you stand in it, and drags at the orb while it rolls. A pillar with a glowing band throws the orb back ${Math.round((G.bounce - 1) * 100)}% faster than it hit.`,
-    caves: `Acid lies about in pools. It slows you to ${share(G.acidPace)} of your pace, and creeps up your robe while you stand in it. After ${G.acidGrace} seconds it takes ${G.acidHurt} health every ${G.acidEvery} seconds until you step out. The enemies here do not mind it.`,
+    caves: `You are under solid rock: chambers with passages between them, and it is dim past what your own light reaches. The orb bounces off the rock, and no shot goes through it. Acid lies about in pools. It slows you to ${share(G.acidPace)} of your pace, and creeps up your robe while you stand in it. After ${G.acidGrace} seconds it takes ${G.acidHurt} health every ${G.acidEvery} seconds until you step out. The enemies here do not mind it.`,
     dungeon: `Spikes come up through every iron grate at once, every ${+G.spikeBeat.toFixed(1)} seconds, for ${G.spikeHurt} damage. Their tips show ${G.spikeWarn} seconds before. Some rooms have a chest: hit it with the orb and it breaks open for at least ${D.consts.chest.least} essence.`,
   };
   const sections = D.places.map((q) => {

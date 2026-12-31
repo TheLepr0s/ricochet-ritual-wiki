@@ -325,7 +325,7 @@ local function build()
     -- recorded as MISSING below and fails the dump, the same as a renamed local.
     local AI_FILES = {
         "Base/MeleeEnemy", "Base/RangedEnemy", "Maps/Graveyard/BomberEnemy", "Maps/Dungeon/VampireEnemy",
-        "Maps/Forest/FrogEnemy", "Maps/Graveyard/SplitterEnemy", "Maps/Dungeon/ShieldEnemy", "Maps/Caves/SupportEnemy",
+        "Maps/Forest/FrogEnemy", "Maps/Graveyard/SplitterEnemy", "Maps/Dungeon/ShieldEnemy", "Maps/Caves/ZombieEnemy", "Maps/Caves/PlaguePriestEnemy",
         "Maps/Dungeon/EvilWizardEnemy", "Maps/Caves/SlugEnemy", "Maps/Ruins/FlamingEyeEnemy", "Maps/Dungeon/CandleEnemy",
         "Maps/Forest/SnakeEnemy", "Maps/Ruins/MoltenRockEnemy",
         "Bosses/FireWizardBoss", "Bosses/RevenantBoss", "Bosses/CollectorBoss", "Bosses/ElderOakBoss", "Bosses/SnowBeastBoss", "Bosses/GluttonBoss",

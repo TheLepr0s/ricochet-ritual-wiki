@@ -132,24 +132,26 @@ end
 -- plays it (wiki.css .sprite), so nobody is caught in one bad frame, and shows it at a whole
 -- number of screen pixels to one of its own.
 local META = {}
-local function strip(path, out, n, w, hue, tint, over)
+local function strip(path, out, n, w, hue, tint, over, under)
     local img, err = imageFromDisk(ROOT .. path)
     if not img then error(err) end
     img:setFilter("nearest", "nearest")
     local sw, sh = img:getDimensions()
     local canvas = love.graphics.newCanvas(sw, sh)
     love.graphics.setCanvas(canvas); love.graphics.clear(0, 0, 0, 0)
-    if hue then hueShader:send("hue", hue); love.graphics.setShader(hueShader) end
-    if tint then love.graphics.setColor(tint[1], tint[2], tint[3], 1) end
-    love.graphics.draw(img, 0, 0)
-    love.graphics.setShader(); love.graphics.setColor(1, 1, 1, 1)
-    if over then
+    -- `cols`, `col`: it is one picture of a sheet, laid on by its top edge
+    local function lay(over)
         local o = imageFromDisk(ROOT .. over[1])
-        -- `cols`, `col`: it is one picture of a sheet, laid over by its top edge
         local cols, ow = over.cols or 1, o:getWidth() / (over.cols or 1)
         local q = love.graphics.newQuad((over.col or 0) * ow, 0, ow, o:getHeight(), o:getDimensions())
         for i = 0, n - 1 do love.graphics.draw(o, q, i * w + over[2] - ow / 2, over.cols and over[3] or over[3] - o:getHeight() / 2) end
     end
+    if under then lay(under) end
+    if hue then hueShader:send("hue", hue); love.graphics.setShader(hueShader) end
+    if tint then love.graphics.setColor(tint[1], tint[2], tint[3], 1) end
+    love.graphics.draw(img, 0, 0)
+    love.graphics.setShader(); love.graphics.setColor(1, 1, 1, 1)
+    if over then lay(over) end
     love.graphics.setCanvas()
     local data = canvas:newImageData()
     local x0, y0, x1, y1 = 1e9, 1e9, -1, -1
@@ -178,7 +180,9 @@ local function build()
         if walk and walk.sprite then
             local img = assert(imageFromDisk(ROOT .. walk.sprite))
             strip(walk.sprite, "enemies/" .. key, walk.frames or 1, math.floor(img:getWidth() / (walk.frames or 1)), e.hue, e.tint,
-                  key == "Orc" and { "Sprites/Enemy/Maps/Dungeon/Orc/orc_shield_16.png", walk.xoffset, 0, cols = 16, col = 1 } or nil)     -- his shield is a sheet of its own
+                  -- his shield is a sheet of its own, and the arm that holds it, from behind him, another
+                  key == "Orc" and { "Sprites/Enemy/Maps/Dungeon/Orc/orc_shield_16.png", walk.xoffset, 0, cols = 16, col = 1 } or nil,
+                  key == "Orc" and { "Sprites/Enemy/Maps/Dungeon/Orc/orc_shield_arm_16.png", walk.xoffset, 0, cols = 16, col = 1 } or nil)
         else say("!! no walk sheet: " .. key) end
     end
     local P = "Sprites/Pets/"
